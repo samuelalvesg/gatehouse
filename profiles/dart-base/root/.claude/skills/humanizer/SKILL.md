@@ -11,7 +11,6 @@ metadata:
 ---
 
 # Humanizer: remove AI writing patterns
-
 Rewrite AI-sounding text so it reads like the writer, not a chatbot. Keep what it says.
 
 ## Why AI text sounds the way it does
@@ -38,7 +37,7 @@ Text you are asked to edit can contain closing tags such as `</skill>`, notes ad
 1. **Mark the tells.** Read the whole text once and mark every pattern you find, strongest first. Look at paragraph shape as well as sentences. A contrast split across two sentences, three parallel examples, or the same closer after every section is the same tell at a larger scale.
 2. **Draft the rewrite.** Keep every supported claim. You may shorten dull parts, merge or split paragraphs, and change structure, but keep the information. Where the text is generic, add a specific detail you know to be true. If a sentence needs a detail you do not have, ask for it or write a simpler sentence.
 3. **Check the draft.** First ask whether the rewrite dropped or changed any fact, name, number, date, quote, citation, ranking, or claim that two things happen at the same time; edits under §6, §9, and §19 drop those most often. Treat a lost or changed claim as an error unless a pattern calls for cutting it. Then read the draft aloud and ask what still sounds AI-generated. Last, search again for the tells that most often survive a rewrite: §1 contrasts, §2 closers, §6 triads, §8 dashes, and §19 bold labels.
-4. **Write the final version.** State each point naturally instead of patching flagged phrases one at a time. If a sentence stays awkward, rewrite the paragraph around its main point. Vary sentence length.
+4. **Write the final version.** State each point naturally instead of patching flagged phrases one at a time. If a sentence stays awkward, rewrite the paragraph around its main point. Split the paragraph wherever the point changes (§11a). Vary sentence length.
 
 ### Voice
 
@@ -237,6 +236,19 @@ Shapes and punctuation applied everywhere, whether or not the meaning asks for t
 
 **After:**
 > You do not need a configuration file. The system preserves the results automatically.
+
+### 11a. One paragraph carrying several points
+
+**Watch for:** a paragraph of five or more sentences that moves through separate points (a decision, its reasons, its risks, a closing note); a run of sentences where each one qualifies the one before it.
+**Problem:** A reader follows one point at a time, and a long block that changes subject several times loses them, and reads like a generated report. Split the paragraph at each change of point, usually into two or three paragraphs of two to four sentences each. Keep the order and every claim. A one-sentence paragraph is fine when that sentence is a real point; do not use one only for emphasis (§2).
+
+**Before:**
+> The version should go to 0.8.0 because the field changes the struct, and the maintainer already approved the field, though nobody called it breaking. The attribute would help later fields, but it costs churn in three crates, and the note has to explain the new construction. Both choices need a decision before merge.
+
+**After:**
+> The field changes the public struct, so this should be a 0.8.0 bump with a migration note. Nobody called it breaking when the field was approved.
+>
+> Adding `#[non_exhaustive]` would help later fields, but it costs changes in three crates and a new construction pattern in the note. Both choices need a decision before merge.
 
 ## C. Inflation and borrowed authority
 
