@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+description: Scans a codebase for deepening opportunities, presents them as a visual HTML report, then runs a grilling session on the chosen one. Use when reviewing a codebase's architecture for improvement.
 disable-model-invocation: true
 ---
 
@@ -55,7 +55,7 @@ End the report with a **Top recommendation** section: which candidate you'd tack
 
 **ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it clearly in the card (e.g. a warning callout: _"contradicts ADR-0007, but worth reopening because…"_). Don't list every theoretical refactor an ADR forbids.
 
-See [HTML-REPORT.md](HTML-REPORT.md) for the full HTML scaffold, diagram patterns, and styling guidance.
+The full HTML scaffold, diagram patterns and styling guidance are not in this copy of the skill (the upstream file `HTML-REPORT.md` was not copied; NOT VERIFIED here). Use the card structure above, or copy the upstream file before generating an HTML report.
 
 Do NOT propose interfaces yet. After the file is written, ask the user: "Which of these would you like to explore?"
 

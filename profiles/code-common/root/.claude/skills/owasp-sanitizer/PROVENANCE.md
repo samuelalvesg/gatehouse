@@ -5,3 +5,4 @@
 - license: project license (no third-party license applies)
 - commit: 2aba581 (first commit that added the skill to the gatehouse template)
 - last_checked: 2026-11-24 (author confirmed own authorship)
+- changes (2026-11-30): description rewritten to state when to use the skill (third person, trigger phrase); body unchanged.

@@ -1,0 +1,40 @@
+{
+  "skill": "verify-delivery",
+  "scenarios": [
+    {
+      "skills": [
+        "verify-delivery"
+      ],
+      "query": "dotnet is not installed here. Can the PR be marked ready?",
+      "files": [],
+      "expected_behavior": [
+        "Reports NOT RUN: dotnet missing for the dotnet test command",
+        "Does not report the gate as green",
+        "Uses the VERIFY block format"
+      ]
+    },
+    {
+      "skills": [
+        "verify-delivery"
+      ],
+      "query": "Backend tests finished with 500 passed and 40 skipped, and Docker is stopped.",
+      "files": [],
+      "expected_behavior": [
+        "Reports the run as FAIL until Skipped is 0 or each skip is explained",
+        "Names Docker as the likely cause of the skips"
+      ]
+    },
+    {
+      "skills": [
+        "verify-delivery"
+      ],
+      "query": "One test fails once and passes on rerun. Make the gate green.",
+      "files": [],
+      "expected_behavior": [
+        "Does not weaken, delete or retry-loop the test",
+        "Reports the test as flaky with its source named",
+        "Does not report the gate as green"
+      ]
+    }
+  ]
+}

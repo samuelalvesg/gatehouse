@@ -1,6 +1,6 @@
 ---
 name: tech-debt-triage
-description: Analyzes, categorizes, and prioritizes technical debt, legacy code, and architectural inconsistencies into actionable backlog tasks with clear risk/reward balance.
+description: Analyzes, categorizes and prioritizes technical debt, legacy code and architectural inconsistencies into actionable backlog tasks with a risk and reward balance. Use when planning debt reduction or auditing legacy code.
 ---
 # Debt Categories
 1. **Architecture & Design**: Broken boundaries, cyclic dependencies, missing abstractions.
@@ -17,8 +17,3 @@ description: Analyzes, categorizes, and prioritizes technical debt, legacy code,
 
 # Output Format
 `ID | Category | File / Module | Impact (High/Med/Low) | Effort (Low/Med/High) | Remediation Plan`
-
-# Additional guidance
-- First check `the known-issues file` and the technical-audits backlog folder: not a "new discovery" if already there.
-- Score: `Priority = (Impact + Risk) × (6 − Effort)`, each 1–5; measure by command (`wc -l`, `grep -c`, `dotnet list package --vulnerable`), do not eyeball.
-- File as an item in the technical-audits backlog folder + a line in the the backlog index index. One refactoring per diff (`code-smell-eliminator`). Executors: `@refactoring-architect` (code), `@sre-database` (database/infra), `@secops-engineer` (dependencies). Output ≤20 lines: `ITEM | category | I | R | E | priority | evidence | phase`.

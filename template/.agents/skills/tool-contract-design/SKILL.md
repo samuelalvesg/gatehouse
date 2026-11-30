@@ -1,6 +1,6 @@
 ---
 name: tool-contract-design
-description: Designs reliable, safe, and robust tool contracts (MCP / CLI tools) with explicit input schemas, strict validation, and structured error responses.
+description: Designs reliable, safe and robust tool contracts (MCP or CLI tools) with explicit input schemas, strict validation and structured error responses. Use when defining or changing a tool's interface.
 ---
 # Contract Design Principles
 1. **Explicit Schemas**: Use JSON Schema / strong types for all inputs and outputs.

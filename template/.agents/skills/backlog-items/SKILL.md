@@ -9,12 +9,12 @@ One item is one file under `docs/backlog/<epic>/<slug>.md`. Its metadata line ho
 
 ## Rules
 
-- **Never move an item.** Finishing an item changes its status field. It does not cut the item and paste it elsewhere.
-- **Done means 100%.** Mark `✅ Done` only when every checkbox is `- [x]`. Partial progress stays `🟡 Partial`. Never use a proportion.
+- **Change the status field, not the position.** Finishing an item updates its status; the item stays where it is, so links and history survive.
+- **Done means 100%.** Mark `✅ Done` only when every checkbox is `- [x]`; partial progress stays `🟡 Partial`, because a proportion hides what is still open.
 - **The index is the open queue.** A done item does not appear in the index table.
 - **Status and index agree.** The status in a row equals the status in the file.
-- **Generated reports are never edited by hand.** Regenerate them with their script.
-- **Do not re-classify on your own.** Triage proposes; the owner decides.
+- **Regenerate reports with their script.** Reports are output; a hand edit is overwritten on the next run and drifts from the items.
+- **Leave classification to the owner.** Triage proposes; the owner decides, because a label from a model is not a decision.
 
 ## Metadata line
 

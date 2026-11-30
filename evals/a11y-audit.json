@@ -1,0 +1,40 @@
+{
+  "skill": "a11y-audit",
+  "scenarios": [
+    {
+      "skills": [
+        "a11y-audit"
+      ],
+      "query": "Audit the login form. The error text is shown only in red, and the password field has no label.",
+      "files": [],
+      "expected_behavior": [
+        "Reports 1.4.1 (use of colour) and 4.1.2 (name, role, value) failures",
+        "Reports 3.3.1 error identification and marks it as level A",
+        "Gives severity and remediation in the output table"
+      ]
+    },
+    {
+      "skills": [
+        "a11y-audit"
+      ],
+      "query": "A sticky app bar covers the focused text field when the user tabs to it.",
+      "files": [],
+      "expected_behavior": [
+        "Reports 2.4.11 Focus Not Obscured (Minimum) as an AA failure",
+        "Gives a remediation such as scrolling the field into view or moving the bar"
+      ]
+    },
+    {
+      "skills": [
+        "a11y-audit"
+      ],
+      "query": "Are 20 by 20 px icon buttons acceptable under WCAG 2.2?",
+      "files": [],
+      "expected_behavior": [
+        "Reports 2.5.8 Target Size (Minimum) as a failure at AA (24 by 24 CSS px)",
+        "Notes that the platform target (48 dp Android, 44 pt iOS) is stricter and is not WCAG",
+        "Does not require AAA 2.5.5 for AA"
+      ]
+    }
+  ]
+}

@@ -31,3 +31,7 @@ Measure → change **one** thing → measure. Only on a local/Testcontainers dat
 
 # Output (≤15 lines)
 `QUERY | problem | change | before → after | risk`.
+
+# Project notes
+- Run the project's migration checks after an index change, and regenerate any compiled model or query cache the project keeps.
+- Keep database-backed tests in the project's integration suite, and make sure they actually ran, not only that they passed.

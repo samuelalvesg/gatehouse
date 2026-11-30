@@ -1,6 +1,6 @@
 ---
 name: auto-doc-updater
-description: Keeps documentation alive: when code, contract or architecture changes, updates the owning doc in the SAME change set. Includes a file→owner-agent matrix. Use on every change that alters behavior, API, schema, commands, versions or structure.
+description: Keeps documentation alive by updating the owning document in the same change set as a code, contract or architecture change. Includes a file-to-owner-agent matrix. Use when a change alters behavior, API, schema, commands, versions or structure.
 ---
 # Rule
 Code/contract/architecture/command changed → the owning doc changes **in the same delivery** (same commit/PR, when the user asks for a commit). Stale doc = incomplete change. A fact lives in **one file**; others link to it (`AGENTS.md`).

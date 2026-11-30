@@ -1,6 +1,6 @@
 ---
 name: release-checklist
-description: Verifies pre-release and deployment readiness, ensuring CI test passes, clean migrations, version bumps, security scans, and changelog updates.
+description: Verifies pre-release and deployment readiness: CI tests pass, migrations are clean, versions are bumped, security scans are done and the changelog is updated. Use before a release or deployment.
 ---
 # Pre-Release Checklist
 1. **Tests & Build**:

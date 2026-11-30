@@ -1,6 +1,6 @@
 ---
 name: root-cause-debug
-description: Investigates software bugs and unexpected behaviors down to their fundamental root cause using structured hypotheses and reproducible evidence, not superficial patches.
+description: Investigates software bugs and unexpected behaviour down to their root cause, using structured hypotheses and reproducible evidence rather than superficial patches. Use when a bug's cause is unknown.
 ---
 # Systematic Debugging Protocol
 1. **Reproduce**: Establish a minimal, reproducible test case or script demonstrating the failure consistently.

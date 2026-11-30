@@ -76,4 +76,11 @@ for layer in dart-base flutter-ui; do
     diff -r "$d" "$root/template/.agents/skills/$n" >/dev/null 2>&1 || { echo "$layer skill drifted from template: $n"; fail=1; }
   done
 done
+# Skills: structure of every skill (frontmatter, links, scripts, placeholders) and the validator's own tests.
+python3 "$root/template/scripts/skills/validate_skills.py" --root "$root/template" >/dev/null || { echo "validate_skills: errors in template skills"; fail=1; }
+(cd "$root/template" && python3 -m unittest discover -s scripts/skills -p 'test_*.py' >/dev/null 2>&1) || { echo "validate_skills: unit tests failed"; fail=1; }
+# Literature and patterns registry: every pattern cites a registered source and has a valid status.
+python3 "$root/scripts/docs/check_registry.py" "$root" >/dev/null || { echo "check_registry: errors in docs/LITERATURE.md or docs/PATTERNS.md"; fail=1; }
+# Evaluation cases: structure only; the runs themselves are recorded in evals/README.md.
+python3 "$root/scripts/docs/check_evals.py" "$root" >/dev/null || { echo "check_evals: errors in evals/*.json"; fail=1; }
 exit $fail

@@ -20,5 +20,5 @@ Every new helper is a future duplicate unless someone looks first. Look before y
 ## Rules
 
 - A new copy of a function that already exists is a defect, not a style choice. Reviewers reject it.
-- Do not reuse by importing a feature's private code into another feature. Move the shared part to a shared place first.
+- Move the shared part to a shared place, then import it from there. Importing one feature's private code into another couples the two.
 - Searching is not optional for a duplicate-looking name: `formatDate` and `format_date` in two languages are still the same job.

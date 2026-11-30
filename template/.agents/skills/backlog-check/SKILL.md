@@ -1,6 +1,6 @@
 ---
 name: backlog-check
-description: Run the backlog integrity checks (index and item agreement, orphans, done rules) as a gate before finishing a change that touches backlog files.
+description: Runs the backlog integrity checks (index and item agreement, orphans, done rules) as a gate. Use before finishing any change that touches backlog files.
 ---
 
 # Backlog check

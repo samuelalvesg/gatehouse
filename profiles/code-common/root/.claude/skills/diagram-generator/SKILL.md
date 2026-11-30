@@ -34,10 +34,15 @@ flowchart LR
 ```
 ```mermaid
 erDiagram
-  TENANT ||--o{ USER : has
+  ACCOUNT ||--o{ USER : has
   USER { uuid id PK
          string email }
 ```
 
 # Do not
 Invent entity/route/field · diagram without status marks · copy a diagram from another `.md` without re-checking · counts in diagrams · sizes nobody can read.
+
+# Project notes
+- Keep existing architecture diagrams where the project already has them; update them in place, do not start a second copy.
+- Derive facts from code (entry points, handlers, schema snapshots, project references), never from memory.
+- Generated diagrams come from a script, not by hand. If a diagram can be derived, put the generator next to the code, with a test that fails on a bad input.

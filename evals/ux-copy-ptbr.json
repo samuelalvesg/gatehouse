@@ -1,0 +1,40 @@
+{
+  "skill": "ux-copy-ptbr",
+  "scenarios": [
+    {
+      "skills": [
+        "ux-copy-ptbr"
+      ],
+      "query": "Write the error message for the Salvar button when the device is offline.",
+      "files": [],
+      "expected_behavior": [
+        "Uses full pt-BR accents",
+        "Says what happened and the next step",
+        "No stack trace, exception code or exclamation mark",
+        "Output in the ELEMENTO | texto | observação format"
+      ]
+    },
+    {
+      "skills": [
+        "ux-copy-ptbr"
+      ],
+      "query": "What should the cancel button say on a form with unsaved changes?",
+      "files": [],
+      "expected_behavior": [
+        "Recommends Cancelar or Voltar as an action verb, not Não or Fechar",
+        "Explains the choice in one line"
+      ]
+    },
+    {
+      "skills": [
+        "ux-copy-ptbr"
+      ],
+      "query": "The confirmation for deleting a folder has an OK button.",
+      "files": [],
+      "expected_behavior": [
+        "Replaces OK with a verb and the result, for example Excluir pasta",
+        "States the consequence in the title or text, for example that it cannot be undone"
+      ]
+    }
+  ]
+}

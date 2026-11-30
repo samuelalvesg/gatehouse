@@ -1,6 +1,6 @@
 ---
 name: incident-postmortem
-description: Generates blameless post-mortem analysis from incidents, regressions, or production bugs. Focuses on root cause, timeline, contributing factors, and preventive measures.
+description: Generates blameless post-mortem analysis of incidents, regressions or production bugs, covering root cause, timeline, contributing factors and preventive measures. Use after an incident, regression or production bug.
 ---
 # Principles
 - Blameless culture: Analyze system flaws, missing safeguards, and process gaps, never individual human error.

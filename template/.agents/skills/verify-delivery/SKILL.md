@@ -5,27 +5,32 @@ description: Runs this repository's delivery gate (build, lint, tests, migration
 
 # Verify delivery
 
+## Procedure
+
+1. **Detect capability.** Run `command -v <tool>` for each tool the stack needs. A missing tool is `NOT RUN: <tool> missing` for every command that needs it.
+2. **List the gate.** Use the commands of the CI workflow, in CI order. If the repository has no CI, the gate is `NOT VERIFIED` until the owner names the commands.
+3. **Run each command once.** Record PASS, FAIL (with the count) or NOT RUN (with the reason).
+4. **Fix only what failed.** Re-run the failing command after each fix. Run the full gate again at the end.
+5. **Report** with the block below.
+
 ## Rules
-- Detect capability first: `command -v <tools of the stack>`. Missing tool →
-  `NOT RUN: <tool> ausente`; never report green.
-- Never skip, weaken or delete a test to get green.
-- While fixing, re-run only what failed; the full gate again at the end.
-- A test runner that skips tests silently (database, container, device) is
-  FAIL until the skip count is zero or each skip is explained.
-- Keep only failures, totals and skip lines; drop green logs.
 
-## Commands
-<Comandos de entrega na ordem, os mesmos do CI>
+- Report `NOT RUN: <reason>` for a missing tool or a command that did not run, so a skipped check is never read as a pass.
+- Fix the code, or report the failing test. Changing a test is a stated decision with a reason, because a weakened test hides the defect it was written to catch.
+- A test runner that skips tests silently (database, container, device) is FAIL until the skip count is zero or each skip has a stated reason.
+- Keep only failures, totals and skip lines in the report; drop green logs.
 
-Examples by stack (replace the placeholder above and delete this list):
-- .NET: Docker up; `dotnet test <path>/Tests.csproj`; require `Skipped: 0`.
-- Flutter/melos: `melos bootstrap`; `flutter analyze` and `flutter test` in the touched package.
+## Commands by stack (copy the ones that apply into the repository's gate, then delete this list)
+
+- .NET: start Docker; `dotnet test <path>/Tests.csproj`; require `Skipped: 0`.
+- Flutter / melos: `melos bootstrap`; `flutter analyze` and `flutter test` in each touched package.
 - Rust: `cargo fmt --all --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo test --workspace --locked`.
 - Node: `npm ci`; `npm run lint`; `npm test`.
 
 ## Report (same block in the PR body and in `SESSION_HANDOFF.md`)
+
 ```
 VERIFY: <repo> @ <short sha>
-<command> → PASS | FAIL (<n>) | NOT RUN: <motivo>
+<command> → PASS | FAIL (<n>) | NOT RUN: <reason>
 SUITE: total / passed / failed / skipped
 ```

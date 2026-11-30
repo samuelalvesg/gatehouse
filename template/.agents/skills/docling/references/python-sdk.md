@@ -1,5 +1,22 @@
 # Docling Python SDK reference
 
+## Contents
+
+- [Minimal conversion](#minimal-conversion)
+- [Configuring the pipeline with PipelineOptions](#configuring-the-pipeline-with-pipelineoptions)
+- [Native PDF pipeline (no models)](#native-pdf-pipeline-no-models)
+- [VLM pipeline (local inference)](#vlm-pipeline-local-inference)
+- [VLM pipeline (remote API) — SDK only](#vlm-pipeline-remote-api--sdk-only)
+- [Chunking for RAG](#chunking-for-rag)
+- [Inspecting document structure](#inspecting-document-structure)
+- [Batch conversion & error handling](#batch-conversion--error-handling)
+- [Audio / video (ASR)](#audio--video-asr)
+- [Exporting images and tables](#exporting-images-and-tables)
+- [HTML: images on remote hosts](#html-images-on-remote-hosts)
+- [DOCX, XLSX and EPUB size limits](#docx-xlsx-and-epub-size-limits)
+- [Offline / air-gapped models](#offline--air-gapped-models)
+- [Checking versions](#checking-versions)
+
 Use the Python SDK when you need more than a one-off conversion: tuning the
 pipeline, chunking for RAG, inspecting document structure, or embedding Docling
 in an application. The entry point is `DocumentConverter`; behavior is

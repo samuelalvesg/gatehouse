@@ -1,6 +1,6 @@
 ---
 name: tech-debt-triage
-description: Analyzes, categorizes, and prioritizes technical debt, legacy code, and architectural inconsistencies into actionable backlog tasks with clear risk/reward balance.
+description: Analyzes, categorizes and prioritizes technical debt, legacy code and architectural inconsistencies into actionable backlog tasks with a risk and reward balance. Use when planning debt reduction or auditing legacy code.
 ---
 # Debt Categories
 1. **Architecture & Design**: Broken boundaries, cyclic dependencies, missing abstractions.

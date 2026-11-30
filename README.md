@@ -26,7 +26,7 @@ Rules that apply to everyone:
 | `template/` | What goes in your project root: `AGENTS.md`, `CLAUDE.md`, `.agents/` (9 agents, 47 skills, rules, a skills-by-signal index), symlinks for `.claude/` and `.cursor/`, settings, a session handoff file |
 | `template/scripts/` | Deterministic checks the agents and CI can run: backlog tools, docs freshness gate, web and skill security scanners, scope check, Flutter analyze report (see below) |
 | `template/docs/adr-examples/` | Four generic decision records (definition of done, leaf package, code in English, tests in every change) |
-| `docs/` | Notes from evaluating popular skills |
+| `docs/` | Notes from evaluating popular skills; `LITERATURE.md` (sources, with how each was verified) and `PATTERNS.md` (patterns the skills follow, with status), checked by `scripts/docs/check_registry.py` |
 | `profiles/` | Ready-made sets for a kind of repo (`code-repo`, `dart-package`, `flutter-app`); see [`profiles/README.md`](profiles/README.md) |
 | `install.sh` | Copies `template/` or a profile into a repository without overwriting; `--check` lists drift |
 | `tests/validate.sh` | Checks agent and skill frontmatter and that `install.sh` is idempotent |

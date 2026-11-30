@@ -2,11 +2,11 @@
 name: adr-writer
 description: Writes Architecture Decision Records (Nygard format) and diagrams systems with explicit requirements, alternatives, and trade-offs. Use for decisions on architecture, tech stack, or module boundaries.
 ---
-# Repository Convention
-Use the project's ADR folder (commonly `docs/adr/` or `docs/ADR/`). File `NNNN-short-title.md` (next sequential number; check the folder). Sections: **Status** (`Accepted|Proposed|Deprecated|Under review`), **Context**, **Decision**, **Consequences**. Accepted ADRs are immutable: write a new ADR and mark the previous one `Deprecated`. Update the index in the folder's README.
+# Repository Convention (`docs/ADR/README.md`)
+File `NNNN-short-title.md` (next sequential number; check `ls docs/ADR`). Sections: **Status** (`Accepted|Proposed|Deprecated|Under review`), **Context**, **Decision**, **Consequences**. Accepted ADRs are immutable: write a new ADR and mark the previous one `Deprecated`. Update index in README.
 
 # Before Writing
-Search the ADR folder and the project backlog for prior decisions (do not relitigate accepted decisions). Identify functional/non-functional requirements (scale, latency, cost, team), constraints.
+Search `docs/ADR` and project backlog for prior decisions (do not relitigate accepted decisions). Identify functional/non-functional requirements (scale, latency, cost, team), constraints.
 
 # Decision Structure
 1. Requirements and constraints (numbered).
@@ -26,6 +26,3 @@ Ready-to-commit ADR file and index line update. Status `Proposed` until confirme
 
 # Consequences
 - What becomes easier, what becomes harder, and the follow-up actions with owners.
-
-# Diagrams
-- Show packages and what is decided. Mark each part's state: ✅ exists, 🟡 partial, 📝 only recorded, ❓ open. Check the state in the code, or mark it "not verified".

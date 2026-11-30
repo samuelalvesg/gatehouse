@@ -1,6 +1,6 @@
 ---
 name: test-strategy
-description: Defines test coverage plans, test level distribution (unit, integration, contract, E2E), edge cases, and regression test suites for new features and bug fixes.
+description: Defines test coverage plans, the distribution of test levels (unit, integration, contract, end to end), edge cases and regression suites for new features and bug fixes. Use when planning tests for a feature or a bug fix.
 ---
 # Testing Pyramid & Allocation
 1. **Unit Tests (Fast, Isolated, Deterministic)**:

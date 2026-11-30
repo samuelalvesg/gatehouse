@@ -1,6 +1,6 @@
 ---
 name: auto-doc-updater
-description: Keeps documentation alive: when code, contract or architecture changes, updates the owning doc in the SAME change set. Includes a file→owner-agent matrix. Use on every change that alters behavior, API, schema, commands, versions or structure.
+description: Keeps documentation alive by updating the owning document in the same change set as a code, contract or architecture change. Includes a file-to-owner-agent matrix. Use when a change alters behavior, API, schema, commands, versions or structure.
 ---
 # Rule
 Code/contract/architecture/command changed → the owning doc changes **in the same delivery** (same commit/PR, when the user asks for a commit). Stale doc = incomplete change. A fact lives in **one file**; others link to it (`AGENTS.md`).
@@ -12,7 +12,7 @@ Code/contract/architecture/command changed → the owning doc changes **in the s
 4. **Numbers**: never type counts/totals/versions; derive them from a script (`grep -c`, `wc`, build files). Prefer writing no number.
 5. Affected diagram → skill `diagram-generator`.
 6. **Gates** (compare with baseline; old failures do not count): project doc checks (`<doc freshness / link / path checkers>`) and their tests.
-7. Finished backlog item → update `Status` in the item's own file (do not move it). Generated reports are never edited by hand.
+7. Finished work item → update its status in the item's own file (do not move it). Generated reports are never edited by hand.
 8. Report (`evidence-report`): docs touched, what stayed `not verified`.
 
 # Owner matrix (single source; only the owner edits, others ask via handoff)
@@ -28,8 +28,13 @@ Code/contract/architecture/command changed → the owning doc changes **in the s
 | Security findings, `SECURITY.md` | `@secops-engineer` | new/closed finding, dependency |
 | Testing guide, integration-test doc, BDD scenarios | `@qa-engineer` | new convention/suite |
 | Development guide | whoever changed command/env/version | build, env var, SDK |
-| Generated backlog/done reports | **nobody by hand** | — |
+| Generated reports | **nobody by hand** | — |
 | `.claude/SESSION_HANDOFF.md` | active agent | interruption/completion |
 
 # Do not
 Rewrite a whole doc "in passing" · move a doc/item without running the path checker · copy a sentence from another `.md` without re-checking · history comments in docs ("it used to be…") · create a new doc when an existing one serves (reuse).
+
+# Project notes
+- Run the project's own doc checks before you finish a doc change (freshness, broken paths, generated-file checks). If a check cannot run, say so as "not verified".
+- Name an owner for each doc in the project's doc map, and route the change to that owner's agent.
+- Generated reports are never edited by hand: regenerate them with their script.

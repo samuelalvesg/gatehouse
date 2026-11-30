@@ -1,6 +1,6 @@
 ---
 name: incident-postmortem
-description: Generates blameless post-mortem analysis from incidents, regressions, or production bugs. Focuses on root cause, timeline, contributing factors, and preventive measures.
+description: Generates blameless post-mortem analysis of incidents, regressions or production bugs, covering root cause, timeline, contributing factors and preventive measures. Use after an incident, regression or production bug.
 ---
 # Principles
 - Blameless culture: Analyze system flaws, missing safeguards, and process gaps, never individual human error.
@@ -31,12 +31,3 @@ Standard markdown document saved under `docs/incidents/YYYY-MM-DD-incident-title
 # Severity
 - SEV1: service down for everyone. SEV2: a main function degraded. SEV3: a minor function, some users. SEV4: cosmetic.
 - Set the severity from impact, not from how alarming the report sounds; change it as facts arrive.
-
-# Additional guidance
-- Severity: SEV1 service down for all · SEV2 main function degraded · SEV3 minor function, some users · SEV4 cosmetic.
-- Postmortem is filed as an item in the project backlog (with `Status`, action and owner). Timeline in UTC, facts only. Detection: why the alarm did not catch it earlier (telemetry). Never send customer/Slack/e-mail communications; drafts only.
-
-# Project triage
-- Before improvising, read the project's runbook for rollback and reverse-migration steps.
-- Production actions belong to the operator; the agent proposes and documents them.
-- Under pressure, prefer reverting to the last known good state over a forward fix.

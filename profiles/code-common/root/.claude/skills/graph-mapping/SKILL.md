@@ -1,6 +1,6 @@
 ---
 name: graph-mapping
-description: Maps dependencies and blast radius (callers, dependents) before modifying code. Uses graphify if installed, otherwise grep/AST analyzers.
+description: Maps dependencies and blast radius (callers, dependents) of a symbol. Uses graphify if installed, otherwise grep or AST analyzers. Use before modifying code that other code may depend on.
 ---
 
 # Objective
@@ -31,9 +31,3 @@ NOT VERIFIED: ...
 # Rules
 - Report only observed facts. Dynamic reflection or unregistered DI without tests -> state "not verified".
 - Stop once the blast radius is bounded.
-
-# Additional guidance
-- Prefer `graphify` if on PATH or `graphify-out/` exists (`command -v graphify`); never install it unasked.
-- C#: `grep -rn "TypeName" <backend> --include=*.cs` (usages, `: IInterface`, DI registrations `AddScoped/AddTransient`), `Controllers/` for routes, CAP/SignalR handlers for events. Dart: `grep -rn "import .*file"`, `dart analyze` of the touched package, owner in `<frontend>/packages/`. Rust: `grep` in `rust_crates/`, `cargo tree -i <crate>`. Docs: `grep -rn "<term>" docs/`.
-- Classify edges: direct caller · transitive caller (max 2 hops) · test · config/DI · external contract (app, edge gateway, webhook). Mark boundary crossings: module, tenant, backend↔frontend, submodule.
-- Output (≤30 lines): `TARGET / DIRECT / TRANSITIVE / COVERING TESTS / CONTRACT EXTERNO / RISK / NOT VERIFIED`. Dynamic dependencies (reflection, convention DI) not covered → "not verified". Stop when the radius closes.

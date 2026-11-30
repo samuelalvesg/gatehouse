@@ -1,6 +1,6 @@
 ---
 name: test-mutation-audit
-description: Evaluates test suite quality and coverage by introducing artificial faults (mutations) to verify that tests fail when code is defective.
+description: Evaluates test suite quality by introducing artificial faults (mutations) and checking that the tests fail. Use when judging whether a test suite really detects defects.
 ---
 # Mutation Types
 1. **Conditional Mutations**: Invert comparison operators (`>` to `<=`, `==` to `!=`).
