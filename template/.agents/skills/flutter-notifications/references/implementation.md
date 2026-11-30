@@ -18,6 +18,33 @@ if (initial != null) {
 }
 ```
 
+## Background Message Handler
+
+Runs in its own isolate: a top-level function, with no access to app state.
+
+```dart
+@pragma('vm:entry-point')
+Future<void> onBackgroundMessage(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  // Store or process the data. Navigation happens only on a tap.
+}
+
+// In main(), before runApp:
+FirebaseMessaging.onBackgroundMessage(onBackgroundMessage);
+```
+
+## Local Notification That Launched the App
+
+```dart
+final details = await local.getNotificationAppLaunchDetails();
+if (details?.didNotificationLaunchApp ?? false) {
+  final payload = details!.notificationResponse?.payload;
+  WidgetsBinding.instance.addPostFrameCallback((_) => onOpenRoute(decodeRoute(payload)));
+}
+```
+
+Method signatures change between plugin versions: check these examples against the versions in the lock file (not compiled here).
+
 ## Service Skeleton
 
 ```dart

@@ -20,10 +20,10 @@ Model the design before the code is written, and again when it changes. The outp
 | Threat ID | Element | STRIDE | Threat | Control | Status | Owner |
 |---|---|---|---|---|---|---|
 
-Status: `MITIGATED` (control exists and is verified), `OPEN` (no control yet, decision needed), `ACCEPTED` (risk taken by a named person, with a reason). Never leave a threat without a status. A control that is described but not verified is `OPEN` until verified.
+Status: `MITIGATED` (control exists and is verified), `OPEN` (no control yet, decision needed), `ACCEPTED` (risk taken by a named person, with a reason). Give every threat a status, so no row is left without a decision. A control that is described but not verified is `OPEN` until verified.
 
 ## Rules
 
-- Do not invent threats to fill the table. A small, accurate model is better than a long one.
+- List only threats the model supports, so the table stays short and accurate.
 - Describe the design as it is, not as it should be. If the design is unknown, say so and mark the affected rows `NOT VERIFIED`.
 - Re-run the model when a new trust boundary or a new privileged role appears.

@@ -30,7 +30,7 @@ Pipeline: `@spec-analyst` → `@architect` → `@developer` (one copy per stack)
 By trigger: `@secops-engineer` (security, dependencies, release), `@sre-database` (migration, query, telemetry), `@refactoring-architect` (debt, separate diff), `@copywriter-humanizer` (writing and humanized review of documents, PRs, issues and UI text).
 
 - **One owner at a time.** Only `@architect` and `@spec-analyst` change spec and contract; only developers change production code; only `@qa-engineer` changes acceptance tests; `@reviewer` and `@secops-engineer` only read.
-- **Handoff** is the only channel between agents (≤25 lines). Protocol keywords and fields are in English, because agents parse them:
+- **Shared state.** The handoff and the backlog item are the only shared state. The receiver reads the item's `## Spec` and the handoff's `DECISIONS` before acting, and does not inherit chat context. Protocol keywords and fields are in English, because agents parse them (≤25 lines):
 ```
 HANDOFF @de → @para
 ITEM: <caminho do item de backlog>
@@ -39,10 +39,13 @@ OUT: <o que NÃO mexer>
 CONTRACT: <rota/DTO/evento, antes → depois>
 SCENARIOS: <ids da spec que o QA vai testar>
 RISKS: <migration? contrato? multi-tenant?>
+DECISIONS: <decisões já tomadas, cada uma com ADR ou id da spec>
+OPEN: <perguntas para o usuário ou para o próximo agente>
 ORDER: <quem primeiro>
 ENVIRONMENT: <shell? ferramentas que faltam>
 ```
-- **Return** (keywords in English, as agents parse them): `RETURN @de → @para | STATUS: OK|BLOCKED|DIVERGENT` + DONE / NOT RUN / PENDING. Outside SCOPE or a divergent spec → `BLOCKED` to `@architect`; never expand the scope alone.
+- **Return** (keywords in English, as agents parse them): `RETURN @de → @para | STATUS: OK|BLOCKED|DIVERGENT` + DONE / NOT RUN / PENDING + `CALLS: tools=<n> tokens=<n|NOT VERIFIED> source=<ollama|harness|manual>`. Outside SCOPE or a divergent spec → `BLOCKED` to `@architect`; never expand the scope alone.
+- **Prefer one agent.** This is a recommendation until two weeks of `CALLS` data exist. Bring in a specialist only for a trigger (contract change, security, migration, cross-layer scope); the handoff records the trigger or "none (single agent)". QA and reviewer keep separate contexts, because independent verification is a valid reason to split.
 - In Claude Code: the `Agent` tool with `subagent_type: <name>` and the literal handoff as the prompt (the subagent does not inherit the conversation). Without subagents: open `.claude/agents/<name>.md` and switch role by writing `[ROLE: @name]`.
 
 **Hard limits (no agent does these alone):** merge or a PR marked ready without green tests; touching credentials, `.env` or production; deleting what it did not create; sending data to an external service; weakening, skipping or deleting a test to make it pass.

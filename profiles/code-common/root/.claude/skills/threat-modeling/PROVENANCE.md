@@ -1,7 +1,10 @@
 # Provenance
 
-- type: own
-- source: Symmetris repository (.agents/skills); authorship confirmed by the author on 2026-11-26
-- license: project license (no third-party license applies)
-- changes: n/a; not compared with third-party text in this check
-- last_checked: 2026-11-26 (classification only; upstream not re-compared in this check)
+- type: inspired by principles and checklists, no code copied
+- source: STRIDE method (public)
+- license: public method
+- commit: NOT VERIFIED (not a git source, or not recorded)
+- copied: not applicable
+- changes: written for this repository
+- last_checked: 2026-11-24 (metadata only; sources not compared)
+- changes (2026-11-30): negative rules rephrased as the action to take, with the reason; body otherwise unchanged.

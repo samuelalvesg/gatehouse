@@ -7,3 +7,4 @@
 - copied: NOT VERIFIED
 - changes: rewritten and adapted; no connectors to external services
 - last_checked: 2026-11-24 (upstream HEAD 5e504ae; word overlap with the upstream file 0.12-0.20, consistent with a rewrite; copy commit still not recorded)
+- changes (2026-11-30): description rewritten to state when to use the skill (third person, trigger phrase); body unchanged.

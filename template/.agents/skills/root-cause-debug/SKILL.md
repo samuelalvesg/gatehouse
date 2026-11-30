@@ -1,6 +1,6 @@
 ---
 name: root-cause-debug
-description: Investigates software bugs and unexpected behaviors down to their fundamental root cause using structured hypotheses and reproducible evidence, not superficial patches.
+description: Investigates software bugs and unexpected behaviour down to their root cause, using structured hypotheses and reproducible evidence rather than superficial patches. Use when a bug's cause is unknown.
 ---
 # Systematic Debugging Protocol
 1. **Reproduce**: Establish a minimal, reproducible test case or script demonstrating the failure consistently.
@@ -8,7 +8,7 @@ description: Investigates software bugs and unexpected behaviors down to their f
 3. **Trace**: Inspect logs, stack traces, variable values, and timing. Differentiate symptoms from root causes.
 4. **Identify Root Cause**: State exactly why the defect occurs (e.g. state mutation, unhandled race condition, precision loss, schema mismatch).
 5. **Verify Fix**: Implement the minimal fix. Confirm that the reproducible test now passes and no existing tests regress.
-6. **Regression Guard**: Commit the regression test alongside the fix.
+6. **Regression Guard**: Keep the regression test in the same change as the fix. Commit only when the user asks.
 
 # Diagnostic Output (<= 25 lines)
 ```

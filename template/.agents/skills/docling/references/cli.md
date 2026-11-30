@@ -1,5 +1,16 @@
 # Docling CLI reference
 
+## Contents
+
+- [Basics](#basics)
+- [Picking a pipeline (PDF / images)](#picking-a-pipeline-pdf--images)
+- [OCR (scanned PDFs and images)](#ocr-scanned-pdfs-and-images)
+- [Tables, enrichment, and other content](#tables-enrichment-and-other-content)
+- [Common situations](#common-situations)
+- [Remote VLM services from the CLI](#remote-vlm-services-from-the-cli)
+- [Offline models](#offline-models)
+- [Quick verification checklist](#quick-verification-checklist)
+
 For Granite, Parakeet, and Nemotron ASR, select `--asr-model granite_speech_5_0_2b`
 (or another speech preset). Install `docling-slim[models-asr-inline]` for all engines,
 `docling-slim[feat-asr-transformers]` for Transformers, or

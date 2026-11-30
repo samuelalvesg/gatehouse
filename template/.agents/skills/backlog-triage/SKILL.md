@@ -5,7 +5,7 @@ description: Read a file-per-item backlog and report facts about it (open and do
 
 # Backlog triage
 
-Triage reads the backlog and reports. It never edits an item, never changes a status and never classifies an item by model.
+Triage reads the backlog and reports. It leaves items, statuses and classifications unchanged, so the owner keeps every decision.
 
 ## Procedure
 
@@ -15,7 +15,7 @@ Triage reads the backlog and reports. It never edits an item, never changes a st
 
 ## Flags
 
-- `done-with-open-items`: the status says done, but the body still has an open checkbox. Either the status is wrong or the checkbox is stale. Decide with the owner; do not pick one yourself.
+- `done-with-open-items`: the status says done, but the body still has an open checkbox. Either the status is wrong or the checkbox is stale. Ask the owner which one is right.
 - `state-in-title`: the title carries state such as `[x]`, `~~` or "DONE". Titles name work; state belongs in the status field.
 - `empty-body`: nothing after the metadata line. Either the body was cut or the item was never written.
 

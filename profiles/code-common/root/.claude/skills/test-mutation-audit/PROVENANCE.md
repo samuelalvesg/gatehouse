@@ -1,7 +1,11 @@
 # Provenance
 
-- type: inspired
-- source: principles of morluto/rea (MIT) and storytold/craft-anything (Apache-2.0/MIT), per Symmetris .claude/NOTICE.md (author declaration, 2026-11-24)
-- license: no code, text or name copied
-- changes: ideas rewritten for this repository
-- last_checked: 2026-11-26 (classification only; upstream not re-compared in this check)
+- type: inspired by principles, no text or code copied
+- source: https://github.com/storytold/craft-anything
+- license: Apache-2.0/MIT
+- commit: NOT VERIFIED (principles only; no commit recorded)
+- copied: not applicable
+- changes: written for this repository
+- last_checked: 2026-11-24 (metadata only; upstream not compared)
+- changes (2026-11-30): description rewritten to state when to use the skill (third person, trigger phrase); body unchanged.
+- changes (2026-11-30): review corrections (safety, factual errors, broken references or strict-YAML frontmatter).

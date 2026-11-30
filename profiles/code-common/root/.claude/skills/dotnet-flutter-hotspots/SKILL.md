@@ -1,6 +1,6 @@
 ---
 name: dotnet-flutter-hotspots
-description: Review checklist of frequent defects in C#/.NET services and Flutter/Dart apps: async misuse, EF Core pitfalls, DI lifetimes, cancellation, disposal, state management, rebuild/stream leaks, offline/sync. Use when reviewing or writing C# backend code or Flutter code.
+description: "Review checklist of frequent defects in C#/.NET services and Flutter/Dart apps: async misuse, EF Core pitfalls, DI lifetimes, cancellation, disposal, state management, rebuild/stream leaks, offline/sync. Use when reviewing or writing C# backend code or Flutter code."
 ---
 # C# / .NET
 - **Async**: async all the way; no `.Result`/`.Wait()`; `CancellationToken` as last parameter and passed down; `ConfigureAwait(false)` in libraries; no `async void` except event handlers; don't fire-and-forget without error handling (use hosted services/queues).
@@ -13,8 +13,9 @@ description: Review checklist of frequent defects in C#/.NET services and Flutte
 # Flutter / Dart
 - **State**: single owner per piece of state; Riverpod providers scoped and disposed (`autoDispose` where appropriate), no logic in `build()`, no `BuildContext` across async gaps (check `mounted`), immutable models.
 - **Streams/timers**: cancel subscriptions/timers/controllers in `dispose`; avoid multiple listeners on single-subscription streams; for high-rate data batch per frame and keep last value per key.
-- **Rebuilds**: `const` constructors, narrow selectors, split widgets, builders with keys for lists, `RepaintBoundary` for heavy paint; profile in profile mode (`performance-profiling`).
-- **Async/UI**: show loading/empty/error/offline states; never `await` heavy work on the UI isolate (use isolates or Rust FFI); handle every `Future` error.
+- **Rebuilds**: `const` constructors, narrow selectors (`ref.watch(provider.select(...))`), split widgets, builders with keys for lists, `RepaintBoundary` for heavy paint; profile in profile mode (`performance-profiling`).
+- **Lists and images**: `ListView.builder` for long lists (a plain `ListView(children: ...)` builds every item); paginate network lists (about 20 items per page); set `memCacheWidth`/`maxWidth` when loading images; parse large JSON with `compute()`; check repaints with `debugRepaintRainbowEnabled`.
+- **Async/UI**: show loading/empty/error/offline states; run CPU-heavy work off the UI isolate (`Isolate.run`, `compute()` or asynchronous Rust FFI), because `await` alone does not move work off it; handle every `Future` error.
 - **Offline/sync**: local DB as source of truth (Drift), queue writes with idempotency keys, conflict policy written down, visible sync state; request errors → fallback, never crash.
 - **Platform/FFI**: generated bindings regenerated not edited; web vs native conditional imports; permissions and lifecycle handled.
 - **Tests**: widget tests for the 5 states, provider tests with overrides, golden tests only for stable UI, integration test that the app starts (cold start + native core responds).

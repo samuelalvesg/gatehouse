@@ -16,7 +16,7 @@ One table, then the fixes.
 
 - Status: `PASS`, `FAIL`, `N/A` (stack or feature absent), `NOT VERIFIED`. Severity for `FAIL`: `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`; otherwise `-`.
 - After the table: file path and exact fix for every `CRITICAL` or `HIGH` `FAIL`.
-- Run the project's pattern scanner first, if it has one. Confirm each hit by reading the file; a scanner `PASS` is not a verdict.
+- Run `scripts/security/scan_web_patterns.py` first. Confirm each hit by reading the file; a scanner `PASS` is not a verdict.
 
 ## A. Secrets and environment
 - **A1** No service keys, private tokens or passwords in public variables (`NEXT_PUBLIC_*`, `VITE_*`, client bundles).

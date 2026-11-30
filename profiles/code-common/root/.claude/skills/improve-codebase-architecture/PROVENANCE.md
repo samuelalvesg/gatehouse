@@ -1,7 +1,10 @@
 # Provenance
 
 - type: derived
-- source: mattpocock/skills, https://github.com/mattpocock/skills (grill-me derives from its grilling skill)
-- license: MIT (Matt Pocock)
-- changes: adapted; origin per Symmetris .claude/NOTICE.md (author declaration, 2026-11-24)
-- last_checked: 2026-11-26 (classification only; upstream not re-compared in this check)
+- source: https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md
+- license: MIT, Matt Pocock (Copyright 2026) (confirmed from the upstream LICENSE file, 2026-11-24)
+- commit: 2aba581 (first commit that added the skill to the gatehouse template)
+- changes: nearly verbatim (71 lines, 2 changed lines)
+- last_checked: 2026-11-24 (upstream text compared directly with the copy)
+- changes (2026-11-30): description rewritten to state when to use the skill (third person, trigger phrase); body unchanged.
+- changes (2026-11-30): review corrections (safety, factual errors, broken references or strict-YAML frontmatter).

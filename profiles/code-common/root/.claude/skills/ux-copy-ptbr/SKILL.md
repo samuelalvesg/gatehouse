@@ -1,6 +1,6 @@
 ---
 name: ux-copy-ptbr
-description: UI copy guidelines for Brazilian Portuguese (pt-BR): buttons, errors, empty states, confirmation dialogs, capitalization, punctuation and a human tone. Use when writing or reviewing user-facing text in pt-BR.
+description: "UI copy guidelines for Brazilian Portuguese (pt-BR): buttons, errors, empty states, confirmation dialogs, capitalization, punctuation and a human tone. Use when writing or reviewing user-facing text in pt-BR."
 ---
 # Process
 
@@ -16,4 +16,4 @@ description: UI copy guidelines for Brazilian Portuguese (pt-BR): buttons, error
 # Output format
 `ELEMENT | text | note`
 
-Give at most three alternatives, and only when tone is the user's decision.
+Give at most three alternatives, and only when tone is the user's decision. The locale file holds example rows.

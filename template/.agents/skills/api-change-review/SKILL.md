@@ -1,6 +1,6 @@
 ---
 name: api-change-review
-description: Review of a change to a public or cross-team API (HTTP, gRPC, events, webhooks): compatibility, versioning, deprecation, delivery guarantees and limits at the boundary. Use when a change alters a request, response, event schema or webhook payload.
+description: "Review of a change to a public or cross-team API (HTTP, gRPC, events, webhooks): compatibility, versioning, deprecation, delivery guarantees and limits at the boundary. Use when a change alters a request, response, event schema or webhook payload."
 ---
 
 # API change review

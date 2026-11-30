@@ -7,3 +7,4 @@
 - copied: not applicable
 - changes: written for this repository
 - last_checked: 2026-11-24 (metadata only; upstream not compared)
+- changes (2026-11-30): description rewritten to state when to use the skill (third person, trigger phrase); body unchanged.

@@ -1,6 +1,6 @@
 ---
 name: openspec-validation
-description: Validates functional and technical specifications against OpenSpec standards, ensuring completeness, testability, contract consistency, and unambiguous acceptance criteria.
+description: Validates functional and technical specifications against OpenSpec standards for completeness, testability, contract consistency and unambiguous acceptance criteria. Use when a specification is written or changed.
 ---
 # Checklist
 1. **Unambiguous Requirements**: No vague qualifiers ("fast", "scalable", "user-friendly") without measurable numeric targets (e.g. p95 < 200ms).

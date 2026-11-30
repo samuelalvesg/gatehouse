@@ -22,7 +22,7 @@ Measure → change **one** thing → measure. Only on a local/Testcontainers dat
 7. **Test**: assert the command count (query counter) and that the plan uses the index, in a database-backed test.
 8. **Index migration**: `CREATE INDEX CONCURRENTLY` on large tables (outside a transaction); run the migration checker; regenerate EF compiled models if used.
 
-# Output checklist
+# Before reporting
 - [ ] Before/after: `Execution Time`, `Buffers`, query count
 - [ ] New index justified and owned (which query)
 - [ ] No write regression (insert N rows measured)
@@ -31,3 +31,7 @@ Measure → change **one** thing → measure. Only on a local/Testcontainers dat
 
 # Output (≤15 lines)
 `QUERY | problem | change | before → after | risk`.
+
+# Project notes
+- Run the project's migration checks after an index change, and regenerate any compiled model or query cache the project keeps.
+- Keep database-backed tests in the project's integration suite, and make sure they actually ran, not only that they passed.

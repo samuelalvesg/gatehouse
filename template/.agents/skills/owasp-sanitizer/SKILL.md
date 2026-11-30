@@ -1,8 +1,11 @@
 ---
 name: owasp-sanitizer
-description: Audits code and dependencies against OWASP Top 10 vulnerabilities, insecure defaults, sanitization flaws, authentication bypasses, and secret leaks.
+description: Audits code and dependencies against OWASP Top 10 vulnerabilities, insecure defaults, sanitization flaws, authentication bypasses and secret leaks. Use before a release or when reviewing security-sensitive code.
 ---
 # Security Checklist
+
+These six areas are a subset of the OWASP Top 10, not all of it. Name in the report what was not covered (for example SSRF, insecure design, logging and monitoring).
+
 1. **Injection (SQL, Command, LDAP, NoSQL)**:
    - Ensure parameterized queries and ORM abstractions. Reject string interpolation in SQL/raw commands.
 2. **Broken Authentication & Authorization**:

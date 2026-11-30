@@ -1,6 +1,6 @@
 ---
 name: graph-mapping
-description: Maps dependencies and blast radius (callers, dependents) before modifying code. Uses graphify if installed, otherwise grep/AST analyzers.
+description: Maps dependencies and blast radius (callers, dependents) of a symbol. Uses graphify if installed, otherwise grep or AST analyzers. Use before modifying code that other code may depend on.
 ---
 
 # Objective

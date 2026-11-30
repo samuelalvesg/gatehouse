@@ -1,6 +1,6 @@
 ---
 name: evidence-report
-description: Generates fact-based evidence reports for code reviews, QA audits, and security assessments. Every claim must link directly to concrete lines of code or test executions.
+description: Generates fact-based evidence reports for code reviews, QA audits and security assessments, where every claim links to concrete lines of code or test executions. Use when a review, audit or assessment must be reported with proof.
 ---
 # Evidence Reporting Standards
 - Zero unverified assumptions: Every finding must include `file:line`, the observed behavior, and the expected behavior.
@@ -28,6 +28,3 @@ description: Generates fact-based evidence reports for code reviews, QA audits, 
 ## Verdict
 APPROVED | APPROVED WITH NOTES | REJECTED
 ```
-
-# Additional guidance
-Evidence levels: OBSERVED / DERIVED / INFERRED / UNKNOWN. Finding classes: `REPRODUCED DEFECT` (steps + output; only this one counts as a bug) · `SUPPORTED LIMITATION` · `DESIGN OPPORTUNITY` · `HYPOTHESIS` · `EVIDENCE UNAVAILABLE`. Minimum fields: `FINDING | LEVEL | EVIDENCE (file:line or command+output) | COVERAGE | LIMITE/NOT VERIFIED | ACTION`. Missing data: write `INSUFFICIENT DATA: <what is missing>` and ask. Group duplicates by root cause. Never repeat a fact from another `.md` without re-checking (`AGENTS.md` documentation rule).

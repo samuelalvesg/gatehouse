@@ -15,7 +15,7 @@ release), `@refactoring-architect` (debt, in a diff separate from features),
 - One owner at a time. Only `@architect` and `@spec-analyst` change specs and
   contracts; only `@developer` changes production code; only `@qa-engineer`
   changes acceptance tests; `@reviewer` and `@secops-engineer` only read.
-- The handoff is the only channel between agents (25 lines at most).
+- The handoff and the backlog item are the only shared state between agents (25 lines at most). Agents do not inherit chat context.
 
 ```
 HANDOFF @from → @to
@@ -25,6 +25,8 @@ OUT: <what must NOT be touched>
 CONTRACT: <public API, before → after>
 SCENARIOS: <spec scenario ids the QA will test>
 RISKS: <public API break? generated code? new dependency?>
+DECISIONS: <decisions already taken, each with its ADR or spec id>
+OPEN: <questions for the user or the next agent>
 ORDER: <who goes first>
 ENVIRONMENT: <shell? tools that are missing?>
 ```

@@ -18,7 +18,15 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 
-from backlog_lib import ALLOWED_STATUSES, INDEX_PATH, ITEMS_DIR, status_is_allowed
+from backlog_lib import (
+    ALLOWED_STATUSES,
+    DONE_PREFIX,
+    INDEX_PATH,
+    ITEMS_DIR,
+    index_line,
+    insert_index_row,
+    status_is_allowed,
+)
 
 
 def slugify(text: str) -> str:
@@ -39,10 +47,6 @@ def item_text(epic: str, item_id: str, title: str, status: str, today: str) -> s
     )
 
 
-def index_line(item_id: str, epic: str, title: str, status: str, link: str) -> str:
-    return f"| `{item_id}` | {epic} | {title} | {status} | [open]({link}) |"
-
-
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=".")
@@ -57,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"status not allowed: {args.status}", file=sys.stderr)
         return 2
     index = root / INDEX_PATH
-    if not index.is_file() or "| `" not in index.read_text(encoding="utf-8"):
+    if not index.is_file() or not re.search(r"^(\| `|\|---)", index.read_text(encoding="utf-8"), re.M):
         print(f"index has no table: {INDEX_PATH}", file=sys.stderr)
         return 2
 
@@ -72,8 +76,10 @@ def main(argv: list[str] | None = None) -> int:
 
     link = path.relative_to(root / INDEX_PATH.parent).as_posix()
     lines = index.read_text(encoding="utf-8").splitlines(keepends=True)
-    last_row = max(i for i, l in enumerate(lines) if l.startswith("| `"))
-    lines.insert(last_row + 1, index_line(args.item_id, args.epic, args.title, args.status, link) + "\n")
+    if args.status.startswith(DONE_PREFIX):
+        print(f"created {path.relative_to(root)} (done items have no index row)")
+        return 0
+    insert_index_row(lines, index_line(args.item_id, args.epic, args.title, args.status, link))
     index.write_text("".join(lines), encoding="utf-8")
 
     print(f"created {path.relative_to(root)} and its index row")

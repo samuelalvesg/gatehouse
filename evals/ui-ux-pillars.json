@@ -1,0 +1,42 @@
+{
+  "skill": "ui-ux-pillars",
+  "scenarios": [
+    {
+      "skills": [
+        "ui-ux-pillars"
+      ],
+      "query": "Review this Flutter screen for a 1280 dp desktop window. The chat list and the conversation are stretched across the full window as two equal columns.",
+      "files": [],
+      "expected_behavior": [
+        "Classifies 1280 dp as the large class",
+        "Allows one or two panes at large, and flags the stretched content against the maximum content width",
+        "Cites ui-ux-pillars section 1 and the pane table",
+        "Marks anything not measured as NOT VERIFIED"
+      ]
+    },
+    {
+      "skills": [
+        "ui-ux-pillars"
+      ],
+      "query": "A 700 dp tablet screen shows a dense data table next to a form. Should it use two panes?",
+      "files": [],
+      "expected_behavior": [
+        "Classifies 700 dp as medium",
+        "Recommends one pane because the content is dense",
+        "Mentions two panes only for low-density content at medium"
+      ]
+    },
+    {
+      "skills": [
+        "ui-ux-pillars"
+      ],
+      "query": "A loading spinner stays on screen for 15 seconds with no text and no cancel button.",
+      "files": [],
+      "expected_behavior": [
+        "Marks Nielsen heuristic 1 as FAIL or NOT VERIFIED with the reason",
+        "States that past 10 s the screen needs progress with an estimate or a cancel option",
+        "Does not claim a measured time unless one was measured"
+      ]
+    }
+  ]
+}

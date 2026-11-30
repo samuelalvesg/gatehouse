@@ -1,6 +1,6 @@
 ---
 name: authorized-testing
-description: Rules for any active test of a system (validating a finding, probing a staging app, checking a control under load): written scope, authorization, safe fixtures, a verifier before a finding is reported, and the report format. Use before running any test that sends traffic to a running system.
+description: "Rules for any active test of a system (validating a finding, probing a staging app, checking a control under load): written scope, authorization, safe fixtures, a verifier before a finding is reported, and the report format. Use before running any test that sends traffic to a running system."
 ---
 
 # Authorized testing
@@ -9,7 +9,7 @@ Testing a running system is allowed only with written authorization for that exa
 
 ## Before any test
 
-1. **Scope file.** The owner writes a scope file (owner, who authorized, environment, valid dates, allowed hosts). Check it with the project's scope-check tool if it has one; otherwise check it by hand and record that. A failed check stops the work.
+1. **Scope file.** The owner writes a scope file (owner, who authorized, environment, valid dates, allowed hosts). Check it with `python3 scripts/security/scope_check.py <scope.json> <target>`. Exit 0 is required; anything else stops the work.
 2. **Environment.** Staging, or a copy created for the test. Never production, unless the scope file says so in writing.
 3. **Fixtures.** Dummy accounts, dummy data, dummy payment methods. No real users, no other tenants' data.
 4. **Limits.** Load and availability tests run only on a dedicated environment. Do not test availability on a shared service.

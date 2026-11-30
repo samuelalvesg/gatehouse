@@ -1,38 +1,88 @@
 ---
 name: ui-ux-pillars
-description: UI/UX review checklist for Flutter shared components and screens, grounded in Material 3 adaptive guidance, WCAG 2.2 and NN/g heuristics. Use when reviewing or building navigation shells, themes, tokens, error and empty states, or when asked to review a UI against references.
+description: UI/UX review checklist for Flutter shared components and screens, grounded in Material 3 adaptive guidance, WCAG 2.2, Nielsen's 10 usability heuristics and mobile-first performance. Use when reviewing or building navigation shells, themes, tokens, states, error and empty states, or when asked to review a UI against references.
 ---
-# UI/UX pillars (check each, cite file:line, never claim a contrast or layout result you did not measure)
 
-## 1. Adaptive layout
-- Decide by **width of the space the widget gets** (`LayoutBuilder`), not by orientation or device type. Material window classes: compact < 600 dp, medium 600–839, expanded ≥ 840.
-- Navigation: compact = bottom bar (or modal drawer); medium = rail; expanded = extended rail or permanent drawer. Rail only with 3+ destinations.
-- Do not stretch content across wide windows (max content width, panes).
+# UI/UX pillars
+
+Check each section and cite file:line. Claim a contrast, layout or timing result only after measuring it. Anything judged only by reading code is `NOT VERIFIED`.
+
+## Procedure
+
+1. **Pick the scope**: the screen or shared component, and its states (default, loading, empty, error).
+2. **Run sections 1 to 8** on that scope. Skip a section only with a reason written in the report.
+3. **Record each finding** with file:line, the reference that backs it (section, WCAG number, heuristic number), and a priority (high, medium, low).
+4. **Mark the rest** as `NOT VERIFIED` (for example, screen-reader behaviour, real device timing).
+
+## 1. Adaptive layout (mobile first, then scale up)
+- **Design the phone layout first.** Every screen is complete and usable in one column at the compact width. Wider layouts add space and panes; what a screen does stays the same at every width. This is progressive enhancement, Wroblewski's "mobile first" (2011), applied to Flutter's window classes.
+- Decide by **width of the space the widget gets** (`LayoutBuilder`), not by orientation or device type. Material 3 window classes: compact < 600 dp; medium 600–839 dp; expanded 840–1199 dp; large 1200–1599 dp; extra-large ≥ 1600 dp. A breakpoint that uses orientation is a finding (the phone in landscape gets a rail, a narrow desktop window gets a bottom bar).
+- **Pane pattern by class:**
+
+| Class | Layout | Use |
+|---|---|---|
+| Compact | One pane; bottom bar or modal drawer; detail opens as a new route | Phone, narrow window |
+| Medium | Navigation rail + one pane | Tablet portrait, half-screen window |
+| Expanded | List-detail: list (or navigation) on the left, detail on the right; a supporting pane can collapse | Tablet landscape, desktop window |
+| Large | One or two panes: list-detail, with a supporting pane only when it can collapse | Desktop window |
+| Extra-large (≥ 1600 dp) | Up to three panes: navigation, main content, supporting content (for example, the chat list of WhatsApp Web or a conversation panel). Pointer device required | Ultra-wide monitor, pointer device |
+
+- At medium, use two panes only for low-density content with clear actions (for example, a settings view). Dense content stays in one pane.
+- Use the rail only with 3 or more destinations.
+- **Five questions when moving across breakpoints** (Material 3): what is revealed, how the screen is divided, what is resized, what is repositioned, what is swapped (for example, a navigation bar becomes a rail). Keep 40–60 characters per line for text at every breakpoint.
+- **Route versus pane.** The route decides the main pane. Side panes are UI state in the state layer (for example, a provider), not routes, so the same action opens a route on compact and a pane on expanded. One function decides which, so callers stay free of width checks.
+- **Keep state when the width changes.** Build one widget tree and hide or show its parts. Show or hide parts instead of swapping `if (wide) Row(...) else Column(...)`, because a branch swap remounts the content and loses scroll, focus and typed text. The `EquipesShell` of Symmetris already handles this with one `Flex` of variable axis.
+- **Show a pointer, not a copy.** If a supporting pane shows a conversation, the main pane links to it, because two copies of one input and scroll drift apart.
+- **Pointer and desktop.** Three panes need a mouse or a wide display. A large tablet in landscape does not need three tappable panes. Gate the three-pane layout with the pointer kind as well as the width.
+- Set a maximum content width, so content does not stretch across a wide window.
+- Breakpoints are starting points. Validate each one on a real window of that width, and test the boundary values (599, 600, 1199, 1200, 1599, 1600 dp).
 
 ## 2. Tokens and theme
 - Light and dark come from one path (`ColorScheme.fromSeed(brightness:)`); no hard-coded `Colors.*` in text styles or widgets.
-- Use Material color pairs (`errorContainer` with `onErrorContainer`, `primary` with `onPrimary`); status colors beyond the scheme (success, warning) go in a `ThemeExtension` with `on*` pairs.
-- Type scale derived from `textTheme` (all roles, one title family, one body family); fonts that download at runtime are a decision to record (offline, privacy).
+- Use Material colour pairs (`errorContainer` with `onErrorContainer`, `primary` with `onPrimary`). Status colours beyond the scheme (success, warning) go in a `ThemeExtension` with `on*` pairs.
+- Type scale derived from `textTheme` (all roles, one title family, one body family). A font downloaded at runtime is a decision to record (offline, privacy).
 - Spacing from a 4/8 scale constant, not literals.
+- Consistency (Nielsen 4): the same control, label and token for the same job on every screen. Check the screen against the other screens of the same flow.
 
 ## 3. Accessibility (see `a11y-audit` for the full list)
-- Custom tap targets (`GestureDetector`, `InkWell` with fixed size) ≥ 48 dp, keyboard focus, hover/focus state, `Semantics` (label, `button`, `selected`, `expanded`).
-- Keyboard: Tab order follows reading order; arrows move between sibling destinations; Enter/Space activate; a focus ring visible against both themes (keyboard only); shortcuts documented, switchable off, and not colliding with browser or OS ones (Alt+digit, not Ctrl+digit). Test with `sendKeyEvent`.
-- Text scale 200% and `MediaQuery.disableAnimationsOf`: nothing truncates, motion collapses to `Duration.zero`.
+- Custom tap targets (`GestureDetector`, `InkWell` with a fixed size) meet the platform target (48 dp Android, 44 pt iOS); WCAG 2.2 AA minimum is 24 px (2.5.8).
+- Keyboard: Tab order follows reading order; arrows move between sibling destinations; Enter and Space activate; a focus ring is visible against both themes. Test with `sendKeyEvent`.
+- Text scale 200%: nothing truncates. Motion checks use `MediaQuery.disableAnimationsOf(context)`.
 
 ## 4. States and feedback
-- Every component lists default, hover, focus, pressed, disabled, loading, empty, error.
-- Errors (NN/g heuristic 9): next to the source, never color alone, say what happened and how to recover, no blame, announced (`liveRegion`), with an action when one exists.
+- Every component lists default, hover, focus, pressed, disabled, loading, empty and error.
+- Visibility of status (Nielsen 1): every action that takes time shows feedback. Under about 1 s, a busy indicator is optional; from about 1 s, show progress; from about 10 s, show progress with an estimate or a cancel option (Nielsen, *Usability Engineering*, 1993, based on the response-time limits of Miller, 1968). `NOT VERIFIED` for timing until measured.
+- Errors (Nielsen 9): next to the source, pair colour with text or an icon, because colour alone does not reach every user, say what happened and how to recover, no blame, announced (`liveRegion`), with an action when one exists.
 
 ## 5. Public API of shared packages
-- Labels, tooltips and messages come from parameters (no fixed language); changed defaults are breaking: CHANGELOG and version.
+- Labels, tooltips and messages come from parameters (no fixed language). Changed defaults are breaking: CHANGELOG and version.
 - Each finding ships with a widget test (semantics, text scale, dark theme, narrow and wide width).
 
 ## 6. Motion and shared elements
 - Pick the Material pattern by relationship: container transform (card to detail), shared axis (spatial or flow), fade through (unrelated destinations such as bottom-bar tabs), fade (dialogs, menus).
-- `Hero` needs a route push; a tab switch is not a route, and Hero does not work inside `OpenContainer` or `PageTransitionSwitcher`. Check `HeroController` per navigator when using nested or shell routes.
-- Durations and curves come from one token set; animate `transform` and `opacity`; reduced motion turns movement into a cut.
+- `Hero` needs a route push. A tab switch is not a route. Whether `Hero` works inside `OpenContainer` or `PageTransitionSwitcher` is `NOT VERIFIED` until tested on the project's Flutter version.
+- Durations and curves come from one token set. Animate `transform` and `opacity`. With reduced motion, movement becomes a cut.
 - Check `animations` (first-party package) compatibility with the UI library in use before proposing it.
 
+## 7. Usability: Nielsen's heuristics
+
+Three heuristics are checked elsewhere: 2 (match with the real world) in `ux-copy-ptbr`; 4 (consistency) in section 2; 9 (error recovery) in section 4. Check the others here:
+
+| # | Check on the screen | Pass when |
+|---|---|---|
+| 1 | Status | Section 4 timing rule is met, or the timing is `NOT VERIFIED` |
+| 3 | User control and freedom | Every destructive or multi-step action has Cancel, Back or Undo, and the exit is visible |
+| 5 | Error prevention | Invalid input is blocked or constrained before submit; destructive actions ask for confirmation; a disabled control says why |
+| 6 | Recognition over recall | Options, actions and the current context are visible on the screen; nothing needs memory from a previous screen |
+| 7 | Flexibility and efficiency | Expert shortcuts exist (for example, a keyboard shortcut or a filter) without hiding the basic path; shortcuts are documented and can be turned off |
+| 8 | Aesthetic and minimalist design | The screen shows only what the current task needs; no decorative content competes with the primary action |
+| 10 | Help and documentation | Help is reachable from the screen, searchable, and gives concrete steps |
+
+## 8. Context and performance (mobile first)
+- Design and test for the smallest screen and a low-end device first. Take the audience's devices and connections from current data for the product; when there is none, assume phone only.
+- Set a budget before building and record it in the item: for Flutter Web, the Core Web Vitals targets (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1). Mark `NOT VERIFIED` until measured.
+- Flows used on the move must finish in few taps; defer optional content; keep images and fonts small.
+- Measurement belongs to `performance-profiling`. This skill only checks that the budget exists and the screen respects it.
+
 # Output
-Findings by priority (high, medium, low) with file:line, the reference that backs each, and `NOT VERIFIED` for anything judged by reading code only.
+Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).

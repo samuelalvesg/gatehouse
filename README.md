@@ -14,7 +14,7 @@ Called by trigger, not on every change: `secops-engineer` (security and dependen
 
 Rules that apply to everyone:
 
-- The handoff is the only channel between agents. Context outside it is lost on purpose.
+- The handoff and the backlog item are the only shared state between agents. Agents do not inherit chat context.
 - One owner at a time. Only the architect and the analyst change specs and contracts, only developers change production code, and the reviewer and secops only read.
 - A change outside the handoff's scope goes back to the architect. Nobody widens it alone.
 - Never weaken, skip or delete a test to make it pass.
@@ -23,13 +23,25 @@ Rules that apply to everyone:
 
 | Folder | Content |
 |---|---|
-| `template/` | What goes in your project root: `AGENTS.md`, `CLAUDE.md`, `.agents/` (9 agents, 47 skills, rules, a skills-by-signal index), symlinks for `.claude/` and `.cursor/`, settings, a session handoff file |
+| `template/` | What goes in your project root: `AGENTS.md`, `CLAUDE.md`, `.agents/` (9 agents, 62 skills, rules, a skills-by-signal index), symlinks for `.claude/` and `.cursor/`, settings, a session handoff file |
 | `template/scripts/` | Deterministic checks the agents and CI can run: backlog tools, docs freshness gate, web and skill security scanners, scope check, Flutter analyze report (see below) |
 | `template/docs/adr-examples/` | Four generic decision records (definition of done, leaf package, code in English, tests in every change) |
-| `docs/` | Notes from evaluating popular skills |
+| `docs/` | Notes from evaluating popular skills; `LITERATURE.md` (sources, with how each was verified) and `PATTERNS.md` (patterns the skills follow, with status), checked by `scripts/docs/check_registry.py` |
 | `profiles/` | Ready-made sets for a kind of repo (`code-repo`, `dart-package`, `flutter-app`); see [`profiles/README.md`](profiles/README.md) |
 | `install.sh` | Copies `template/` or a profile into a repository without overwriting; `--check` lists drift |
 | `tests/validate.sh` | Checks agent and skill frontmatter and that `install.sh` is idempotent |
+
+### Maintenance scripts
+
+Run these from `template/` when you change skills:
+
+| Script | Use |
+|---|---|
+| `scripts/skills/validate_skills.py` | Structure of every skill; also part of `tests/validate.sh` |
+| `scripts/skills/check_skill_ids.py` | Check IDs cited by scanners and the index; `--snapshot` and `--compare` around an edit |
+| `scripts/provenance/check_provenance.py` | `PROVENANCE.md` fields of derived skills |
+| `scripts/i18n/translate_protocol_keywords.py` | Translates the handoff protocol keywords |
+| `scripts/agents/token_cost.py` | Token and time cost per item and agent |
 
 ## Agents and skills
 
@@ -57,7 +69,7 @@ Rules that apply to everyone:
 | `authorized-testing` | Rules for any active test of a system (validating a finding, probing a staging app, checking a control under load): written scope, authorization, safe |
 | `auto-doc-updater` | Keeps documentation alive: when code, contract or architecture changes, updates the owning doc in the SAME change set. |
 | `backlog-check` | Run the backlog integrity checks (index and item agreement, orphans, done rules) as a gate before finishing a change that touches backlog files. |
-| `backlog-items` | Model and rules for a file-per-item backlog (one file per item, a Status field, an index table). |
+| `backlog-items` | Models and maintains a file-per-item backlog: one file per item, a status by Definition of Done, a spec section and an index table. |
 | `backlog-triage` | Read a file-per-item backlog and report facts about it (open and done items, contradictions, empty bodies) without editing anything. |
 | `bdd-spec-writer` | Writes executable BDD scenarios (Given/When/Then) with clear acceptance criteria and edge cases. |
 | `code-smell-eliminator` | Identifies and eliminates code smells, dead code, excessive complexity, and architectural degradation without altering behavior. |

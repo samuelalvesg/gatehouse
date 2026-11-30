@@ -112,6 +112,24 @@ class BacklogTest(unittest.TestCase):
         self.assertIn("| `3` | core | Import CSV! |", self.read("docs/BACKLOG.md"))
         self.assertEqual(check_backlog.run(self.root), [])
 
+    def test_done_removes_the_row_and_reopening_restores_it(self):
+        item = self.root / "docs" / "backlog" / "core" / "add-export.md"
+        item.write_text(item.read_text(encoding="utf-8").replace("- [ ]", "- [x]"), encoding="utf-8")
+        args = ["--root", str(self.root)]
+        self.assertEqual(self.quiet(set_status.main, ["add-export", "--status", "✅ Done", *args]), 0)
+        self.assertNotIn("add-export.md", self.read("docs/BACKLOG.md"))
+        self.assertEqual(check_backlog.run(self.root), [])
+        self.assertEqual(self.quiet(set_status.main, ["add-export", "--status", "🟡 Partial", *args]), 0)
+        self.assertIn("| 🟡 Partial | [open](backlog/core/add-export.md)", self.read("docs/BACKLOG.md"))
+        self.assertEqual(check_backlog.run(self.root), [])
+
+    def test_new_item_fills_an_empty_table(self):
+        shutil.rmtree(self.root / "docs" / "backlog")
+        (self.root / "docs" / "BACKLOG.md").write_text(
+            "# Backlog\n\n| ID | Epic | Title | Status | Link |\n|---|---|---|---|---|", encoding="utf-8")
+        self.assertEqual(self.quiet(new_item.main, ["--root", str(self.root), "--epic", "core", "--title", "First"]), 0)
+        self.assertEqual(check_backlog.run(self.root), [])
+
     def test_new_item_refuses_unknown_status(self):
         code = self.quiet(
             new_item.main,

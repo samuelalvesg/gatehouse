@@ -1,5 +1,17 @@
 # Docling Service Client reference
 
+## Contents
+
+- [Where the service runs](#where-the-service-runs)
+- [Install](#install)
+- [Configuration](#configuration)
+- [Convert one document](#convert-one-document)
+- [Convert many concurrently](#convert-many-concurrently)
+- [Chunk remotely (RAG)](#chunk-remotely-rag)
+- [Async and jobs](#async-and-jobs)
+- [CLI equivalent](#cli-equivalent)
+- [Errors](#errors)
+
 The Service Client (`docling.service_client`) offloads conversion to a **remote
 `docling-serve` endpoint** instead of running models locally. Reach for it when
 you want:

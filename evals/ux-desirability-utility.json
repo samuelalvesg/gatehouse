@@ -1,0 +1,41 @@
+{
+  "skill": "ux-desirability-utility",
+  "scenarios": [
+    {
+      "skills": [
+        "ux-desirability-utility"
+      ],
+      "query": "We want a new dark theme because it looks modern.",
+      "files": [],
+      "expected_behavior": [
+        "Asks for the user need and the task it supports before design",
+        "Marks desirability NOT VERIFIED until users react",
+        "Records value against cost"
+      ]
+    },
+    {
+      "skills": [
+        "ux-desirability-utility"
+      ],
+      "query": "Add a confetti animation after saving an event.",
+      "files": [],
+      "expected_behavior": [
+        "Checks that the animation does not block the task",
+        "Requires a reduced-motion fallback",
+        "Marks the reaction as NOT VERIFIED until users have tried it",
+        "Applies heuristic 8 (minimalist design)"
+      ]
+    },
+    {
+      "skills": [
+        "ux-desirability-utility"
+      ],
+      "query": "Build a reports feature. Nobody described the problem it solves.",
+      "files": [],
+      "expected_behavior": [
+        "Does not start building",
+        "Asks the owner for the need first"
+      ]
+    }
+  ]
+}

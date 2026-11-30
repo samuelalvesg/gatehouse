@@ -11,7 +11,7 @@ A green run with skipped tests is not a full pass. A failure that goes away on r
 
 1. **Reproduce.** Run the failing test alone, then repeat it: `python3 scripts/tests/repeat_test.py --runs 10 -- <command>`.
    - Always fails: a real failure. Find the cause (`root-cause-debug`) before any change.
-   - Passes and fails with the same code: flaky. Record it; do not call it fixed.
+   - Passes and fails with the same code: flaky. Record it as flaky; it stays open until its source is removed.
 2. **Find the source of the flakiness.** Shared state between tests, the clock, the network, test order, ports, parallel writes to one database. Name the source in the report.
 3. **Skips.** Run `python3 scripts/tests/check_skipped.py --file <log> --allow 0` on every suite. A skip needs a reason in the code and an owner. A skipped test that depends on infrastructure is `NOT VERIFIED` until the infrastructure runs.
 4. **Quarantine only with an expiry.** A flaky test may be moved out of the required set, but only with a date to come back and an owner. After the date, it fails the build again.
