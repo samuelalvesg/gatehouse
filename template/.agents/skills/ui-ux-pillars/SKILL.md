@@ -26,7 +26,7 @@ Check each section and cite file:line. Claim a contrast, layout or timing result
 | Medium | Navigation rail + one pane | Tablet portrait, half-screen window |
 | Expanded | List-detail: list (or navigation) on the left, detail on the right; a supporting pane can collapse | Tablet landscape, desktop window |
 | Large | One or two panes: list-detail, with a supporting pane only when it can collapse | Desktop window |
-| Extra-large (≥ 1600 dp) | Up to three panes: navigation, main content, supporting content (for example, the chat list of WhatsApp Web or a conversation panel). Pointer device required | Ultra-wide monitor, pointer device |
+| Extra-large (≥ 1600 dp) | Up to three panes: navigation, main content, supporting content (for example, the chat list of WhatsApp Web or a conversation panel). The third pane can collapse | Ultra-wide monitor |
 
 - At medium, use two panes only for low-density content with clear actions (for example, a settings view). Dense content stays in one pane.
 - Use the rail only with 3 or more destinations.
@@ -34,10 +34,40 @@ Check each section and cite file:line. Claim a contrast, layout or timing result
 - **Route versus pane.** The route decides the main pane. Side panes are UI state in the state layer (for example, a provider), not routes, so the same action opens a route on compact and a pane on expanded. One function decides which, so callers stay free of width checks.
 - **Keep state when the width changes.** Build one widget tree and hide or show its parts. Show or hide parts instead of swapping `if (wide) Row(...) else Column(...)`, because a branch swap remounts the content and loses scroll, focus and typed text. The `EquipesShell` of Symmetris already handles this with one `Flex` of variable axis.
 - **Show a pointer, not a copy.** If a supporting pane shows a conversation, the main pane links to it, because two copies of one input and scroll drift apart.
-- **Pointer and desktop.** Three panes need a mouse or a wide display. A large tablet in landscape does not need three tappable panes. Gate the three-pane layout with the pointer kind as well as the width.
-- Set a maximum content width, so content does not stretch across a wide window.
-- Starting widths when the project has none: about 480 dp for a single-column form and 840 dp for lists and settings. Record the chosen values as tokens. In a scroll view, centre with padding, so the empty sides still scroll.
+- **Decide the panes by width only.** The third pane appears from 1600 dp and can collapse, with touch targets of 48 dp. Do not gate it on the pointer kind: a touch laptop or a tablet with a mouse would change layout during use.
 - Breakpoints are starting points. Validate each one on a real window of that width, and test the boundary values (599, 600, 1199, 1200, 1599, 1600 dp).
+
+### Maximum widths on wide windows
+
+Compact windows use the available width with margins. From 600 dp (M3 `text-fields/guidelines`: full width is for compact), content and components get a maximum width and do not stretch ([Android: adapt layout](https://developer.android.com/design/ui/mobile/guides/layout-and-content/adapt-layout); [Android adaptive quality, Tier 2](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/tier-2): text fields, buttons and bottom sheets are not full width on large screens; both read). Keep values as tokens or component themes, set once.
+
+Levels (pages read 2026-11-30): **read** = on the page or in the source file; **choice** = project choice, no source gives the number. Flutter lines are `package:material_ui` 1.11.0, under `lib/src/`; check them on the project's version. M3 = `https://m3.material.io/components/`.
+
+| Element | Maximum width (dp) | Source and level |
+|---|---|---|
+| Single-column form | 480 | choice |
+| Lists, settings, cards page | 840 (the M3 expanded breakpoint, reused as a width) | choice |
+| Running text | 40–60 characters; never above 80, even inside an 840 page | M3 [snackbar guidelines](https://m3.material.io/components/snackbar/guidelines), read; [WCAG 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) (AAA), read |
+| Text field, dropdown, date or time field | No M3 number. Bound by the column (480); a short value gets a narrower field | M3 `text-fields/guidelines`, read; [NN/g](https://www.nngroup.com/articles/web-form-design/) on field size, read; 480 choice |
+| Button | No M3 number. Constrain it or place it beside other content; at most the column | M3 `buttons/guidelines`, read; column cap choice |
+| Basic dialog | 280–560. Flutter sets only the minimum (`dialog.dart:283`), so set `DialogThemeData.constraints` | M3 `dialogs/specs`, read; source read |
+| Full-screen dialog | Compact only; basic dialog from medium | M3 `dialogs/guidelines`, read |
+| Bottom sheet | 640 (Flutter M3 default, `generated/bottom_sheet_defaults_m3.g.dart:18`: keep it). It may become a side sheet | M3 `bottom-sheets/specs`, read; Android adapt layout, read |
+| Side sheet | 400 | M3 `side-sheets/specs`, read |
+| Date and time picker dialogs | Flutter fixed sizes: date 360 or 496 wide, time 310 or 524 (`date_picker.dart:46-47`, `time_picker.dart:2452-2453`): keep them | source read |
+| Date range picker | Flutter calendar mode takes the whole window (`date_picker.dart:1726-1727`). From 600, show it at most 560 wide (theme or `builder`) | source read; M3 full-screen rule, read; applying it with 560 is choice |
+| Search bar and docked search view | 360–720. Flutter's bar default is 800 (`generated/search_bar_defaults_m3.g.dart:68`) | M3 `search/specs`, read; source read |
+| Search field inside an app bar | Fills the free space up to 312, then takes half of the extra space | M3 `app-bars/guidelines`, read |
+| App bar | Container spans the window: leave it uncapped. Aligning title and actions with the content column is optional | M3 `app-bars/guidelines`, read; alignment choice |
+| Menu | 112–280 (`PopupMenuButton` default, `popup_menu.dart:47-49`). `MenuAnchor` has no default maximum (`menu_anchor.dart:3754`) | M3 `menus/specs`, baseline variant, read; source read |
+| Snackbar | No M3 number read. From medium, size to the text, one line, away from the edges. Flutter default is `fixed`, full width (`snack_bar.dart:425-426`): use `floating` with `width` 480 from 600 | M3 `snackbar/guidelines`, read; 480 choice |
+| Inline banner | Same column as the content (at most 840) | choice |
+
+- In a scroll view, centre with padding, so the empty sides still scroll.
+- Set these limits once in the app theme (dialog, search bar), not on each call. A width that depends on the window (date range picker, bottom message) goes in one shared helper.
+- When the content column is capped, align the app bar's title and actions with it, and keep the bar's background across the window.
+- A theme-level dialog maximum also reaches Flutter's picker dialogs, which pass no constraints (`date_picker.dart:1815`). Test each picker with the theme applied, including landscape.
+- Test each capped element at 360, 700, 1280 and 1700 dp, and measure the rendered width.
 
 ## 2. Tokens and theme
 - Light and dark come from one path (`ColorScheme.fromSeed(brightness:)`); no hard-coded `Colors.*` in text styles or widgets.
