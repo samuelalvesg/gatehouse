@@ -36,6 +36,7 @@ Check each section and cite file:line. Claim a contrast, layout or timing result
 - **Show a pointer, not a copy.** If a supporting pane shows a conversation, the main pane links to it, because two copies of one input and scroll drift apart.
 - **Pointer and desktop.** Three panes need a mouse or a wide display. A large tablet in landscape does not need three tappable panes. Gate the three-pane layout with the pointer kind as well as the width.
 - Set a maximum content width, so content does not stretch across a wide window.
+- Starting widths when the project has none: about 480 dp for a single-column form and 840 dp for lists and settings. Record the chosen values as tokens. In a scroll view, centre with padding, so the empty sides still scroll.
 - Breakpoints are starting points. Validate each one on a real window of that width, and test the boundary values (599, 600, 1199, 1200, 1599, 1600 dp).
 
 ## 2. Tokens and theme
@@ -53,10 +54,12 @@ Check each section and cite file:line. Claim a contrast, layout or timing result
 ## 4. States and feedback
 - Every component lists default, hover, focus, pressed, disabled, loading, empty and error.
 - Visibility of status (Nielsen 1): every action that takes time shows feedback. Under about 1 s, a busy indicator is optional; from about 1 s, show progress; from about 10 s, show progress with an estimate or a cancel option (Nielsen, *Usability Engineering*, 1993, based on the response-time limits of Miller, 1968). `NOT VERIFIED` for timing until measured.
+- First load of a list or a screen: prefer placeholders in the shape of the coming content over a lone spinner. Keep existing data on screen while it refreshes. A placeholder is static under reduced motion.
 - Errors (Nielsen 9): next to the source, pair colour with text or an icon, because colour alone does not reach every user, say what happened and how to recover, no blame, announced (`liveRegion`), with an action when one exists.
 
 ## 5. Public API of shared packages
 - Labels, tooltips and messages come from parameters (no fixed language). Changed defaults are breaking: CHANGELOG and version.
+- A package used by one app may default those parameters to that app's language; a published package takes them from the caller.
 - Each finding ships with a widget test (semantics, text scale, dark theme, narrow and wide width).
 
 ## 6. Motion and shared elements
@@ -78,6 +81,8 @@ Three heuristics are checked elsewhere: 2 (match with the real world) in `ux-cop
 | 7 | Flexibility and efficiency | Expert shortcuts exist (for example, a keyboard shortcut or a filter) without hiding the basic path; shortcuts are documented and can be turned off |
 | 8 | Aesthetic and minimalist design | The screen shows only what the current task needs; no decorative content competes with the primary action |
 | 10 | Help and documentation | Help is reachable from the screen, searchable, and gives concrete steps |
+
+Also walk each main task from start to finish and count its steps. Having to create something and then edit it, to fill what the first form left out, is a finding (heuristic 7).
 
 ## 8. Context and performance (mobile first)
 - Design and test for the smallest screen and a low-end device first. Take the audience's devices and connections from current data for the product; when there is none, assume phone only.
