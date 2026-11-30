@@ -1,10 +1,10 @@
 ---
 name: ux-copy-ptbr
-description: "UI copy guidelines for Brazilian Portuguese (pt-BR): buttons, errors, empty states, confirmation dialogs, capitalization, punctuation and a human tone. Use when writing or reviewing user-facing text in pt-BR."
+description: "UI copy guidelines, with Brazilian Portuguese (pt-BR) as the default locale: buttons, errors, empty states, confirmation dialogs, capitalization, punctuation and a human tone. Use when writing or reviewing user-facing text in pt-BR; other locales use their own file in locales/."
 ---
 # Process
 
-1. Load the locale file for the text's language (for pt-BR: `locales/pt-BR.md`).
+1. Load the locale file for the text's language (`locales/pt-BR.md` for pt-BR, `locales/en.md` for English, which is a draft and not validated).
 2. Review each text against the locale rules and against its component type (button, error, empty state, confirmation).
 3. Return the result in the output format below.
 

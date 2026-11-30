@@ -114,3 +114,6 @@ One table, then the fixes.
 ## Stack modules (only when the stack is present)
 - **Supabase or Firebase:** B1, B2 and C1 are checked against policy files and migrations, not only client code; Firebase: the security rules file.
 - **Next.js:** D1–D3 are checked separately in middleware, route handlers and server actions.
+
+## Related skills
+- `owasp-sanitizer`: code-level checks by OWASP category.

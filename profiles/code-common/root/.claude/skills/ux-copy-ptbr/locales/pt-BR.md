@@ -4,10 +4,10 @@ Regras de texto de interface em português do Brasil. Carregue junto com `../SKI
 
 ## 1. Ortografia e formato
 - pt-BR com **todos os acentos** e ortografia correta. Nunca substituto sem acento ("nao", "acao").
-- Maiúscula só na primeira letra da frase e em nomes próprios. Títulos, rótulos, itens de menu e botões seguem a mesma regra: "Configurações da conta", não "Configurações Da Conta". Mantenha a mesma convenção em todas as telas.
+- Maiúscula só na primeira letra da frase e em nomes próprios. Títulos, rótulos, itens de menu e botões seguem a mesma regra: "Configurações da conta", não "Configurações Da Conta". O uso de maiúscula inicial em itens de menu e rótulos segue a convenção do produto; mantenha a mesma em todas as telas.
 - Dois-pontos e ponto e vírgula vão colados à palavra anterior, sem espaço, e a palavra seguinte fica minúscula: "Data: antigas para novas".
 - Sem ponto final em títulos, rótulos, links e botões, a não ser que haja mais de uma frase.
-- Exclamação: evite. Ela soa como grito.
+- Exclamação: evite. Ela soa como grito. Troque por ponto quando ficar mais natural.
 - Use "e" no lugar de "&", salvo em nome de marca.
 - Sem espaço antes de pontuação. Espaço não separável entre número e unidade: "R$ 10", "15 MB".
 - Números com vírgula decimal e ponto como separador de milhar. Ano sem separador: "2015".
@@ -17,10 +17,10 @@ Regras de texto de interface em português do Brasil. Carregue junto com `../SKI
 
 ## 2. Tom, linguagem e forma de falar
 - Trate o usuário com **"você"** e "seu/sua". Evite "eu" e "meu" no texto do produto. Não misture primeira e segunda pessoa na mesma frase.
-- Use contrações quando soarem naturais ("não é", "pra"; "tá" só em tom muito informal e nunca em erro).
+- Use contrações quando soarem naturais ("não é", "pra"; "tá" só em tom muito informal e nunca em erro). Sem contração o texto soa robótico.
 - Evite o masculino genérico. "Será um prazer ajudar você", não "Será um prazer ajudar".
 - Frases curtas, uma ideia por frase. Comece pelo que o usuário quer fazer, depois revele o detalhe necessário.
-- Texto de interface se lê de relance: uma ideia por linha ou parágrafo curto. Erro e estado vazio têm no máximo duas frases curtas, com o próximo passo em linha própria.
+- Texto de interface se lê de relance: uma ideia por linha ou parágrafo curto. Erro e estado vazio têm no máximo duas frases curtas, com o próximo passo em linha própria. Nunca um bloco único que muda de assunto.
 - **Palavras do usuário, não do sistema** (Nielsen 2): "Tentar de novo", não "Reprocessar requisição". Sem jargão interno (nomes de tabela, código de status, sigla técnica sem explicação).
 - Use sempre a mesma palavra para o mesmo conceito, em todas as telas (Nielsen 4).
 - Descreva o comportamento no presente: "O arquivo será enviado", não "Você vai ver o arquivo enviado".
