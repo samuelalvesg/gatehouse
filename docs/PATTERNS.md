@@ -34,5 +34,8 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P23 | Keep examples relevant and varied (3–5), wrapped so they are not mistaken for instructions | L17, L16 | skills with output formats (`ux-copy-ptbr`, `bdd-spec-writer`) | proposed |
 | P24 | Skill files reference other files one level deep from SKILL.md; files over 100 lines start with a table of contents | L15 | skills with references (`docling`, `flutter-security`) | adopted (validator rule; docling and flutter-security fixed) |
 | P25 | Explain the reason behind each rule, so the model can generalise it | L17 | every rule list with bare "never" | adopted (reasons added to rephrased rules) |
+| P26 | Shared state is the backlog item and the handoff, not the chat; the receiver reads `DECISIONS` before acting | L19, L20 | `template/AGENTS.md`, `README.md`, `TEAM.md`, architect agent | proposed |
+| P27 | One agent by default; specialists only for a named trigger, recorded in the handoff; QA and reviewer keep separate contexts | L19, L21 | `template/AGENTS.md` (recommendation, not enforced) | proposed |
+| P28 | Measure cost per item (tokens, tool calls, time) before changing the default; a missing count is NOT VERIFIED, not zero | L19, L22 | `CALLS:` line in RETURN; `template/scripts/agents/token_cost.py` | proposed |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.

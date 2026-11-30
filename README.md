@@ -14,7 +14,7 @@ Called by trigger, not on every change: `secops-engineer` (security and dependen
 
 Rules that apply to everyone:
 
-- The handoff is the only channel between agents. Context outside it is lost on purpose.
+- The handoff and the backlog item are the only shared state between agents. Agents do not inherit chat context.
 - One owner at a time. Only the architect and the analyst change specs and contracts, only developers change production code, and the reviewer and secops only read.
 - A change outside the handoff's scope goes back to the architect. Nobody widens it alone.
 - Never weaken, skip or delete a test to make it pass.
