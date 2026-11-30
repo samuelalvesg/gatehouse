@@ -50,6 +50,12 @@ class TokenCostTests(unittest.TestCase):
         self.assertIsNone(rec["prompt_tokens"])
         self.assertIsNone(tc.total_of(rec))
 
+    def test_count_at_the_context_ceiling_is_rejected(self):
+        rec = tc.ollama_record("i", "a", "m", {"prompt_eval_count": 4096, "eval_count": 1}, ts="t", num_ctx=4096)
+        self.assertTrue(rec["truncated"])
+        self.assertIsNone(rec["prompt_tokens"])
+        self.assertIsNone(tc.total_of(rec))
+
     def test_harness_record_total_is_used(self):
         rec = tc.harness_record("i", "qa", "harness", 900, 4, 1200.0, ts="t")
         self.assertEqual(tc.total_of(rec), 900)
@@ -76,7 +82,7 @@ class TokenCostTests(unittest.TestCase):
             tc.ollama_generate(f"http://127.0.0.1:{server.server_port}", "m", "p", num_predict=1)
         finally:
             server.shutdown()
-        self.assertEqual(FakeOllama.last_body["options"], {"num_predict": 1})
+        self.assertEqual(FakeOllama.last_body["options"], {"num_ctx": tc.DEFAULT_NUM_CTX, "num_predict": 1})
 
     def test_local_ollama_call_end_to_end_logs_counts_only(self):
         FakeOllama.reply = {"response": "ok", "prompt_eval_count": 7, "eval_count": 3, "total_duration": 2_000_000}

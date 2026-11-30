@@ -33,4 +33,4 @@ python3 -m unittest discover -s scripts/backlog
 
 - Exit 0: report the item count and "clean".
 - Exit 1: list each violation with its check code. Fix the item or the index, then run again.
-- If the checks cannot run, write `NOT EXECUTED: <reason>` in the report. Never write "clean" without running them.
+- If the checks cannot run, write `NOT EXECUTED: <reason>` in the report. Write "clean" only after the checks ran, so the word always means a checked result.

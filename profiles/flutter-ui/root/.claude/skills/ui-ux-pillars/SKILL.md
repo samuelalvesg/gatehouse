@@ -15,7 +15,7 @@ Check each section and cite file:line. Claim a contrast, layout or timing result
 4. **Mark the rest** as `NOT VERIFIED` (for example, screen-reader behaviour, real device timing).
 
 ## 1. Adaptive layout (mobile first, then scale up)
-- **Design the phone layout first.** Every screen is complete and usable in one column at the compact width. Wider layouts add space and panes; they never change what a screen does. This is progressive enhancement, Wroblewski's "mobile first" (2011), applied to Flutter's window classes.
+- **Design the phone layout first.** Every screen is complete and usable in one column at the compact width. Wider layouts add space and panes; what a screen does stays the same at every width. This is progressive enhancement, Wroblewski's "mobile first" (2011), applied to Flutter's window classes.
 - Decide by **width of the space the widget gets** (`LayoutBuilder`), not by orientation or device type. Material 3 window classes: compact < 600 dp; medium 600–839 dp; expanded 840–1199 dp; large 1200–1599 dp; extra-large ≥ 1600 dp. A breakpoint that uses orientation is a finding (the phone in landscape gets a rail, a narrow desktop window gets a bottom bar).
 - **Pane pattern by class:**
 
@@ -30,7 +30,7 @@ Check each section and cite file:line. Claim a contrast, layout or timing result
 - At medium, use two panes only for low-density content with clear actions (for example, a settings view). Dense content stays in one pane.
 - Use the rail only with 3 or more destinations.
 - **Five questions when moving across breakpoints** (Material 3): what is revealed, how the screen is divided, what is resized, what is repositioned, what is swapped (for example, a navigation bar becomes a rail). Keep 40–60 characters per line for text at every breakpoint.
-- **Route versus pane.** The route decides the main pane. Side panes are UI state in the state layer (for example, a provider), not routes, so the same action opens a route on compact and a pane on expanded. One function decides which, and callers do not check the width themselves.
+- **Route versus pane.** The route decides the main pane. Side panes are UI state in the state layer (for example, a provider), not routes, so the same action opens a route on compact and a pane on expanded. One function decides which, so callers stay free of width checks.
 - **Keep state when the width changes.** Build one widget tree and hide or show its parts. Show or hide parts instead of swapping `if (wide) Row(...) else Column(...)`, because a branch swap remounts the content and loses scroll, focus and typed text. The `EquipesShell` of Symmetris already handles this with one `Flex` of variable axis.
 - **Show a pointer, not a copy.** If a supporting pane shows a conversation, the main pane links to it, because two copies of one input and scroll drift apart.
 - **Pointer and desktop.** Three panes need a mouse or a wide display. A large tablet in landscape does not need three tappable panes. Gate the three-pane layout with the pointer kind as well as the width.
@@ -66,7 +66,7 @@ Check each section and cite file:line. Claim a contrast, layout or timing result
 
 ## 7. Usability: Nielsen's heuristics
 
-Heuristics 2, 4 and 9 are checked in `ux-copy-ptbr`, section 2 and section 4 above. The others:
+Three heuristics are checked elsewhere: 2 (match with the real world) in `ux-copy-ptbr`; 4 (consistency) in section 2; 9 (error recovery) in section 4. Check the others here:
 
 | # | Check on the screen | Pass when |
 |---|---|---|
@@ -79,7 +79,7 @@ Heuristics 2, 4 and 9 are checked in `ux-copy-ptbr`, section 2 and section 4 abo
 | 10 | Help and documentation | Help is reachable from the screen, searchable, and gives concrete steps |
 
 ## 8. Context and performance (mobile first)
-- Design and test for the smallest screen and a low-end device first. In Brazil, most internet users connect only by phone (Cetic.br, TIC Domicílios 2024; figures from the press summary, confirm in the official report before quoting).
+- Design and test for the smallest screen and a low-end device first. Take the audience's devices and connections from current data for the product; when there is none, assume phone only.
 - Set a budget before building and record it in the item: for Flutter Web, the Core Web Vitals targets (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1). Mark `NOT VERIFIED` until measured.
 - Flows used on the move must finish in few taps; defer optional content; keep images and fonts small.
 - Measurement belongs to `performance-profiling`. This skill only checks that the budget exists and the screen respects it.

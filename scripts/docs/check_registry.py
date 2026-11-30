@@ -14,7 +14,7 @@ import re
 import sys
 from pathlib import Path
 
-STATUSES = {"adopted", "proposed", "internal"}
+STATUSES = {"adopted", "partial", "proposed", "internal"}
 ROW = re.compile(r"^\|\s*([LP]\d{2})\s*\|(.*)\|\s*$", re.M)
 
 

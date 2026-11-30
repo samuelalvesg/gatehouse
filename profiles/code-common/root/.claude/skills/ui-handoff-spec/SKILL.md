@@ -53,6 +53,22 @@ A handoff is not done until its checks are written and each has a status. Develo
 
 Any FAIL goes back to the designer before handoff.
 
+## Example rows
+
+<examples>
+<example>
+| 3 | Is there a visible Cancel, Back or Undo for each action? | FAIL: bulk delete has no Undo |
+</example>
+<example>
+| 1 | Is every waiting action shown with feedback? | NOT VERIFIED: upload time not measured |
+</example>
+<example>
+| 9 | Do errors say what happened and how to fix it? | PASS: widget test `form_error_test.dart` |
+</example>
+</examples>
+
+The test name above is illustrative.
+
 ## Research and validation plan
 - Name the task each screen supports and the user who does it (one sentence each). Link it to the item's problem statement.
 - Test the flow with **five users per round**, using a clickable prototype or the running build. Fix what they stumble on, then run the next round with new users. Five users find many problems, not all of them; a single round is not proof that the flow is complete (Nielsen and Landauer, 1993; Faulkner, 2003).

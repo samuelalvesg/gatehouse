@@ -16,4 +16,4 @@ description: UI copy guidelines for Brazilian Portuguese (pt-BR): buttons, error
 # Output format
 `ELEMENT | text | note`
 
-Give at most three alternatives, and only when tone is the user's decision.
+Give at most three alternatives, and only when tone is the user's decision. The locale file holds example rows.

@@ -52,6 +52,21 @@ Platform targets are stricter and are not WCAG AA: 48 dp (Android, Material) and
 
 `# | issue | criterion | severity (critical, major, minor) | remediation`. Anything not tested with a screen reader is marked `NOT VERIFIED`.
 
+<examples>
+<example>
+| 1 | Password field has no label | 4.1.2 | critical | Give the field a visible label that is also its accessible name |
+</example>
+<example>
+| 2 | Error shown only as a red border | 1.4.1, 3.3.1 (A) | major | Add error text below the field and announce it |
+</example>
+<example>
+| 3 | Sticky bar fully hides the focused field | 2.4.11 | major | Scroll the field into view or reserve space for the bar |
+</example>
+<example>
+| 4 | Swipe is the only way to delete; screen reader NOT VERIFIED | 2.5.7 | major | Add a delete button with the same action |
+</example>
+</examples>
+
 ## Priority
 
 Order findings by who they block: anything that stops a keyboard or screen-reader user from finishing a task comes first.

@@ -20,6 +20,6 @@ Cases that check a skill changes what Claude does. They follow the Anthropic eva
 | verify-delivery | 3 | all | NOT RUN | NOT RUN | — |
 | ux-desirability-utility | 3 | all | NOT RUN | NOT RUN | — |
 
-Runs are `NOT RUN`. The cases exist so that a change can be measured; they are not evidence that any skill works.
+Runs are `NOT RUN`. On 2026-11-30 the owner decided not to run them because of the cost; ask before running. The cases exist so that a change can be measured; they are not evidence that any skill works.
 
 `scripts/docs/check_evals.py` checks that each file has the required keys, names existing skills, and holds at least three scenarios.

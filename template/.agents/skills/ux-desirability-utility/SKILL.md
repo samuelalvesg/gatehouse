@@ -5,13 +5,12 @@ description: Checks whether a feature is useful (it solves a real need) and desi
 
 # Utility and desirability
 
-Two questions come before any visual work: does the product solve a real need (utility), and does the experience make people want to use it (desirability). Aesthetics never replace the task: a desirable screen that hides the task fails heuristic 8 in `ui-ux-pillars`.
+Two questions come before any visual work: does the product solve a real need (utility), and does the experience make people want to use it (desirability). Aesthetics serve the task: a desirable screen that hides the task fails heuristic 8 in `ui-ux-pillars`.
 
-## Literature
+## Terms
 
-- **Utility and desirability** are two facets of the User Experience Honeycomb (Morville, 2004). The others are usable, findable, accessible, credible and valuable. Source: [Semantic Studios summary](https://semanticstudios.com/user_experience_design/); Morville's own site was not checked.
-- **Emotional design** (Norman, *Emotional Design*, 2004): three levels: visceral (first impression of looks), behavioural (use feels good), reflective (the meaning the product has for the person). Attractive things can work better, but only if they also work. Source: [Wikipedia summary](https://en.wikipedia.org/wiki/Emotional_design).
-- **Reaction cards**: a list of words (for example, "useful", "confusing", "trustworthy") that people pick after using a product, to measure reaction. Benedek and Miner (2002), Microsoft Product Reaction Cards. Not checked in this session.
+- **Desirability levels** (Norman): visceral (first impression of the looks), behavioural (use feels good), reflective (what the product means to the person).
+- **Reaction cards**: a word list (for example "useful", "confusing", "trustworthy") from which users pick after using the product.
 
 ## Procedure
 

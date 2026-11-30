@@ -27,16 +27,19 @@ from pathlib import Path
 DEFAULT_LOG = Path("scripts/out/token_cost.jsonl")
 DEFAULT_HOST = "http://localhost:11434"
 SOURCES = ("ollama", "harness", "manual")
+DEFAULT_NUM_CTX = 32768
 
 
 def ns_to_ms(value: int | None) -> float | None:
     return None if value is None else round(value / 1_000_000, 1)
 
 
-def ollama_generate(host: str, model: str, prompt: str, timeout: int = 300, num_predict: int | None = None) -> dict:
+def ollama_generate(host: str, model: str, prompt: str, timeout: int = 300,
+                    num_predict: int | None = None, num_ctx: int = DEFAULT_NUM_CTX) -> dict:
     payload: dict = {"model": model, "prompt": prompt, "stream": False}
+    payload["options"] = {"num_ctx": num_ctx}
     if num_predict is not None:
-        payload["options"] = {"num_predict": num_predict}
+        payload["options"]["num_predict"] = num_predict
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(f"{host.rstrip('/')}/api/generate", data=body,
                                  headers={"Content-Type": "application/json"})
@@ -44,11 +47,20 @@ def ollama_generate(host: str, model: str, prompt: str, timeout: int = 300, num_
         return json.loads(resp.read().decode("utf-8"))
 
 
-def ollama_record(item: str, agent: str, model: str, reply: dict, ts: str | None = None) -> dict:
+def is_truncated(prompt_tokens: int | None, num_ctx: int) -> bool:
+    """Ollama silently cuts a prompt that does not fit; a count at the ceiling is not the prompt size."""
+    return prompt_tokens is not None and prompt_tokens >= num_ctx - 8
+
+
+def ollama_record(item: str, agent: str, model: str, reply: dict, ts: str | None = None,
+                  num_ctx: int = DEFAULT_NUM_CTX) -> dict:
+    prompt_tokens = reply.get("prompt_eval_count")
+    truncated = is_truncated(prompt_tokens, num_ctx)
     return {
         "ts": ts or dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "item": item, "agent": agent, "source": "ollama", "model": model,
-        "prompt_tokens": reply.get("prompt_eval_count"),
+        "prompt_tokens": None if truncated else prompt_tokens,
+        "num_ctx": num_ctx, "truncated": truncated,
         "completion_tokens": reply.get("eval_count"),
         "tools": None,
         "duration_ms": ns_to_ms(reply.get("total_duration")),
@@ -117,6 +129,7 @@ def main(argv: list[str] | None = None) -> int:
     o.add_argument("--agent", required=True)
     o.add_argument("--model", required=True)
     o.add_argument("--host", default=DEFAULT_HOST)
+    o.add_argument("--num-ctx", type=int, default=DEFAULT_NUM_CTX)
     o.add_argument("--num-predict", type=int, help="cap the generated tokens (use 1 to measure prompt size only)")
     r = sub.add_parser("record")
     r.add_argument("--item", required=True)
@@ -131,9 +144,13 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "ollama":
         prompt = sys.stdin.read()
-        reply = ollama_generate(args.host, args.model, prompt, num_predict=args.num_predict)
-        append(args.log, ollama_record(args.item, args.agent, args.model, reply))
+        reply = ollama_generate(args.host, args.model, prompt, num_predict=args.num_predict, num_ctx=args.num_ctx)
+        record = ollama_record(args.item, args.agent, args.model, reply, num_ctx=args.num_ctx)
+        append(args.log, record)
         print(reply.get("response", ""))
+        if record["truncated"]:
+            print(f"truncated: the prompt reached num_ctx={args.num_ctx}; count recorded as null", file=sys.stderr)
+            return 1
     elif args.cmd == "record":
         append(args.log, harness_record(args.item, args.agent, args.source, args.tokens, args.tools, args.duration_ms))
     else:

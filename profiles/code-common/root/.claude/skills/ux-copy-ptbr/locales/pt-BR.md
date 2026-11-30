@@ -42,6 +42,20 @@ Regras de texto de interface em português do Brasil. Carregue junto com `../SKI
 - **Títulos de tela**: substantivo curto ou pergunta. Evite gerúndio: "Geração de chaves", não "Gerando chaves".
 - **Nomes de opções separadas por barra**: as duas palavras com maiúscula: "Importar/Exportar arquivo".
 
+### Exemplos de saída
+
+<examples>
+<example>
+`save.offline_error | Sem conexão. Verifique a internet e toque em Salvar. | diz o problema e o próximo passo`
+</example>
+<example>
+`folder.delete_confirm | Excluir a pasta? Não dá para desfazer. | botões: "Excluir pasta" e "Manter"`
+</example>
+<example>
+`events.empty | Nenhum evento ainda. Crie o primeiro para montar a escala. | estado vazio com uma ação`
+</example>
+</examples>
+
 ## 4. Tamanho
 - O texto em pt-BR costuma ficar 20 a 30% maior que o inglês. Planeje quebra de linha e teste em tela estreita.
 
