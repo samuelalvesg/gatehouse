@@ -10,9 +10,10 @@ Check each section and cite file:line. Claim a contrast, layout or timing result
 ## Procedure
 
 1. **Pick the scope**: the screen or shared component, and its states (default, loading, empty, error).
-2. **Run sections 1 to 8** on that scope. Skip a section only with a reason written in the report.
-3. **Record each finding** with file:line, the reference that backs it (section, WCAG number, heuristic number), and a priority (high, medium, low).
-4. **Mark the rest** as `NOT VERIFIED` (for example, screen-reader behaviour, real device timing).
+2. **Ask for the reference list** when a person who uses the product is available, before showing any finding. Ask them questions instead of handing them a document to fill: one question per flow, with the question tool when there is one, in small rounds. Name the flow and the task, and leave out criteria and likely problems so the answer is not led. Offer "No problem" and "Not used recently", with free text for the problem. Ask width and severity (1 annoys, 2 slows, 3 blocks) as their own questions for each reported problem. Record the answers as given, and say what the person did not walk.
+3. **Run sections 1 to 8** on that scope. Skip a section only with a reason written in the report.
+4. **Record each finding** with file:line, the reference that backs it (section, WCAG number, heuristic number), and a priority (high, medium, low).
+5. **Mark the rest** as `NOT VERIFIED` (for example, screen-reader behaviour, real device timing).
 
 ## 1. Adaptive layout (mobile first, then scale up)
 - **Design the phone layout first.** Every screen is complete and usable in one column at the compact width. Wider layouts add space and panes; what a screen does stays the same at every width. This is progressive enhancement, Wroblewski's "mobile first" (2011), applied to Flutter's window classes.
