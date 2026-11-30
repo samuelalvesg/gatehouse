@@ -14,9 +14,10 @@ import token_cost as tc
 
 class FakeOllama(BaseHTTPRequestHandler):
     reply: dict = {}
+    last_body: dict = {}
 
     def do_POST(self):
-        self.rfile.read(int(self.headers["Content-Length"]))
+        FakeOllama.last_body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         body = json.dumps(FakeOllama.reply).encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
@@ -66,6 +67,16 @@ class TokenCostTests(unittest.TestCase):
     def test_report_since_filters_old_records(self):
         recs = [tc.harness_record("OLD", "a", "manual", 10, 0, None, ts="2026-01-01T00:00:00+00:00")]
         self.assertIn("| — | — | 0 |", tc.report(recs, since="2026-11-01"))
+
+    def test_num_predict_is_sent_as_option(self):
+        FakeOllama.reply = {"response": "x"}
+        server = HTTPServer(("127.0.0.1", 0), FakeOllama)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            tc.ollama_generate(f"http://127.0.0.1:{server.server_port}", "m", "p", num_predict=1)
+        finally:
+            server.shutdown()
+        self.assertEqual(FakeOllama.last_body["options"], {"num_predict": 1})
 
     def test_local_ollama_call_end_to_end_logs_counts_only(self):
         FakeOllama.reply = {"response": "ok", "prompt_eval_count": 7, "eval_count": 3, "total_duration": 2_000_000}

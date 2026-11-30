@@ -33,8 +33,11 @@ def ns_to_ms(value: int | None) -> float | None:
     return None if value is None else round(value / 1_000_000, 1)
 
 
-def ollama_generate(host: str, model: str, prompt: str, timeout: int = 300) -> dict:
-    body = json.dumps({"model": model, "prompt": prompt, "stream": False}).encode("utf-8")
+def ollama_generate(host: str, model: str, prompt: str, timeout: int = 300, num_predict: int | None = None) -> dict:
+    payload: dict = {"model": model, "prompt": prompt, "stream": False}
+    if num_predict is not None:
+        payload["options"] = {"num_predict": num_predict}
+    body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(f"{host.rstrip('/')}/api/generate", data=body,
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -114,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     o.add_argument("--agent", required=True)
     o.add_argument("--model", required=True)
     o.add_argument("--host", default=DEFAULT_HOST)
+    o.add_argument("--num-predict", type=int, help="cap the generated tokens (use 1 to measure prompt size only)")
     r = sub.add_parser("record")
     r.add_argument("--item", required=True)
     r.add_argument("--agent", required=True)
@@ -127,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "ollama":
         prompt = sys.stdin.read()
-        reply = ollama_generate(args.host, args.model, prompt)
+        reply = ollama_generate(args.host, args.model, prompt, num_predict=args.num_predict)
         append(args.log, ollama_record(args.item, args.agent, args.model, reply))
         print(reply.get("response", ""))
     elif args.cmd == "record":
