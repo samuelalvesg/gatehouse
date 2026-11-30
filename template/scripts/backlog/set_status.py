@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Change an item's status in its file and in its index row, together.
+"""Change an item's status in its file and in the index, together.
+
+The index lists open items only: a done item loses its row, and a reopened one gets it back.
 
 Refuses to mark an item done while it still has open checkboxes: done means
 every subitem is done (see the backlog-items skill).
@@ -20,6 +22,8 @@ from backlog_lib import (
     INDEX_PATH,
     ITEMS_DIR,
     RE_META,
+    index_line,
+    insert_index_row,
     load_items,
     status_is_allowed,
 )
@@ -65,13 +69,16 @@ def main(argv: list[str] | None = None) -> int:
     index = root / INDEX_PATH
     rel_link = path.relative_to(root / INDEX_PATH.parent).as_posix()
     lines = index.read_text(encoding="utf-8").splitlines(keepends=True)
-    changed = 0
-    for i, line in enumerate(lines):
-        if f"]({rel_link})" in line and f"| {item.status} |" in line:
-            lines[i] = line.replace(f"| {item.status} |", f"| {args.status} |", 1)
-            changed += 1
-    if changed != 1:
-        print(f"warning: {changed} index row(s) updated for {rel_link}; check the index", file=sys.stderr)
+    rows = [i for i, line in enumerate(lines) if f"]({rel_link})" in line]
+    if len(rows) > 1:
+        print(f"warning: {len(rows)} index rows for {rel_link}; check the index", file=sys.stderr)
+    if args.status.startswith(DONE_PREFIX):
+        lines = [line for i, line in enumerate(lines) if i not in rows]
+    elif rows:
+        for i in rows:
+            lines[i] = lines[i].replace(f"| {item.status} |", f"| {args.status} |", 1)
+    elif not insert_index_row(lines, index_line(item.item_id, item.epic, item.title, args.status, rel_link)):
+        print(f"warning: the index has no table; add the row for {rel_link}", file=sys.stderr)
     index.write_text("".join(lines), encoding="utf-8")
     print(f"{path.relative_to(root)}: {item.status} -> {args.status}")
     return 0

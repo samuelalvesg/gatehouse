@@ -1,13 +1,13 @@
 ---
 name: rust-async-safety
-description: Review checklist for Rust services, edge collectors and FFI crates: error handling, async/tokio pitfalls, concurrency, unsafe/FFI boundaries, memory and dependency hygiene. Use when writing or reviewing Rust code, especially async, networked, protocol or FFI code.
+description: "Review checklist for Rust services, edge collectors and FFI crates: error handling, async/tokio pitfalls, concurrency, unsafe/FFI boundaries, memory and dependency hygiene. Use when writing or reviewing Rust code, especially async, networked, protocol or FFI code."
 ---
 # Errors and API
 - `Result` with a typed error (`thiserror`; `anyhow` only at binaries' edges); no `unwrap`/`expect`/indexing panics on external input; `#[must_use]` on results that matter; propagate I/O errors, because a swallowed error hides a failure; add context at boundaries.
 - Make illegal states unrepresentable (enums, newtypes, builders); `#[non_exhaustive]` for public enums that will grow.
 
 # Async (tokio)
-- Move blocking work off the runtime (CPU or blocking I/O → `spawn_blocking`/dedicated thread), because a blocked runtime stalls every task on it; no `std::sync::Mutex` guard held across `.await` (use a short critical section or `tokio::sync::Mutex`); no `block_on` inside async.
+- Move blocking work off the runtime (CPU or blocking I/O → `spawn_blocking`/dedicated thread), because a blocked runtime stalls every task on it; release a `std::sync::Mutex` guard before `.await` (short critical section, or `tokio::sync::Mutex`); `.await` inside async code instead of `block_on`.
 - **Cancellation safety**: every `select!` branch and `.await` point may be dropped; keep state consistent on drop; use `CancellationToken` for graceful shutdown and join tasks (no leaked `spawn`).
 - Bounded channels everywhere; define overflow behavior; `JoinSet` for structured concurrency; handle task panics (`JoinError`).
 - Timeouts on all I/O (`tokio::time::timeout`); reconnect with backoff + jitter (`resilience-patterns`).

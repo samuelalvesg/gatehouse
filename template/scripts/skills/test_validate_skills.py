@@ -53,6 +53,16 @@ class ValidateSkillTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(warnings, [])
 
+    def test_unquoted_colon_in_description_is_an_error(self):
+        errors, _ = self.check(GOOD.replace("Checks the validator", "Checks: the validator"))
+        self.assertTrue(any("needs quotes" in e for e in errors))
+
+    def test_quoted_colon_in_description_is_fine(self):
+        text = GOOD.replace("description: Checks the validator with a valid description. Use when testing the skill validator.",
+                            'description: "Checks: the validator. Use when testing the skill validator."')
+        errors, warnings = self.check(text)
+        self.assertEqual((errors, warnings), ([], []))
+
     def test_name_with_reserved_word_is_an_error(self):
         errors, _ = self.check(GOOD.replace("name: sample-skill", "name: claude-helper"), name="claude-helper")
         self.assertTrue(any("reserved word" in e for e in errors))

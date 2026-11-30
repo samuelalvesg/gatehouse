@@ -1,6 +1,6 @@
 ---
 name: authorized-testing
-description: Rules for any active test of a system (validating a finding, probing a staging app, checking a control under load): written scope, authorization, safe fixtures, a verifier before a finding is reported, and the report format. Use before running any test that sends traffic to a running system.
+description: "Rules for any active test of a system (validating a finding, probing a staging app, checking a control under load): written scope, authorization, safe fixtures, a verifier before a finding is reported, and the report format. Use before running any test that sends traffic to a running system."
 ---
 
 # Authorized testing

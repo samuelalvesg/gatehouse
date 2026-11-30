@@ -7,3 +7,4 @@
 - copied: not applicable
 - changes: topics rewritten as checks; no text copied
 - last_checked: 2026-11-24 (metadata only; sources not compared)
+- changes (2026-11-30): review corrections (safety, factual errors, broken references or strict-YAML frontmatter).

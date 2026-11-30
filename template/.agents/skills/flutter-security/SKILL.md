@@ -1,6 +1,6 @@
 ---
 name: flutter-security
-description: Protect tokens, personal data and secrets in a Flutter app: secure storage, build-time configuration with --dart-define, obfuscated release builds, PII masking in logs, and HTTPS-only networking. Use when storing credentials, handling personal data, configuring builds, or reviewing a release.
+description: "Protects tokens and personal data in a Flutter app: secure storage, public build-time configuration with --dart-define, no secrets in the binary, obfuscated release builds, PII masking in logs, and HTTPS-only networking. Use when storing credentials, handling personal data, configuring builds, or reviewing a release."
 metadata:
   triggers:
     files:
@@ -23,7 +23,7 @@ metadata:
 ## Implementation Workflow
 
 1. **Tokens and personal data** go in `flutter_secure_storage`. Never in `shared_preferences`, plain files or logs.
-2. **Secrets are not in Dart code.** Pass them at build time with `--dart-define` (for example, the API base URL). Keep signing keys and service credentials out of the repository.
+2. **The app holds no secret.** Anything shipped in the binary can be extracted, including values passed with `--dart-define` and obfuscated code. Use `--dart-define` only for public configuration (for example, the API base URL). Keep service credentials and private API keys on the backend, which calls the third party for the app. Keep signing keys out of the repository.
 3. **Release builds** use `--obfuscate --split-debug-info=<folder>` and keep the symbol files out of the repository. Obfuscation is a deterrent, not a control: keep sensitive rules on the backend.
 4. **Mask PII in logs.** Log identifiers, not e-mails, phones, documents or tokens. Check analytics events the same way.
 5. **HTTPS only.** Every base URL uses `https`. Certificate validation is never disabled outside debug builds, and a debug-only bypass is marked in code and in the docs.
@@ -37,7 +37,7 @@ See [references/implementation.md](references/implementation.md) for secure stor
 ## Anti-Patterns
 
 - **No secrets in `shared_preferences`**: use secure storage.
-- **No hardcoded keys or URLs with credentials**: use `--dart-define`.
+- **No keys or URLs with credentials in the app**, by `--dart-define` or otherwise: move the call to the backend.
 - **No unobfuscated release builds**.
 - **No PII in logs or analytics**.
 - **No certificate validation switched off in release builds**.

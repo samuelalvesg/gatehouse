@@ -23,7 +23,7 @@ python3 -m unittest discover -s scripts/backlog
 | C2 | the epic in the metadata matches its folder |
 | C3 | the status is one of the allowed statuses |
 | C4 | every index row points to an existing file |
-| C5 | every item file is listed in the index |
+| C5 | every open item file is listed in the index |
 | C6 | the status in the index equals the status in the file |
 | C7 | no done item is listed in the index |
 | C8 | no done item has an open checkbox |

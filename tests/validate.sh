@@ -78,7 +78,17 @@ for layer in dart-base flutter-ui; do
 done
 # Skills: structure of every skill (frontmatter, links, scripts, placeholders) and the validator's own tests.
 python3 "$root/template/scripts/skills/validate_skills.py" --root "$root/template" >/dev/null || { echo "validate_skills: errors in template skills"; fail=1; }
-(cd "$root/template" && python3 -m unittest discover -s scripts/skills -p 'test_*.py' >/dev/null 2>&1) || { echo "validate_skills: unit tests failed"; fail=1; }
+# Unit tests of every script folder, and the Node tests of the security audit validators.
+for d in "$root"/template/scripts/*/; do
+  ls "$d"test_*.py >/dev/null 2>&1 || continue
+  n="$(basename "$d")"
+  (cd "$root/template" && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s "scripts/$n" -p 'test_*.py' >/dev/null 2>&1) || { echo "unit tests failed: template/scripts/$n"; fail=1; }
+done
+if command -v node >/dev/null; then
+  node --test "$root"/extras/security-audit/*.test.cjs >/dev/null 2>&1 || { echo "node tests failed: extras/security-audit"; fail=1; }
+else
+  echo "NOT RUN: node missing (extras/security-audit tests)"; fail=1
+fi
 # Literature and patterns registry: every pattern cites a registered source and has a valid status.
 python3 "$root/scripts/docs/check_registry.py" "$root" >/dev/null || { echo "check_registry: errors in docs/LITERATURE.md or docs/PATTERNS.md"; fail=1; }
 # Evaluation cases: structure only; the runs themselves are recorded in evals/README.md.

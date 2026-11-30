@@ -2,8 +2,8 @@
 name: adr-writer
 description: Writes Architecture Decision Records (Nygard format) and diagrams systems with explicit requirements, alternatives, and trade-offs. Use for decisions on architecture, tech stack, or module boundaries.
 ---
-# Repository Convention (`docs/ADR/README.md`)
-File `NNNN-short-title.md` (next sequential number; check `ls docs/ADR`). Sections: **Status** (`Accepted|Proposed|Deprecated|Under review`), **Context**, **Decision**, **Consequences**. Accepted ADRs are immutable: write a new ADR and mark the previous one `Deprecated`. Update index in README.
+# Repository Convention
+Use the project's ADR folder (by default `docs/ADR/`, with its `README.md` as the index; create them when missing). File `NNNN-short-title.md` (next sequential number). Sections: **Status** (`Accepted|Proposed|Deprecated|Under review`), **Context**, **Decision**, **Consequences**. Accepted ADRs are immutable: write a new ADR and mark the previous one `Deprecated`. Update index in README.
 
 # Before Writing
 Search `docs/ADR` and project backlog for prior decisions (do not relitigate accepted decisions). Identify functional/non-functional requirements (scale, latency, cost, team), constraints.

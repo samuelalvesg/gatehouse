@@ -60,4 +60,7 @@ def main(root: Path = Path(".")) -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] and sys.argv[1] in ("-h", "--help"):
+        print(__doc__ + "\nUsage: python3 scripts/docs/check_registry.py [root]")
+        sys.exit(0)
     sys.exit(main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")))

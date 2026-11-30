@@ -3,14 +3,14 @@ name: telemetry-tracing
 description: Structured logs, health metrics and distributed tracing (OpenTelemetry) without degrading performance or leaking data. Use when instrumenting a service, queue, ingestion path or critical endpoint.
 ---
 # Basis
-Reuse the project's existing OpenTelemetry setup (check: `grep -rn "AddOpenTelemetry" .`); do not add another log/trace library without approval.
+Reuse the project's existing OpenTelemetry setup (check: `grep -rn "AddOpenTelemetry" .`); ask for approval before adding another log or trace library.
 
 # Logs (12-Factor XI: stream to stdout)
 - `ILogger<T>` with a **template**, never interpolation: `_log.LogInformation("Slot {SlotId} assigned to {UserId}", id, uid)`.
 - Levels: `Error` = action needed; `Warning` = degraded/recoverable; `Information` = business milestone; `Debug` = diagnostics (off in prod).
-- Correlation properties: `TraceId`, `TenantId`, `UserId` (id, not e-mail). **Never** log: password, token, key, PII, whole request body, card data.
-- Hot path: `[LoggerMessage]` source generator or an `IsEnabled` guard; no per-item log inside an ingestion loop (aggregate: 1 log per batch).
-- Exceptions: `LogError(ex, "msg {Ctx}", ctx)` once, at the boundary; do not log-and-rethrow at every layer.
+- Correlation properties: `TraceId`, `TenantId`, `UserId` (id, not e-mail). Log identifiers only. **Never** log password, token, key, PII, whole request body or card data, because logs are widely readable.
+- Hot path: `[LoggerMessage]` source generator or an `IsEnabled` guard; in an ingestion loop, write one log per batch.
+- Exceptions: `LogError(ex, "msg {Ctx}", ctx)` once, at the boundary; inner layers rethrow without logging.
 
 # Metrics (RED + saturation)
 - RED per endpoint/consumer: **R**ate, **E**rrors, **D**uration (histogram, not average).

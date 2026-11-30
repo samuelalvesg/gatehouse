@@ -6,7 +6,7 @@ Checks:
   C2  the epic in the metadata matches the folder the file lives in
   C3  the status is one of ALLOWED_STATUSES
   C4  every index row points to an existing item file
-  C5  every item file is listed in the index (no orphans)
+  C5  every open item file is listed in the index (no orphans)
   C6  the status in an index row equals the status in the item file
   C7  no done item is listed in the index (the index is the open queue)
   C8  no done item has an open checkbox (done means 100% of the subitems)
@@ -71,7 +71,7 @@ def run(root: Path) -> list[str]:
             problems.append(f"C7 done item in the index: {item.path.relative_to(root)}")
 
     for target, item in by_path.items():
-        if target not in listed:
+        if target not in listed and not item.is_done:
             problems.append(f"C5 not in the index: {item.path.relative_to(root)}")
     return problems
 

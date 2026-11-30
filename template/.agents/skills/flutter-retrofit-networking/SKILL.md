@@ -1,6 +1,6 @@
 ---
 name: flutter-retrofit-networking
-description: Build typed HTTP networking with Dio in Flutter: remote datasources, JSON DTOs with tolerant enums, auth header injection, one-retry token refresh on 401, and mapping of Dio errors to typed failures. Use when adding or changing a remote API call, an auth interceptor, or a DTO.
+description: "Builds typed HTTP networking with Dio, with or without Retrofit, in Flutter: remote datasources, JSON DTOs with tolerant enums, auth header injection, one-retry token refresh on 401, and mapping of Dio errors to typed failures. Use when adding or changing a remote API call, an auth interceptor, a Retrofit client or a DTO."
 metadata:
   triggers:
     files:
@@ -40,7 +40,7 @@ metadata:
 4. **Repository maps DTOs to entities** and maps `DioException` to typed failures (network, server, unauthorized). Screens never see `DioException`.
 5. **Auth header** is added in `onRequest`, from the token provider the client receives. No token is read from a global variable.
 6. **401 refresh with one retry.** On 401, call the refresh hook once, then repeat the original request with the new token. Mark the repeated request (for example in `RequestOptions.extra`) so a second 401 does not loop.
-7. **Concurrent 401s.** Use `QueuedInterceptorsWrapper` so that requests failing together wait for one refresh instead of starting several.
+7. **Concurrent 401s.** Use `QueuedInterceptorsWrapper`, reuse a token that another request already refreshed, and repeat through a separate `Dio` without the auth interceptor.
 
 ## Anti-Patterns
 
@@ -56,6 +56,6 @@ See [references/implementation.md](references/implementation.md) for a datasourc
 
 ## Related Topics
 
-- Layering rules: `.agents/rules/frontend-clean-code-rule.md`.
+- Layering rules: the project's own rules file, when it has one.
 - Failure types and error handling: `dotnet-flutter-hotspots` (Flutter section).
 - Secure storage of tokens: `flutter-security`.

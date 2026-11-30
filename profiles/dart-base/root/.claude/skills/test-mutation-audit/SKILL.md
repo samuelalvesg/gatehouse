@@ -9,12 +9,15 @@ description: Evaluates test suite quality by introducing artificial faults (muta
 4. **Statement Removal**: Comment out key side effects or cache updates to ensure tests verify state changes.
 
 # Audit Workflow
-1. Identify high-risk or core business logic files.
-2. Introduce candidate mutations (manual or via tooling if present in repo).
-3. Execute relevant test suites.
+1. Identify high-risk or core business logic files. Start from a clean working tree (`git status`), or mutate in a separate worktree, so uncommitted work is safe.
+2. Introduce one mutation at a time (manual or via tooling if present in repo).
+3. Execute relevant test suites, then restore the original code before the next mutation.
 4. If tests pass despite the mutation, the mutation **survived**:
    - Flag as inadequate test assertion or missing scenario.
 5. If tests fail, the mutation was **killed** (effective test).
+
+# Finish
+Check that `git diff` shows no mutation left in the code, and say so in the report.
 
 # Output (<= 25 lines)
 `# | mutated location | mutation applied | test result (killed/survived) | required test coverage improvement`

@@ -1,6 +1,6 @@
 ---
 name: generated-docs-freshness
-description: Keep generated documentation and numbers in documents in sync with the code: generator scripts, a generated-file header, and a freshness gate that fails on stale generated files and on hand-typed counts. Use when changing a generated doc, a generator, or any number written in a document.
+description: "Keeps generated documentation and numbers in documents in sync with the code: generator scripts, a generated-file header, and a freshness gate that fails on stale generated files and on hand-typed counts. Use when changing a generated doc, a generator, or any number written in a document."
 metadata:
   triggers:
     files:
@@ -14,8 +14,6 @@ metadata:
 
 # Generated Docs and Freshness
 
-## **Priority: P1 (HIGH)**
-
 ## What a freshness gate checks
 
 - Each generated file equals a fresh run of its generator.
@@ -25,11 +23,12 @@ metadata:
 
 ## Rules
 
-1. **Never edit generated files by hand.** Change the generator and run it with its write flag.
-2. **Numbers in prose come from a script** (test counts, document counts, totals), never typed by hand.
+1. **Change the generator, then run it with its write flag.** A hand edit to a generated file is lost on the next run.
+2. **Numbers in prose come from a script** (test counts, document counts, totals), because typed numbers go stale.
 3. **A new generator** writes a header, produces deterministic output, and has a test that fails on a bad input.
 4. **Run the gate before committing a documentation change.** Compare with the baseline: failures that already existed do not count, new ones do.
 5. **Report exit 2 as not verified** and name the missing input.
+6. **Fix a stale statement at its source.** A suppression comment on a current fact hides the next real failure.
 
 ## Workflow
 
@@ -37,9 +36,3 @@ metadata:
 2. Regenerate the affected files with their write flag.
 3. Run the gate and read every line of output.
 4. If a number in prose changed, recalculate it with a script and update the text.
-
-## Anti-Patterns
-
-- Typed counts of tests or documents.
-- Suppression comments for current facts.
-- Editing a generated file without its generator.

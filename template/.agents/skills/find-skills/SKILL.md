@@ -1,6 +1,6 @@
 ---
 name: find-skills
-description: Helps users discover and install agent skills. Use when the user asks how to do a task, asks for a skill that can do something, or wants to extend the agent's capabilities.
+description: "Searches for installable agent skills and installs one with the user's approval. Use when the user asks to find or install a skill, asks whether a skill exists for a task, or wants to extend the agent's capabilities."
 ---
 
 # Find Skills
@@ -11,9 +11,8 @@ This skill helps you discover and install skills from the open agent skills ecos
 
 Use this skill when the user:
 
-- Asks "how do I do X" where X might be a common task with an existing skill
+- Asks whether a skill exists for a task
 - Says "find a skill for X" or "is there a skill for X"
-- Asks "can you do X" where X is a specialized capability
 - Expresses interest in extending agent capabilities
 - Wants to search for tools, templates, or workflows
 - Mentions they wish they had help with a specific domain (design, testing, deployment, etc.)
@@ -50,6 +49,8 @@ For example, top skills for web development include:
 
 ### Step 3: Search for Skills
 
+`npx` downloads and runs a package. Tell the user the command, pin the version (`npx skills@<version>`), and run it only after approval.
+
 If the leaderboard doesn't cover the user's need, run the find command:
 
 ```bash
@@ -69,6 +70,7 @@ For example:
 1. **Install count** — Prefer skills with 1K+ installs. Be cautious with anything under 100.
 2. **Source reputation** — Official sources (`vercel-labs`, `anthropics`, `microsoft`) are more trustworthy than unknown authors.
 3. **GitHub stars** — Check the source repository. A skill from a repo with <100 stars should be treated with skepticism.
+4. **Content** — Popularity is not a safety check. Read `SKILL.md`, its scripts and its `allowed-tools` before recommending it. Report commands that download or run code, send data out, or widen permissions.
 
 ### Step 5: Present Options to the User
 

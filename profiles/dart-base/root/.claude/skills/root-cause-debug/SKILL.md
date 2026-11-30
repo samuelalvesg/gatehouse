@@ -8,7 +8,7 @@ description: Investigates software bugs and unexpected behaviour down to their r
 3. **Trace**: Inspect logs, stack traces, variable values, and timing. Differentiate symptoms from root causes.
 4. **Identify Root Cause**: State exactly why the defect occurs (e.g. state mutation, unhandled race condition, precision loss, schema mismatch).
 5. **Verify Fix**: Implement the minimal fix. Confirm that the reproducible test now passes and no existing tests regress.
-6. **Regression Guard**: Commit the regression test alongside the fix.
+6. **Regression Guard**: Keep the regression test in the same change as the fix. Commit only when the user asks.
 
 # Diagnostic Output (<= 25 lines)
 ```

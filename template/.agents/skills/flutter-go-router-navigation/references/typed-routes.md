@@ -17,4 +17,4 @@ final router = GoRouter(
 );
 ```
 
-Requires `go_router_builder` and a `build_runner` step. Keep the redirect decision in the pure guard, as in `SKILL.md`.
+Requires `go_router_builder` and a `build_runner` step. The class declaration that the builder expects (for example a generated mixin) changes between versions: check it against the version in the lock file (not compiled here). Keep the redirect decision in the pure guard, as in `SKILL.md`.

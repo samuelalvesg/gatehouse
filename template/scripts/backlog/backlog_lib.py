@@ -94,5 +94,20 @@ def index_rows(root: Path) -> list[tuple[str, str, str, str, str]]:
     return rows
 
 
+def index_line(item_id: str, epic: str, title: str, status: str, link: str) -> str:
+    return f"| `{item_id}` | {epic} | {title} | {status} | [open]({link}) |"
+
+
+def insert_index_row(lines: list[str], row: str) -> bool:
+    """Add a row after the last item row, or under the table header when the table is empty."""
+    anchors = [i for i, l in enumerate(lines) if l.startswith("| `")] or [
+        i for i, l in enumerate(lines) if l.startswith("|---")]
+    if not anchors:
+        return False
+    lines[anchors[-1]] = lines[anchors[-1]].rstrip("\n") + "\n"
+    lines.insert(anchors[-1] + 1, row + "\n")
+    return True
+
+
 def status_is_allowed(status: str) -> bool:
     return any(status == s for s in ALLOWED_STATUSES)

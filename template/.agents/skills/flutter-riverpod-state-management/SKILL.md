@@ -1,6 +1,6 @@
 ---
 name: flutter-riverpod-state-management
-description: Manage reactive state with Riverpod in Flutter: provider scope, Notifier and AsyncNotifier, ref.watch/ref.read/ref.listen rules, async state with AsyncValue, and provider overrides in tests. Use when defining or consuming providers, or overriding them in tests.
+description: "Manage reactive state with Riverpod in Flutter: provider scope, Notifier and AsyncNotifier, ref.watch/ref.read/ref.listen rules, async state with AsyncValue, and provider overrides in tests. Use when defining or consuming providers, or overriding them in tests."
 metadata:
   triggers:
     files:
@@ -59,6 +59,6 @@ See [references/implementation.md](references/implementation.md) for a notifier 
 
 ## Related Topics
 
-- Layering rules: `.agents/rules/frontend-clean-code-rule.md`.
+- Layering rules: the project's own rules file, when it has one.
 - Tests with mocks: the Flutter section of `test-strategy`.
 - Navigation from state changes: `flutter-go-router-navigation`.

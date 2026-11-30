@@ -31,6 +31,18 @@ Rules that apply to everyone:
 | `install.sh` | Copies `template/` or a profile into a repository without overwriting; `--check` lists drift |
 | `tests/validate.sh` | Checks agent and skill frontmatter and that `install.sh` is idempotent |
 
+### Maintenance scripts
+
+Run these from `template/` when you change skills:
+
+| Script | Use |
+|---|---|
+| `scripts/skills/validate_skills.py` | Structure of every skill; also part of `tests/validate.sh` |
+| `scripts/skills/check_skill_ids.py` | Check IDs cited by scanners and the index; `--snapshot` and `--compare` around an edit |
+| `scripts/provenance/check_provenance.py` | `PROVENANCE.md` fields of derived skills |
+| `scripts/i18n/translate_protocol_keywords.py` | Translates the handoff protocol keywords |
+| `scripts/agents/token_cost.py` | Token and time cost per item and agent |
+
 ## Agents and skills
 
 ### Agents (9)
@@ -57,7 +69,7 @@ Rules that apply to everyone:
 | `authorized-testing` | Rules for any active test of a system (validating a finding, probing a staging app, checking a control under load): written scope, authorization, safe |
 | `auto-doc-updater` | Keeps documentation alive: when code, contract or architecture changes, updates the owning doc in the SAME change set. |
 | `backlog-check` | Run the backlog integrity checks (index and item agreement, orphans, done rules) as a gate before finishing a change that touches backlog files. |
-| `backlog-items` | Model and rules for a file-per-item backlog (one file per item, a Status field, an index table). |
+| `backlog-items` | Models and maintains a file-per-item backlog: one file per item, a status by Definition of Done, a spec section and an index table. |
 | `backlog-triage` | Read a file-per-item backlog and report facts about it (open and done items, contradictions, empty bodies) without editing anything. |
 | `bdd-spec-writer` | Writes executable BDD scenarios (Given/When/Then) with clear acceptance criteria and edge cases. |
 | `code-smell-eliminator` | Identifies and eliminates code smells, dead code, excessive complexity, and architectural degradation without altering behavior. |

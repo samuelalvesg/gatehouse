@@ -2,6 +2,7 @@
 """Structural validation of every skill under .agents/skills/. Standard library only.
 
 Errors (exit 1):
+  - an unquoted frontmatter value containing ': ' or ' #' (strict YAML)
   - frontmatter missing, or name different from the folder name
   - description missing or outside 30-1024 characters
   - no section heading in the body
@@ -66,7 +67,21 @@ def split_frontmatter(text: str) -> tuple[dict[str, str] | None, str]:
             key, _, value = line.partition(":")
             key = key.strip()
             meta[key] = value.strip().lstrip(">|-").strip()
+    meta = {k: v[1:-1] if len(v) > 1 and v[0] == v[-1] and v[0] in "\"'" else v for k, v in meta.items()}
     return meta, text[end + 4 :]
+
+
+def unquoted_yaml_problems(text: str) -> list[str]:
+    """Top-level values that a strict YAML parser rejects or cuts: ': ' or ' #' in an unquoted scalar."""
+    end = text.find("\n---", 4)
+    out = []
+    for line in text[4:end].splitlines():
+        key, sep, value = line.partition(":")
+        value = value.strip()
+        if sep and not line.startswith((" ", "\t")) and value and value[0] not in "\"'|>[{":
+            if ": " in value or " #" in value or value.endswith(":"):
+                out.append(key)
+    return out
 
 
 def outside_code(body: str) -> str:
@@ -101,6 +116,8 @@ def validate_skill(skill_dir: Path, root: Path) -> tuple[list[str], list[str]]:
     meta, body = split_frontmatter(text)
     if meta is None:
         return [f"{name}: no frontmatter"], warnings
+    for key in unquoted_yaml_problems(text):
+        errors.append(f"{name}: frontmatter '{key}' needs quotes (invalid or truncated in strict YAML)")
     if meta.get("name") != name:
         errors.append(f"{name}: frontmatter name is '{meta.get('name', '')}', folder is '{name}'")
     if not NAME.match(name):

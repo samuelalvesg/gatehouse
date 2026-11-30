@@ -12,6 +12,8 @@ await storage.delete(key: 'auth_token');
 
 ## Build-Time Configuration
 
+Public values only: whatever is defined here can be read from the shipped binary.
+
 ```dart
 const apiBaseUrl = String.fromEnvironment('API_URL');
 ```
