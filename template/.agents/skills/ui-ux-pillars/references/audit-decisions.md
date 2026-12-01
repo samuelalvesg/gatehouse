@@ -1,4 +1,4 @@
-# Audit decisions for ui-ux-pillars (scratchpad, not yet applied)
+# Audit decisions for ui-ux-pillars (applied)
 
 Each decision below keeps the original wording in the source file, the decision taken, and the reason. Decisions here override the original where they conflict.
 
@@ -67,7 +67,7 @@ Every item from the comparison's LOST list is now in a reference or the core, wi
 | §46–§49 Fluent, Canonical, Microsoft | fluent-canonical.md | L146–L173 |
 | §50–§52 Vanilla | vanilla-web.md | L174–L190 |
 
-**Known gap:** the core's §9 table and §1 rules lost their per-row tags when condensed. The next pass restores the tags in place.
+**Known gap:** the core's §9 table and §1 rules lost their per-row tags when condensed. Closed: the tags were restored in §9–§10.
 
 ## 10. Known condensations accepted for the split (fifth audit pass)
 
@@ -114,7 +114,7 @@ Each item keeps its original wording, source tag and the reason it is condensed.
 - **Tabs vs segmented (status reconciled):** segmented controls choose a view within one screen (max 5 segments); tabs group content at one level; the bar and drawer navigate peer sections. The Android translation rule stays narrowed (decision 1).
 - **80-character ceiling and Expressive drawer note:** restored in SKILL.md §1 only (running-text line under the width table).
 - **Scope tags:** the Fluent navigation-bar rule is no longer tagged iOS HIG; passkeys and text-size rules carry Android tags.
-- **Still open (not fixed in this pass):** over-generalized snackbar wording (no source); typography review checks lack the frontend-design "brief wins" clause; the L41–L49 literature entries were read only in part, so their specific rules need a re-check; duplicate bullets in `apple-hig.md` from the restore blocks; `evals/ui-ux-pillars.json` is NOT RUN.
+- **Status after §14 and §16:** the duplicates and the snackbar conflict are resolved. Still open: the typography "brief wins" clause from frontend-design, the L41–L49 literature re-check, and no recorded run of `evals/ui-ux-pillars.json` (the file is git-tracked at the repo root).
 
 ## 14. Duplicate merge in apple-hig.md (this pass)
 

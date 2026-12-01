@@ -1,6 +1,6 @@
 ---
 name: ui-ux-pillars
-description: UI/UX review checklist for Flutter shared components and screens, grounded in Material 3 adaptive guidance, WCAG 2.2, Nielsen's 10 usability heuristics and mobile-first performance. Use when reviewing an existing Flutter screen or shared component, its states, navigation shell, tokens or copy against these references. For new UI, route through `frontend-design` (NOT VERIFIED, plugin not on disk) (visual direction) and `flutter-design-system` (code) first.
+description: UI/UX review checklist for Flutter shared components and screens, grounded in Material 3 adaptive guidance, WCAG 2.2, Nielsen's 10 usability heuristics and mobile-first performance. Use when reviewing an existing Flutter screen or shared component, its states, navigation shell, tokens or copy against these references. For new UI, route through `frontend-design` (verified against the local plugin copy) (visual direction) and `flutter-design-system` (code) first.
 ---
 
 > Before acting, read `SPECIFICS.md` in this skill's folder if it exists. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
@@ -17,7 +17,7 @@ Platform detail lives in references, loaded when that platform is in scope:
 
 ## Procedure
 
-This skill reviews existing UI. Create new UI through `frontend-design` (NOT VERIFIED: plugin not on disk) (visual direction) and `flutter-design-system` (code) first, then review the result here.
+This skill reviews existing UI. Create new UI through `frontend-design` (verified against the local plugin copy) (visual direction) and `flutter-design-system` (code) first, then review the result here.
 
 1. **Scope:** the screen or shared component, and its states (default, loading, empty, error).
 2. **Reference list:** when a user is available, ask one question per flow before showing findings. Offer "No problem" and "Not used recently". Ask width and severity (1 annoys, 2 slows, 3 blocks) per reported problem.
@@ -88,7 +88,7 @@ This skill reviews existing UI. Create new UI through `frontend-design` (NOT VER
 - Type scale from `textTheme`. A font downloaded at runtime is a recorded decision (offline, privacy).
 - Spacing from a 4/8 scale constant, not literals.
 - Consistency (Nielsen 4): the same control, label and token for the same job on every screen.
-- Typography review checks [frontend-design (NOT VERIFIED: plugin not on disk), typography anti-patterns]: no single accent word in a headline; no all-caps labels; no decorative label above content unless the content is a real sequence.
+- Typography review checks [frontend-design (verified against the local plugin copy), typography anti-patterns]: no single accent word in a headline; no all-caps labels; no decorative label above content unless the content is a real sequence.
 - Figma alignment: `NOT VERIFIED`. The Figma skills are not readable on disk; no Figma variable or token rule is recorded yet.
 
 ## 3. Accessibility
@@ -172,8 +172,8 @@ Choose by the priority of the message and the next action. One design system per
 - One filled button or one FAB for the main action; move low-priority actions into a menu or icon buttons.
 - A card holds one topic; use spacing or dividers when a card adds nothing.
 - Pick one of each choice control per screen and keep its meaning the same everywhere.
-- Brand distinctiveness coexists with Material defaults [frontend-design (NOT VERIFIED: plugin not on disk), design principles; the Flutter parts come from `flutter-design-system`]: derive `ColorScheme.fromSeed` from the brand seed; choose curated font families and set them in `textTheme`; put brand-only tokens in a `ThemeExtension`. Material supplies structure and roles; the brand supplies the seed, the type and the extra tokens.
-- Action labels state what happens ("Save changes", not "Submit") and keep the same name through the flow (a "Publish" button leads to a "Published" message) [frontend-design (NOT VERIFIED: plugin not on disk), writing]. For pt-BR text use `ux-copy-ptbr`.
+- Brand distinctiveness coexists with Material defaults [frontend-design (verified against the local plugin copy), design principles; the Flutter parts come from `flutter-design-system`]: derive `ColorScheme.fromSeed` from the brand seed; choose curated font families and set them in `textTheme`; put brand-only tokens in a `ThemeExtension`. Material supplies structure and roles; the brand supplies the seed, the type and the extra tokens.
+- Action labels state what happens ("Save changes", not "Submit") and keep the same name through the flow (a "Publish" button leads to a "Published" message) [frontend-design (verified against the local plugin copy), writing]. For pt-BR text use `ux-copy-ptbr`.
 
 **Segmented control (decided, see references/audit-decisions.md §1):** segmented controls choose a view or filter within one screen (max five segments); tabs group peer sections; a select replaces the segmented control on narrow screens. The Android translation rule in `references/material-android.md` applies only when the control switches between sections of the app.
 
