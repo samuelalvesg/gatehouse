@@ -40,8 +40,20 @@ Check each section and cite file:line. Claim a contrast, layout or timing result
 - **Show a pointer, not a copy.** If a supporting pane shows a conversation, the main pane links to it, because two copies of one input and scroll drift apart.
 - **Decide the panes by width only.** The third pane appears from 1600 dp and can collapse, with touch targets of 48 dp. Do not gate it on the pointer kind: a touch laptop or a tablet with a mouse would change layout during use.
 - **Selection stays visible.** While a detail is open, its row in the list stays highlighted (Apple HIG, split views). On compact, going back to the list restores the same scroll position and selection.
-- **Pane widths have a minimum and a maximum.** Apple recommends a default split near one-third to two-thirds. Record the list width and the minimum detail width as project choices; do not present them as Material numbers.
+- **Pane widths have a minimum and a maximum.** Record the list width and the minimum detail width as project choices; do not present them as Material numbers. Apple's split-views page gives a one-third default for the primary pane only in its tvOS section; it gives no general ratio (L33). Keep the widths as project choices.
 - Breakpoints are starting points. Validate each one on a real window of that width, and test the boundary values (599, 600, 1199, 1200, 1599, 1600 dp).
+- **Navigation bar and rail counts** (M3, L37, L38). A navigation bar holds 3 to 5 destinations and is for mobile and tablet only. With more than 5, use a rail or a drawer; with fewer than 3, use tabs. Labels are required, 1 to 2 words, never wrapped or truncated. Destinations keep fixed positions. A collapsed rail holds 3 to 7 items and is not hidden; a compact window always uses a bar. The expanded rail opens from a menu icon.
+- **Tabs and app bars** (M3, L39, L40). Tabs group related content at the same level on one page; use navigation for distinct pages. Primary tabs sit under the app bar; secondary tabs set hierarchy inside a content area. An app bar carries one primary action, two at most; more actions go into a toolbar, and the app bar avoids an overflow menu.
+
+### Navigation containers: drawer, collapsible sidebar, resizable panes
+
+Hiding the main navigation lowers its discoverability and slows tasks: in NN/g's 2015 study (L31), hidden menus were used in 27% of desktop tasks against 48% for visible navigation, and tasks took at least 39% longer. Choose the container by what the user must reach, not by the space it saves.
+
+| Pattern | Use when | Do not use when | Rules |
+|---|---|---|---|
+| Modal navigation drawer (off-canvas) | Compact or medium width, as the only navigation for 5 or more top-level destinations or 2 or more hierarchy levels (M3, L34). It replaces the navigation bar, never sits beside one | Fewer than 5 destinations (a bar is enough); anything that also shows a navigation bar or rail on the same screen (M3: avoid two navigation components) | Scrim behind the sheet. Closes on a destination, a scrim tap, Back or Escape, and a swipe to the anchored edge. Opens from a visible, labelled control such as a menu icon. Focus moves in on open and returns to the trigger on close. Never covers the focused element (section 3). From expanded, use the standard drawer or the expanded rail (L34 deprecation note: the drawer is no longer recommended with Material 3 Expressive, and the expanded rail replaces it) |
+| Collapsible sidebar (rail or extended rail) | Expanded and large widths, where names and group headings help and the user toggles them | Compact (the bottom bar is the navigation there) | Collapsed state keeps every destination on screen as an icon with a tooltip and an accessible name. It is not fully hidden. The toggle is a labelled button, reachable by keyboard. Remember the state per device only if the product asks. Reduced motion: an immediate change. Content keeps scroll, focus and typed text (one widget tree). Apple: consider letting people hide the sidebar, and show no more than two levels of hierarchy in it (L33) |
+| Resizable splitter (window splitter) | A desktop screen where the user must set the ratio of two areas (for example, an editor and a preview) | Default for app screens, phones and any screen where the fixed proportions of the breakpoint are enough | Start with fixed proportions per breakpoint. If the user can drag: the separator has the `separator` role and is focusable; arrow keys move it, Home and End go to its limits; both panes keep their minimum widths; the size is kept per screen; a single-pointer alternative exists (WCAG 2.5.7, L02). APG keys (L35): arrows move it, Enter collapses or restores the primary pane, Home and End (optional) go to the limits, F6 (optional) cycles panes. Role `separator` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax`, `aria-controls`. The APG task force has not finished review, so test in the app |
 
 ### Maximum widths on wide windows
 
@@ -85,6 +97,7 @@ Levels: **read** = checked on the Material page or in the framework source; **ch
 
 ## 3. Accessibility (see `a11y-audit` for the full list)
 - Custom tap targets (`GestureDetector`, `InkWell` with a fixed size) meet the platform target (48 dp Android, 44 pt iOS); WCAG 2.2 AA minimum is 24 px (2.5.8).
+- Overlays (drawer, sheet, sticky header, snackbar) must not entirely hide the focused element: WCAG 2.4.11 Focus Not Obscured (Minimum), level AA (L36). Partial overlap passes that criterion; a sticky notification that fully covers the focused control fails it. Test it with keyboard focus through the overlay.
 - Keyboard: Tab order follows reading order; arrows move between sibling destinations; Enter and Space activate; a focus ring is visible against both themes. Test with `sendKeyEvent`.
 - Text scale 200%: nothing truncates. Motion checks use `MediaQuery.disableAnimationsOf(context)`.
 
@@ -126,6 +139,50 @@ Also walk each main task from start to finish and count its steps. Having to cre
 - Set a budget before building and record it in the item: for Flutter Web, the Core Web Vitals targets (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1). Mark `NOT VERIFIED` until measured.
 - Flows used on the move must finish in few taps; defer optional content; keep images and fonts small.
 - Measurement belongs to `performance-profiling`. This skill only checks that the budget exists and the screen respects it.
+
+## 9. Component choice (Material 3 first; Apple HIG where Material is silent)
+
+Choose the component by the priority of the message and by what the person must do next. One design system per screen: Material is the default in Flutter. Apple HIG rules are used as general principles, not as a second design system on the same screen.
+
+| Need | Use | Not |
+|---|---|---|
+| Low-priority message, optional action (for example, undo after a delete) | Snackbar: one at a time, one action at most, disappears by itself (M3, L41) | Dialog |
+| Blocking decision or critical information | Dialog (M3, L41); alert on iOS (HIG, L43) | Snackbar; an alert that only informs |
+| Choice among actions for an intentional action | Bottom sheet with a menu (M3, L41); action sheet on iOS (HIG, L43) | Alert or dialog |
+| Two opposing states (on and off) | Switch (M3) or toggle (HIG, L44) | A toggle to pick from a list |
+| One mode from a small set | Segmented control (HIG, L44); M3 segmented buttons not read | A tab bar (tabs are navigation) |
+| Supplementary options beside content | Chips (M3, L42): assist, filter, input, suggestion | Replacing a primary action |
+| Find items in a large set | Search bar in the view; search app bar for global search; icon button when search is secondary (M3, L42) | A hidden search |
+| Extra actions on a list item | Visible overflow on the item (M3, L42); context menu as a shortcut only (HIG, L44) | A context menu as the only path |
+
+- Snackbars and alerts are not for information without an action. Give non-actionable news in context (HIG, L43).
+- A tab bar navigates between top-level sections, stays visible, and never carries actions; use a toolbar for those (HIG, L44).
+- Start the search as the person types, and say in the placeholder what it searches (HIG, L44).
+- In a list, keep each element in the same position in every item (M3, L42).
+
+## 10. Foundations: color, type, motion, sheets, feedback (HIG and Material 3)
+
+- **Color.** Use one meaning per color; keep status and interactive colors consistent (HIG, L45). Material pairs color roles with at least 3:1 contrast, and custom components must map to those roles (M3, L47).
+- **Type.** Follow the platform default and minimum sizes (iOS: 17 pt default, 11 pt minimum). A thin custom weight needs a larger size. Test legibility in the contexts where the text is read (HIG, L45).
+- **Motion.** Add motion only where it supports the task; system components adjust motion to accessibility settings (HIG, L46). Material 3's physics-based motion (Expressive, May 2025) is listed as unavailable for Flutter on the M3 page (L47): do not promise it in Flutter; use the Flutter primitives in `flutter-design-system`.
+- **Layout.** The most important content goes at the top and the leading side, and the layout must support right-to-left (HIG, L45).
+- **Sheets and modality.** A sheet holds a scoped task closely related to the current view. Use a modal presentation only when the content must block the view: critical information, or confirming or changing the last action (HIG, L46).
+- **Pickers.** Use a picker for medium-to-long lists; a short list fits a pull-down button; a very large set fits a list (HIG, L46).
+- **Feedback.** Match the delivery to the significance: status is passive, a risk of data loss interrupts. Keep feedback accessible through more than one channel (HIG, L48).
+- **Progress.** Indicators are transient. Use a determinate one when the duration is known, an indeterminate one when it is not (HIG, L48).
+- **Text fields.** Use them for small input. A placeholder never replaces the visible label. Use a secure field for passwords (HIG, L48).
+- **Lists.** Prefer text in lists; use groups and headers for hierarchy (HIG, L48).
+- **Notifications.** Ask for consent before sending; send high-value information that can be read at a glance (HIG, L48).
+- **Buttons, FAB and cards.** One filled button or one FAB for the main action; move low-priority actions into a menu or icon buttons. Medium FAB is recommended; the small FAB is no longer recommended. A card holds one topic; do not force content into cards when spacing or dividers are enough (M3, L49).
+
+## 11. Patterns: onboarding, data entry, loading, drag and drop, accounts, help (HIG)
+
+- **Onboarding.** Keep it fast, optional, and after launch. Teach by doing; prefer context-specific tips to one long flow. Postpone setup and customization, and use sensible defaults (HIG, L50).
+- **Data entry.** Ask for nothing the system can supply (settings, permissions). Prefill reasonable defaults, verify values as they are entered, and give feedback at once. Keep the Next or Continue button disabled until the required data is present (HIG, L50).
+- **Loading.** Show something at once: placeholders or skeletons that are replaced as content arrives. Let people keep using the app while content loads. Avoid loading indicators where content can appear immediately (HIG, L50).
+- **Drag and drop.** Within one container a drop moves; across containers it copies. Support multi-item drags, and prefer letting people undo a drop (HIG, L51).
+- **Accounts.** Require an account only when the core function needs it, and delay the sign-in. Explain the benefit in the sign-in view. If the app creates an account, it must offer deletion in the app, not only deactivation; if deletion cannot be done in the app, link directly to a web page for it, easy to find. Deletion and the web version must feel the same. With Sign in with Apple, revoke its tokens on deletion. Explain any data the law requires to keep (HIG, L51). Do not call the authentication step a "passcode" (HIG, L51).
+- **Help and tips.** Tie help to the task on screen: an inline view for one or two steps, a tutorial for multistep goals. A tip is one or two sentences, action-oriented, not promotional, and shown only to people who can use it (HIG, L51).
 
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).

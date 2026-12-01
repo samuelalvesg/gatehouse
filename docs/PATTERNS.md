@@ -38,5 +38,35 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P26 | Shared state is the backlog item and the handoff, not the chat; the receiver reads `DECISIONS` before acting | L19, L20 | `template/AGENTS.md`, `README.md`, `TEAM.md`, architect agent | adopted |
 | P27 | One agent by default; specialists only for a named trigger, recorded in the handoff; QA and reviewer keep separate contexts | L19, L21 | `template/AGENTS.md` (recommendation, not enforced) | adopted (as a recommendation) |
 | P28 | Measure cost per item (tokens, tool calls, time) before changing the default; a missing count is NOT VERIFIED, not zero | L19, L22 | `CALLS:` line in RETURN; `template/scripts/agents/token_cost.py` | partial (tool and `CALLS:` line exist; no execution records yet) |
+| P29 | A hidden main navigation is less discoverable (desktop use: hidden 27%, visible 48%; L31): the bottom bar or rail keeps the main destinations visible at every width; on phones, up to 4 top-level links show visibly; a navigation drawer is for 5 or more primary destinations or 2+ hierarchy levels, and is never combined with a navigation bar (L34) | L31, L33, L34 | `ui-ux-pillars` §1 (navigation containers) | adopted |
+| P30 | A collapsible sidebar collapses to icons with tooltips and accessible names, never to nothing | L31, L33 | `ui-ux-pillars` §1 (navigation containers) | adopted |
+| P31 | A user-resizable splitter only when the user must set the ratio; the default is fixed proportions per breakpoint, with the separator role, arrow keys and minimum widths if it exists | L35, L32 | `ui-ux-pillars` §1 (navigation containers) | adopted (the WAI-ARIA pattern is still under review, see L35) |
+| P32 | Overlays (drawer, sheet, sticky header, snackbar) leave the focused element at least partly visible | L36 | `ui-ux-pillars` §3 | adopted |
+| P33 | Pane minimums and the default split are project choices, not Material or Apple numbers; Apple's one-third primary-pane default applies to tvOS only (L33) | L33, L02 | `ui-ux-pillars` §1 | adopted |
+| P34 | A navigation bar holds 3 to 5 destinations, mobile and tablet only; more means a rail or drawer, fewer than 3 means tabs | L37, L38 | `ui-ux-pillars` §1 | adopted |
+| P35 | A collapsed rail (3 to 7 items) is never hidden; compact windows always use a bar | L38 | `ui-ux-pillars` §1 | adopted |
+| P36 | Tabs group related content at one level; navigation moves between distinct pages | L40 | `ui-ux-pillars` §1 | adopted |
+| P37 | An app bar carries one primary action, two at most; more actions go into a toolbar, not an overflow menu | L40 | `ui-ux-pillars` §1 | adopted |
+| P38 | Pick the component by message priority: snackbar for low priority, dialog or alert for blocking decisions; alerts never only inform | L41, L43 | `ui-ux-pillars` §9 | adopted |
+| P39 | A choice among actions uses a bottom sheet (M3) or an action sheet (iOS), not a dialog or alert | L41, L43 | `ui-ux-pillars` §9 | adopted |
+| P40 | Two opposing states use a switch or toggle; choosing from a list does not | L44 | `ui-ux-pillars` §9 | adopted |
+| P41 | A context menu, or a hidden menu, is never the only path to an action; a visible overflow stays | L42, L44 | `ui-ux-pillars` §9 | adopted |
+| P42 | One design system per screen; HIG rules are principles where Material is silent; Cupertino widgets are not the default | L44, L41 | `ui-ux-pillars` §9 | internal (decision for this stack) |
+| P43 | Search starts as the person types, and the placeholder states the scope | L44, L42 | `ui-ux-pillars` §9 | adopted |
+| P44 | Colour carries one meaning; roles keep a 3:1 contrast pair; custom components map to roles | L45, L47 | `ui-ux-pillars` §10 | adopted |
+| P45 | Type uses the platform default and minimum sizes; thin weights get larger sizes | L45 | `ui-ux-pillars` §10 | adopted |
+| P46 | Motion only where it serves the task; M3 Expressive physics motion is not promised in Flutter (listed as unavailable) | L46, L47 | `ui-ux-pillars` §10 | adopted |
+| P47 | A modal presentation only when the content must block; a sheet holds a scoped, related task | L46 | `ui-ux-pillars` §10 | adopted |
+| P48 | Picker, pull-down or list is chosen by the size of the choice set | L46 | `ui-ux-pillars` §10 | adopted |
+| P49 | Feedback matches significance and uses more than one channel; passive for status, interrupting for data loss | L48 | `ui-ux-pillars` §10 | adopted |
+| P50 | One filled button or FAB for the main action; low-priority actions go to menus or icon buttons; cards hold one topic | L49 | `ui-ux-pillars` §10 | adopted |
+| P51 | Onboarding is optional, fast and taught by doing; context tips over one long flow | L50 | `ui-ux-pillars` §11 | adopted |
+| P52 | Data entry asks only what the system cannot supply; Next stays disabled until the required data is present | L50 | `ui-ux-pillars` §11 | adopted |
+| P53 | Loading shows placeholders at once and keeps the app usable | L50 | `ui-ux-pillars` §11 | adopted |
+| P54 | Drag and drop moves within a container and copies across containers; prefer undo | L51 | `ui-ux-pillars` §11 | adopted |
+| P55 | An account is required only when the core needs it; account deletion must be possible in the app | L51 | `ui-ux-pillars` §11 | adopted |
+| P56 | Help is tied to the task; a tip is one or two sentences, not promotional, shown to those who can use it | L51 | `ui-ux-pillars` §11 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
+
+**Corrections applied (2026-12-01):** the Apple "one-third to two-thirds" split ratio was removed from `ui-ux-pillars` §1 (the HIG page was not opened and the search snippets gave no ratio, so it is P33 `NOT VERIFIED`); drawer, collapsible sidebar and resizable panes were added as P29 to P31, and focus-not-obscured as P32. Read in full on 2026-12-01: L31, L32, L35, L36. Later the same day, read via Chrome: L33 (Apple split views and sidebars) and L34 (M3 navigation drawer). L34 showed that M3 deprecates the drawer in favour of the expanded rail and says not to combine a drawer with a navigation bar; P29 and the skill were corrected to match. Only the M2 page and the M3 rail page body remain unread.
