@@ -491,5 +491,15 @@ Choose the component by the priority of the message and by what the person must 
 - **Navigation shell.** Use a header landmark for the bar, one main region per screen, and an aside landmark for side content. Side navigation collapses at 620 px and expands at 1036 px in the web layout; the mobile skill keeps its own breakpoints (L182).
 - **Code blocks.** Wrap long code only on purpose (L181). Web-only, not integrated further.
 
+## 52. Vanilla Framework: forms, tables, colour tokens and text
+
+- **Form errors.** A field with an error says so to assistive technology (Vanilla marks it with aria-invalid; WCAG 3.3.1). Show the error next to the field in text, not only in colour (L185).
+- **Sortable lists and tables.** Sorting is a real button inside the column header and works with Enter and Space. On small screens, a table can become a card view with a label on each cell (L185).
+- **Status colours.** Use one semantic set for every status: negative, caution, positive, information. Vanilla's values are a reference only; the mobile skill keeps the brand palette (L186).
+- **Off-screen text.** Visually hidden text stays available to screen readers (L187).
+- **Measure.** Aim for about 90 characters per line for running text (L187).
+- **Disabled controls.** Vanilla dims disabled inputs to 0.5 opacity. Check that the dimmed label still meets the 4.5:1 text contrast rule before relying on it (L185, L186).
+- **Brochure layout.** The `brochure-site` page returns 404 on the live site; not used (L188).
+
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).

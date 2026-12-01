@@ -235,6 +235,10 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P223 | Empty states cover no content, an empty result after an action, and an error, and each guides the next step | L179 | `ui-ux-pillars` §51 | adopted |
 | P224 | Animations stop when reduced motion is requested; static changes are shorter than motion | L183 | `ui-ux-pillars` §51 | adopted |
 | P225 | Interactive elements never nest inside other interactive elements | L179 | `ui-ux-pillars` §51 | adopted |
+| P226 | A field with an error says so to assistive technology and in text, not only colour | L185 | `ui-ux-pillars` §52 | adopted |
+| P227 | Sortable column headers are buttons that work with Enter and Space; small screens may show a card view | L185 | `ui-ux-pillars` §52 | adopted |
+| P228 | One semantic set for statuses: negative, caution, positive, information | L186 | `ui-ux-pillars` §52 | adopted |
+| P229 | Visually hidden content stays available to screen readers | L187 | `ui-ux-pillars` §52 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 
