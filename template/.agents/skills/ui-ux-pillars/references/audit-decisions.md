@@ -1,0 +1,91 @@
+# Audit decisions for ui-ux-pillars (scratchpad, not yet applied)
+
+Each decision below keeps the original wording in the source file, the decision taken, and the reason. Decisions here override the original where they conflict.
+
+## 1. Segmented control vs tabs (kept from the proposal, broader original wording recorded)
+
+- **Original wording, Android translation (material-android.md source, original §45):** "Turn segmented controls into tabs."
+- **Original wording, component choice (original §9, §49):** a segmented control selects one mode within one context, with at most five segments on a phone, and is not for actions or navigation.
+- **Original wording, tab views (original §15):** "for similar choices use a segmented control."
+- **Decision:** segmented controls choose a view or filter (max five segments); tabs are for peer navigation between sections. The Android translation rule applies only when the control switches app sections.
+- **Reason:** the original rules conflict. The decision keeps the iOS constraint (mode within one context) and the Android navigation rule (tabs for peer sections).
+
+## 2. Line length (40–60 with an 80 ceiling; Vanilla's 90 rejected)
+
+- **Original wording:** §1 "40–60 characters per line"; §1 table "never above 80" (WCAG 1.4.8); §52 Vanilla "about 90 characters".
+- **Decision:** target 40–60; ceiling 80; the 90 figure belongs to the web framework only and is not a mobile rule.
+- **Reason:** WCAG 1.4.8 (AAA) names 80; 90 comes from one framework's default.
+
+## 3. Breakpoints (M3 only in the core)
+
+- **Original wording:** M3 600/840/1200/1600 (§1); Fluent 320–479 … 1366–1919 (§46); Microsoft 640/1,008 (§47); Vanilla 620/1036 (§51, §52 of the original). The values 460 and 1681 were added to `vanilla-web.md` from L176 (Vanilla breakpoint settings), not from the original skill.
+- **Decision:** the core uses the M3 window classes only. The other systems live in their reference files and are not applied to mobile.
+- **Reason:** the Flutter app is measured against Material's window classes; other systems are for reference.
+
+## 4. Cancel placement (not a conflict; scoped by surface)
+
+- **Original wording:** §19 alerts: Cancel on the leading side (L76). The original §49 has no Cancel rule; the Cancel-at-top-right note comes from the Fluent iOS button source (L165), and was never in the original skill.
+- **Decision:** the alert rule is kept in `apple-hig.md`. The Fluent iOS note is kept as a source note only and is not applied.
+
+## 5. Fluent and Material FAB
+
+- **Original wording:** §10 medium FAB recommended, small FAB no longer recommended (M3); §48 Fluent FAB labelling and tab-switch behaviour.
+- **Decision:** M3 sizing in the core; Fluent labelling kept in `fluent-canonical.md`, marked as reference.
+
+## 6. Motion durations (web values)
+
+- **Original wording:** §51 Vanilla durations 0.1–1 s; §6 and §10 M3 motion.
+- **Decision:** web durations stay in `vanilla-web.md` only. The mobile core keeps the M3 motion rules.
+
+## 7. Drawer from expanded width (restored, not a conflict)
+
+- **Original wording (§1, navigation containers):** "From expanded, use the standard drawer or the expanded rail (L34 deprecation note: the drawer is no longer recommended with Material 3 Expressive, and the expanded rail replaces it)."
+- **Decision:** the core allows the standard drawer from expanded upward, as the original says. The Expressive note is recorded here as the reason the rail is preferred when Expressive applies.
+
+## 8. Rules restored in this pass
+
+Every item from the comparison's LOST list is now in a reference or the core, with its original section and source tag in brackets. The comparison agent's last run listed 58 lost rules. Restored by file:
+- `ui-ux-pillars-proposed.md`: procedure 2 wording, §1 medium/tabs/pane-use/labels, §2 type scale, §9 alert and dialog notes.
+- `apple-hig.md`: 37 rules (§10–§35).
+- `material-android.md`: 3 rules (§36, §39, §42).
+- `fluent-canonical.md`: 5 rules (§38, §46, §49).
+- `vanilla-web.md`: 1 rule (§50).
+
+## 9. Provenance map (original section to proposal location)
+
+| Original | Proposal location | Source tags kept |
+|---|---|---|
+| Procedure | core, Procedure | none |
+| §1 layout, navigation, widths | core §1 | M3 (read), L31, L33, L34, L35, L37–L40 |
+| §2 tokens | core §2 | none |
+| §3 accessibility | core §3 | WCAG 2.5.8, 2.4.11, 2.5.7 |
+| §4–§8 states, shared API, motion, Nielsen, performance | core §4–§8 | Nielsen 1, 4, 9; Nielsen 1993 |
+| §9 component choice | core §9 | M3, L41–L44 |
+| §10 foundations | apple-hig.md, material-android.md | L45–L49, M3, L47 |
+| §11–§35 HIG patterns | apple-hig.md | L50–L110 |
+| §36–§45 Android | material-android.md | L118–L145 |
+| §46–§49 Fluent, Canonical, Microsoft | fluent-canonical.md | L146–L173 |
+| §50–§52 Vanilla | vanilla-web.md | L174–L190 |
+
+**Known gap:** the core's §9 table and §1 rules lost their per-row tags when condensed. The next pass restores the tags in place.
+
+## 10. Known condensations accepted for the split (fifth audit pass)
+
+Each item keeps its original wording, source tag and the reason it is condensed. The split keeps the core short; the exact text is recoverable from the original `SKILL.md`.
+
+| # | Original section | Original wording (short) | Source tag | Proposal wording | Rationale for condensation |
+|---|---|---|---|---|---|
+| 1 | Procedure 2 | "Ask them questions instead of handing them a document to fill." | none | not in proposal | Procedure wording in core is shorter; the intent (ask, do not hand a form) is accepted as a known loss |
+| 2 | §20 Adaptation | "Resize for window sizes and orientation changes (HIG, L81)." | HIG L81 | §21 keeps "check every combination" only | Covered by §21 size-class rule; L81 kept as a source note only |
+| 3 | §1 pane table, Expanded | "List-detail: list (or navigation) on the left, detail on the right; a supporting pane can collapse." | M3 | "List-detail; a supporting pane can collapse" | Left/right arrangement is in the M3 reference (material-android.md) |
+| 4 | §1 pane table, Large | "One or two panes: list-detail, with a supporting pane only when it can collapse." | M3 | "List-detail, with a supporting pane only when it can collapse" | "One or two panes" is dropped; the M3 reference keeps the pane count |
+| 5 | §1 pane table, Extra-large | "Up to three panes: navigation, main content, supporting content (for example, a conversation list next to a chat)." | M3 | "Up to three panes; the third collapses" | Pane roles and example moved to the M3 reference |
+| 6 | §1 pane table, Use column | "Phone, narrow window; tablet portrait, half-screen window; desktop window; ultra-wide monitor." | none | "phone, tablet, desktop, ultra-wide monitor" (provenance block) | Mapping of use to class is lost; restore from the original table if needed |
+| 7 | §1 route versus pane | "The same action opens a route on compact and a pane on expanded." | none | omitted | Consequence of the route-versus-pane rule; the rule itself is kept |
+| 8 | §1 width table, Lists | "840 (the M3 expanded breakpoint, reused as a width)." | M3 expanded breakpoint | "840, choice" | Rationale (reuses M3 breakpoint) is lost; the value is kept |
+| 9 | §21 size classes | "Check every combination, including resized windows." | HIG L82 | "check every combination" | "Resized windows" dropped; resized windows are covered by the §1 breakpoint tests |
+| 10 | §49 card nudge | "A dismissible reminder or recommendation at the top of a screen." (no placement beyond "top") | Fluent iOS L172 | "beneath the navigation bar" added | The added placement comes from the Fluent source (L172), not the original; kept as source note |
+| 11 | §48 progress | "Add an animated label for screen readers." | Fluent Android L158 | "short screen-reader label without a full stop" | "Animated" dropped; the label rule is kept |
+| 12 | §1 five questions | "Five questions when moving across breakpoints (Material 3)." | M3 | rule line without "(Material 3)" tag | Tag moved to the section-level note in §9 of this file |
+
+**Decision:** these 12 items are accepted as known condensations. The split keeps the core short. The original wording stays in the original `SKILL.md` and is recoverable there.
