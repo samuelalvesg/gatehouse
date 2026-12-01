@@ -219,6 +219,8 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P207 | FABs briefly disappear when people move between tabs | L157 | `ui-ux-pillars` §48 | adopted |
 | P208 | Progress indicators only for work longer than a second; shimmer for known-structure content | L158 | `ui-ux-pillars` §48 | adopted |
 | P209 | Do not switch the indicator type for the same activity; labels for screen readers are short and without a full stop | L158 | `ui-ux-pillars` §48 | adopted |
+| P210 | A circle is one person; a square is a group; an overflow avatar shows the hidden count | L159, L160 | `ui-ux-pillars` §48 | adopted |
+| P211 | A shimmer mirrors the consistent structure of the content and is not used for long loads | L161 | `ui-ux-pillars` §48 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 

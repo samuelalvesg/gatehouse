@@ -452,6 +452,8 @@ Choose the component by the priority of the message and by what the person must 
 
 - **Buttons.** Use one primary button per layout, for the most important action. Give every button an accessible label whose first word matches the visible label; an icon-only button needs a label that says what it does. Use one active verb, and text labels on menu FABs. A FAB briefly disappears when people move between tabs (Fluent 2, L157).
 - **Progress.** Use an indicator only for work that takes more than a second. For content with a known structure that does not block the UI, use a shimmer placeholder. Prefer determinate progress. Do not switch the indicator type for the same activity. Add an animated label for screen readers, short and without a full stop (L158).
+- **Avatars.** A circular avatar represents one person; a square group avatar represents a team or organisation. Show an overflow avatar with the count of hidden people, and open the full list from it. Presence badges and activity rings are optional (Fluent 2, L159, L160).
+- **Shimmer.** A skeleton reflects only the consistent structure of the content (for example avatar, title and subtitle). Do not use it for long loads: a long shimmer makes people think something is broken (L161).
 - **Desktop references.** Title bar and app silhouette rules (Microsoft Learn, L154–L155) apply to Windows desktop and are not integrated into the mobile skill.
 
 # Output
