@@ -230,5 +230,17 @@ Choose the component by the priority of the message and by what the person must 
 - **Launch.** Start instantly; no text and no branding on the launch screen, because it cannot be localised (HIG, L67).
 - **Text views.** For long, editable or specially formatted text; for short text use a label or text field. Keep text legible and support Dynamic Type (HIG, L67).
 
+## 17. Scroll views, app icons, image views (HIG)
+
+- **Scrolling.** Keep the default scroll gestures and keyboard shortcuts; custom scrolling must keep the elastic behaviour people expect. Make it obvious that content scrolls, because indicators are not always visible (HIG, L68).
+- **Automatic scrolling.** Scroll to a selection or an insertion point that is off screen, following the pointer when it leaves the view; scroll only as far as needed (HIG, L68).
+- **App icon.** The icon must read at a glance on the Home Screen, in search, in notifications and in share sheets. Use clear edges in foreground layers and vary opacity for depth (HIG, L69).
+- **Image views.** For displaying an image only. If an image must be tappable, use a button that shows the image, not a behaviour added to an image view. For icons, use a symbol or an interface icon instead (HIG, L70).
+
+## 18. Disclosure and popovers (HIG)
+
+- **Disclosure.** Hide details until they matter; put the most used controls at the top, always visible, and advanced options collapsed by default. A disclosure control must say its state (collapsed or expanded) (HIG, L71).
+- **Popovers.** Only for a small amount of information or a few related tasks, because the popover disappears after use. Point the arrow at the element that opened it. Do not use a popover to show a warning: use an alert. Do not use popovers in compact layouts; the system adapts them to the size class (HIG, L72).
+
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).

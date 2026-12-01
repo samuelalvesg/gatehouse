@@ -89,6 +89,11 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P77 | If context does not explain a permission request, a custom screen comes before the system alert | L65 | `ui-ux-pillars` §16 | adopted |
 | P78 | Toolbars define overflow items as width shrinks; a tab bar only navigates | L66 | `ui-ux-pillars` §16 | adopted |
 | P79 | Standard keyboard shortcuts are not repurposed; launch screens carry no text or branding | L67 | `ui-ux-pillars` §16 | adopted |
+| P80 | Scrollability is made apparent; custom scrolling keeps the elastic behaviour | L68 | `ui-ux-pillars` §17 | adopted |
+| P81 | Automatic scrolling reveals only what is needed (selection, insertion point) | L68 | `ui-ux-pillars` §17 | adopted |
+| P82 | An image view only displays; a tappable image is a button; icons are symbols | L70 | `ui-ux-pillars` §17 | adopted |
+| P83 | Disclosure hides advanced options by default and states its collapsed or expanded state | L71 | `ui-ux-pillars` §18 | adopted |
+| P84 | Popovers hold a few related tasks; a warning uses an alert; no popovers in compact layouts | L72 | `ui-ux-pillars` §18 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 
