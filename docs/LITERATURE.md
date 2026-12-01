@@ -38,6 +38,7 @@ Sources behind the patterns in [PATTERNS.md](PATTERNS.md). Each item has a stabl
 | L27 | W3C, *Understanding SC 1.4.8 Visual Presentation* (AAA) | https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html | Text blocks no wider than 80 characters (40 for CJK) | opened |
 | L28 | Nielsen Norman Group, *Website Forms Usability* | https://www.nngroup.com/articles/web-form-design/ | Text field size should be close to the expected input | opened (the sentence cited) |
 | L29 | Apple, *Human Interface Guidelines*: Layout, Text fields | https://developer.apple.com/design/human-interface-guidelines/layout | Layout guides restrict text width for readability; stacked fields use consistent widths (sibling page `text-fields`). No maximum in points found in the paragraphs searched | opened (page data, matching paragraphs only) |
+| L30 | Material Design 3, *Date pickers* guidelines | https://m3.material.io/components/date-pickers/guidelines | Full-screen modal picker recommended on compact; docked picker works best on medium and expanded; pickers are not scaled up with the breakpoint. Low height is not addressed | opened |
 
 ## Pending verification (memory items)
 

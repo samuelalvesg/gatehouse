@@ -16,6 +16,7 @@ Check each section and cite file:line. Claim a contrast, layout or timing result
 5. **Mark the rest** as `NOT VERIFIED` (for example, screen-reader behaviour, real device timing).
 
 ## 1. Adaptive layout (mobile first, then scale up)
+- **Before building a list, detail or settings screen, decide the pattern.** Answer these in the handoff, before the components: is there a list of items that opens a detail, a sub-screen or an editor? If yes, the screen uses `ListDetailLayout` (or the route pattern for compact widths) per the decisions in `docs/backlog/ux-frontend/master-detail-panes-*` (D1 to D6). If it is a settings page, state its sections and whether they fit one column. Record "no list-detail" with a reason when none applies. A screen built without this answer is a finding (priority medium).
 - **Design the phone layout first.** Every screen is complete and usable in one column at the compact width. Wider layouts add space and panes; what a screen does stays the same at every width. This is progressive enhancement, Wroblewski's "mobile first" (2011), applied to Flutter's window classes.
 - Decide by **width of the space the widget gets** (`LayoutBuilder`), not by orientation or device type. Material 3 window classes: compact < 600 dp; medium 600–839 dp; expanded 840–1199 dp; large 1200–1599 dp; extra-large ≥ 1600 dp. A breakpoint that uses orientation is a finding (the phone in landscape gets a rail, a narrow desktop window gets a bottom bar).
 - **Pane pattern by class:**
@@ -54,8 +55,9 @@ Levels (pages read 2026-11-30): **read** = on the page or in the source file; **
 | Full-screen dialog | Compact only; basic dialog from medium | M3 `dialogs/guidelines`, read |
 | Bottom sheet | 640 (Flutter M3 default, `generated/bottom_sheet_defaults_m3.g.dart:18`: keep it). It may become a side sheet | M3 `bottom-sheets/specs`, read; Android adapt layout, read |
 | Side sheet | 400 | M3 `side-sheets/specs`, read |
-| Date and time picker dialogs | Flutter fixed sizes: date 360 or 496 wide, time 310 or 524 (`date_picker.dart:46-47`, `time_picker.dart:2452-2453`): keep them | source read |
-| Date range picker | Flutter calendar mode takes the whole window (`date_picker.dart:1726-1727`). From 600, show it at most 560 wide (theme or `builder`) | source read; M3 full-screen rule, read; applying it with 560 is choice |
+| Date and time picker dialogs | Flutter fixed sizes: date 360 or 496 wide, time 310 or 524 (`date_picker.dart:46-47`, `time_picker.dart:2452-2453`): keep them. Do not scale a date picker up on large windows | source read; M3 `date-pickers/guidelines`, read |
+| Date picker form | Dialog on compact; the docked picker (dropdown under a text field) works best on medium and expanded | M3 `date-pickers/guidelines`, read |
+| Date range picker | Compact: full screen (recommended). Flutter calendar mode takes the whole window (`date_picker.dart:1726-1727`). From 600, show it at most 560 wide (theme or `builder`). Below 480 dp of height, keep it full screen (the M3 page does not address height) | M3 `date-pickers/guidelines`, read; source read; 560 and 480 choice |
 | Search bar and docked search view | 360–720. Flutter's bar default is 800 (`generated/search_bar_defaults_m3.g.dart:68`) | M3 `search/specs`, read; source read |
 | Search field inside an app bar | Fills the free space up to 312, then takes half of the extra space | M3 `app-bars/guidelines`, read |
 | App bar | Container spans the window: leave it uncapped. Aligning title and actions with the content column is optional | M3 `app-bars/guidelines`, read; alignment choice |
@@ -66,7 +68,7 @@ Levels (pages read 2026-11-30): **read** = on the page or in the source file; **
 - In a scroll view, centre with padding, so the empty sides still scroll.
 - Set these limits once in the app theme (dialog, search bar), not on each call. A width that depends on the window (date range picker, bottom message) goes in one shared helper.
 - When the content column is capped, align the app bar's title and actions with it, and keep the bar's background across the window.
-- A theme-level dialog maximum also reaches Flutter's picker dialogs, which pass no constraints (`date_picker.dart:1815`). Test each picker with the theme applied, including landscape.
+- A theme-level dialog maximum also reaches Flutter's picker dialogs, which pass no constraints (`date_picker.dart:1815`). It also narrows the full-screen range calendar, which is a plain `Dialog` (`material_ui` 1.11.0): in the full-screen case, wrap the picker in a `DialogTheme` that drops the maximum. Test each picker with the theme applied, including compact and landscape.
 - Test each capped element at 360, 700, 1280 and 1700 dp, and measure the rendered width.
 
 ## 2. Tokens and theme
