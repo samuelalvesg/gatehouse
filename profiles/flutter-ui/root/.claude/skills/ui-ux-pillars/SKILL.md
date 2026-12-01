@@ -45,9 +45,9 @@ This skill reviews existing UI. Create new UI through `frontend-design` (verifie
 - Pane widths have a minimum and a maximum. Record the list width and the minimum detail width as project choices; do not present them as Material numbers.
 
 **Navigation counts:**
-- Bar: 3 to 5 destinations, mobile and tablet only. Labels 1 to 2 words, never truncated. Fixed positions.
+- Bar: 3 to 5 destinations, mobile and tablet only. Labels 1 to 2 words, never truncated. Fixed positions. On compact, 3 to 5 destinations use the bar.
 - Fewer than 3 peer destinations: tabs group the content at one level, not navigation. More than 5: rail or drawer.
-- Rail: 3 to 7 items, never fully hidden. Compact always uses a bar.
+- Rail: 3 to 7 items, never fully hidden. More than 5 destinations use the rail or drawer even on compact, because a scrollable bar scrolls and hides tabs beyond the fifth (source: project review of pillar_ui, decision 11; the 3 to 5 bar count is Material 3, see the Bar line above).
 
 **Navigation containers:**
 
@@ -91,6 +91,7 @@ This skill reviews existing UI. Create new UI through `frontend-design` (verifie
 - Consistency (Nielsen 4): the same control, label and token for the same job on every screen.
 - Typography review checks [frontend-design (verified against the local plugin copy), typography anti-patterns]: no single accent word in a headline; no all-caps labels; no decorative label above content unless the content is a real sequence. Where the brief fixes a visual direction, follow the brief; these checks apply where the brief leaves the choice open.
 - Figma alignment: `NOT VERIFIED`. The Figma skills are not readable on disk; no Figma variable or token rule is recorded yet.
+- Shared package whose theme comes from another library: when a shared package builds its theme on another library (pillar_ui builds its theme from material_ui), the package exposes its tokens through its own theme (its own `ThemeData`, `ColorScheme`, `textTheme` or `ThemeExtension`). The `ColorScheme` and `textTheme` rules of this section apply to that exposed theme, not to the wrapped library. Source: project review of pillar_ui, decision 11 (project-review rule; NOT VERIFIED as a published standard).
 
 ## 3. Accessibility
 

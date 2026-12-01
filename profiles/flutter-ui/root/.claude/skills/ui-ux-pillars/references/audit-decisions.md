@@ -149,3 +149,11 @@ Each merged bullet keeps the original section and tag. Trimmed or moved lines:
 - **Group C (new skills):** flutter-keyboard-shortcuts and shared-skill-sync. The Hero and motion routing rules are folded into flutter-go-router-navigation, not a standalone skill; flutter-adaptive-panes stays in flutter-design-system Rule 3.
 - **Project override (open item, decided):** the core keeps the app bar uncapped by default. A project's SPECIFICS.md may override that default for its own app. No project SPECIFICS file is edited in this pass; target repositories change only after review.
 - **Literature and patterns:** L191–L193 added (L191 and L192 without URL until a source is found); P230–P234 added for A1–A5.
+
+## 19. Decision 11 (pillar_ui review, 2026-12-02)
+
+- **Conflict:** §1 said "Compact always uses a bar" and also "More than 5: rail or drawer". For a compact screen with 6 or more destinations both cannot hold. §2 had no rule for a shared package whose theme comes from another library (pillar_ui uses material_ui for its theme).
+- **Chosen rule (§1):** on compact, 3 to 5 destinations use the bar; more than 5 use the rail or drawer, even on compact. Source: project review of pillar_ui (a scrollable bottom bar scrolls and hides tabs beyond the fifth) and the Material 3 navigation bar count already cited in §1.
+- **Chosen rule (§2):** when a shared package's theme comes from another library, the package exposes its tokens through its own theme; the `ColorScheme` and `textTheme` rules apply to that exposed theme, not to the wrapped library. Source: project review of pillar_ui (project-review rule; NOT VERIFIED as a published standard).
+- **Reason:** the pillar_ui review found the bar scrolls and hides tabs past the fifth, and that the skill did not say whose theme a wrapping package exposes.
+- **Status:** applied as recommended (option A of the review).
