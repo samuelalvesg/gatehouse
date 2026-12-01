@@ -107,3 +107,31 @@ Each item keeps its original wording, source tag and the reason it is condensed.
 - **Action naming (item 6):** action labels state what happens and keep one name through the flow. Source: frontend-design plugin, writing guidance; pt-BR uses `ux-copy-ptbr`.
 - **Figma (item 7):** NOT VERIFIED. No Figma variable or token rule is recorded, because the Figma skills are not readable on disk.
 - **Process routing (item 8):** new UI goes through `frontend-design` and `flutter-design-system` first; this skill reviews the result.
+
+## 13. Fix pass after the branch audit
+
+- **Section numbers:** a `§N` marked "original" refers to the single baseline file at `08a85e5`. Current locations are in §9 below and in `PATTERNS.md` citations, which now name the file and the original section.
+- **Tabs vs segmented (status reconciled):** segmented controls choose a view within one screen (max 5 segments); tabs group content at one level; the bar and drawer navigate peer sections. The Android translation rule stays narrowed (decision 1).
+- **80-character ceiling and Expressive drawer note:** restored in SKILL.md §1 only (running-text line under the width table).
+- **Scope tags:** the Fluent navigation-bar rule is no longer tagged iOS HIG; passkeys and text-size rules carry Android tags.
+- **Still open (not fixed in this pass):** over-generalized snackbar wording (no source); typography review checks lack the frontend-design "brief wins" clause; the L41–L49 literature entries were read only in part, so their specific rules need a re-check; duplicate bullets in `apple-hig.md` from the restore blocks; `evals/ui-ux-pillars.json` is NOT RUN.
+
+## 14. Duplicate merge in apple-hig.md (this pass)
+
+Each merged bullet keeps the original section and tag. Trimmed or moved lines:
+- Clear button: the duplicate "- Text fields: a clear button for quick clearing (L84)." was removed; the rule now sits in the §22 text-fields bullet, tagged L84, as "a clear button for quick clearing (L84)".
+- Pickers: three bullets (§22, L85) merged into one bullet "[§22, L85]". The removed lines were "compact for tight space" (§22 original), "use a picker for medium-to-long lists" (L85) and "a graphical or inline picker for ranges" (L85).
+- Full screen: "hide toolbars only if a familiar gesture restores them (L62)" moved into the §15 full-screen bullet (L62); the duplicate bullet removed.
+- Haptics: "the best haptic is one people notice only when it is off (L55)" and "long-running haptics dilute the feedback [§13, L55]" moved into the §13 haptics bullet (L55); the two duplicate bullets removed.
+- No rule was dropped; each sentence is in exactly one place.
+
+## 15. PATTERNS P44–P50 re-pointed (this pass)
+
+- P44–P50 cited "SKILL.md §10 (original §10)", but the foundations text is not in §10 (the platform summary). Each row now names where its rule sits.
+- P45 (type: platform default and minimum sizes; thin weights need a larger size) was already present in the split: iOS type in references/apple-hig.md, thin-weight line in apple-hig.md §16, legibility check in SKILL.md §10. Only the row pointer was wrong; it is fixed.
+
+## 16. Decisions closing the open gates
+
+- **Snackbar (Option B, decided by the user):** on compact (< 600 dp) the snackbar stays full width; from medium (600 dp+) it is sized to its text with `floating` and a maximum width of 480 dp (480 is a project choice). The width table, the note and the line on snackbars from medium now say the same. The earlier conflict was "from 600 dp, floating, width 480" against "from medium"; the M3 snackbar page was read and gives no 480 number, so 480 stays a choice.
+- **Literature additions (decided):** the desktop breakpoints and title-bar rules in `fluent-canonical.md` and the Vanilla rules in `vanilla-web.md` are kept as post-baseline reference additions. They are not applied to the mobile core, and each file says so.
+- **frontend-design citations (decided):** kept, each marked `NOT VERIFIED: plugin not on disk`, until the plugin is available locally to check against.

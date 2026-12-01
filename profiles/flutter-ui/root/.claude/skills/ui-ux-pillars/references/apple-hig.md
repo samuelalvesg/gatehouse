@@ -17,7 +17,7 @@ Load only when iOS, iPadOS, macOS, visionOS or watchOS is in scope. Source tags 
 - Sharing: system share sheet; short phrases that state the permission.
 
 ## Haptics, files, search, multitasking (L55, L56)
-- Haptics: short, for discrete events, matched to the animation; avoid overuse.
+- Haptics: short, for discrete events, matched to the animation; avoid overuse. The best haptic is one people notice only when it is off; long-running haptics dilute the feedback [§13, L55].
 - Files: create and open from menus and shortcuts; preview even unsupported files.
 - Search: broader scope, narrowed by the person; tokens filter; suggestions; a way to clear history.
 - Multitasking: save and restore context at any time; pause what needs attention when people switch away.
@@ -39,7 +39,7 @@ Load only when iOS, iPadOS, macOS, visionOS or watchOS is in scope. Source tags 
 - Tab views: closely related, mutually exclusive panes; short noun labels; not switched by a pop-up button.
 - Collections: standard row or grid; a table for text; padding so items are easy to reach.
 - Boxes: group related content; small relative to the container; no nesting.
-- Full screen: offer for focus tasks; the person chooses when to exit; pause media on exit.
+- Full screen: offer for focus tasks; the person chooses when to exit; pause media on exit; hide toolbars only if a familiar gesture restores them (L62).
 
 ## Accessibility, writing, privacy, toolbars, launch (L63–L67)
 - Contrast: WCAG or APCA for text and icons; a thin weight needs a larger size.
@@ -85,8 +85,7 @@ Load only when iOS, iPadOS, macOS, visionOS or watchOS is in scope. Source tags 
 - Progress: switch indeterminate to determinate once the duration is known; never switch between spinner and bar; describe the task briefly; a spinner is for background work or small areas, and is not labelled.
 - Refresh: pull-to-refresh and automatic updates.
 - Text fields: use them for small input (HIG, L48).
-- Text fields: clip, wrap or truncate on purpose; matching keyboard type; a clear button; a list of options over free text where possible.
-- Pickers: compact for tight space; graphical or inline for browsing dates; pickers for medium lists; a button opening the list for longer ones.
+- Text fields: clip, wrap or truncate on purpose; matching keyboard type; a clear button for quick clearing (L84); a list of options over free text where possible.
 - Lists: limit rows; most relevant first.
 
 ## Notifications content, actions, badges, watch (L87)
@@ -174,16 +173,13 @@ Load only when iOS, iPadOS, macOS, visionOS or watchOS is in scope. Source tags 
 - Most important content at the top and leading side; layout supports right-to-left (L45).
 - Size classes: keep the device idiom recognisable; with more space a tab bar may become a sidebar (L82).
 - Hierarchical navigation uses a sidebar or split view, not page controls (L58).
-- Full screen: hide toolbars only if a familiar gesture restores them (L62).
 
 **Sheets, pickers, lists, buttons, toggles**
 - A sheet holds a scoped, closely related task; a modal presentation only when content must block the view (L46).
 - A short list fits a pull-down button; a very large set fits a list (L46).
 - A medium detent lets content be shown in stages (L76).
-- Pickers: use a picker for medium-to-long lists; a button that opens the list for longer ones (L85).
 - Prefer text in lists; groups and headers for hierarchy (L48).
 - Text fields: the placeholder never replaces the visible label; a secure field for passwords (L48).
-- Text fields: a clear button for quick clearing (L84).
 - Toggles: no text label when an icon already says what the button does (L77).
 - Alerts: never "Error" or a bare code as the title (L75).
 - Menus: a menu with only unavailable items stays openable (L57).
@@ -194,7 +190,6 @@ Load only when iOS, iPadOS, macOS, visionOS or watchOS is in scope. Source tags 
 - Sharing: keep custom sharing choices minimal and grouped (L54).
 
 **Behaviour, feedback and notifications**
-- Haptics: the best haptic is one people notice only when it is off (L55).
 - Multitasking: no notification for a routine task the person can check on return (L56).
 - Progress: avoid "loading" or "authenticating" in task text; a spinner stays unlabelled (L83).
 - Watch: critical information never only through the watch channel (L87).
@@ -234,7 +229,6 @@ Load only when iOS, iPadOS, macOS, visionOS or watchOS is in scope. Source tags 
 - Watch: at most three glyph buttons or two text buttons in a row (L82).
 
 **Platform-specific decisions**
-- The Apple rule for picking a Material-type container on iOS stays in the core; this file records it only when iOS is in scope.
 
 ## Restored from the audit (original section and HIG tag in brackets)
 
@@ -252,7 +246,7 @@ Load only when iOS, iPadOS, macOS, visionOS or watchOS is in scope. Source tags 
 - Alerts: informative text only when it adds value [§19, L75].
 - Progress: the indicator stays in one consistent place; a spinner is not labelled [§22, L83].
 - Text fields: the leading end for the field's purpose, the trailing end for extra features [§22, L84].
-- Pickers: a graphical or inline picker for ranges [§22, L85].
+- Pickers: compact for tight space; graphical or inline for browsing dates or ranges; a picker for medium-to-long lists; a button that opens the list for longer ones [§22, L85].
 - Lists: short watch lists; short detail views; macOS columns sortable and resizable [§22, L86].
 - Notification actions: each action gets a simple interface icon [§23, L87].
 - Badges: update as soon as the notifications are read [§23, L87].
@@ -278,7 +272,6 @@ Load only when iOS, iPadOS, macOS, visionOS or watchOS is in scope. Source tags 
 
 ## Restored lost rules and changed wording (original section in brackets)
 
-- Haptics: long-running haptics dilute the feedback [§13, L55].
 - Adaptation: at large Dynamic Type sizes, let rows grow [§20, L81].
 - tvOS grids: consistent spacing; extra space above titled rows; partly hidden content symmetrical on both sides [§21, L82].
 - Action button: let the system teach the setup; do not repeat its guidance [§25, L91].

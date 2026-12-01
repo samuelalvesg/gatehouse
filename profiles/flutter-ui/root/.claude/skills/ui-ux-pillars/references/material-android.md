@@ -64,7 +64,7 @@ Load only when Android is in scope. Source tags (L..) are in `docs/LITERATURE.md
 ## Glossary and translating from iOS (L144, L145)
 - CTA: the primary action the person should take. Canonical layouts: reusable compositions for common sizes. A task: a sequence of activities on the back stack.
 - Translating a design: primary navigation at five items or fewer on parent views; secondary items (profile, settings) in the top app bar; navigation drawer or rail where the design has one. iOS sheets become full-screen dialogs or bottom sheets; action sheets become bottom sheets; alerts become system dialogs. Do not use list indicators; keep the 8 dp grid.
-- **Explicit exception to the core rule (segmented control):** this file says "turn segmented controls into tabs" when translating from iOS. The core §9 rule keeps segmented controls for in-view choices and tabs for navigation. Apply this translation only when the segmented control switches between sections of the app; keep it as a segmented control when it chooses a view mode within one screen.
+- **Explicit exception to the core rule (segmented control; status: decided, see audit-decisions §1):** this file says "turn segmented controls into tabs" when translating from iOS. The core §9 rule keeps segmented controls for in-view choices and tabs for navigation. Apply this translation only when the segmented control switches between sections of the app; keep it as a segmented control when it chooses a view mode within one screen.
 - Style: keep platform colour, type, icons and motion; Roboto default font; Material icons; ripple feedback; a one-sheet style guide can serve both platforms.
 
 ## Restored from the audit (original section and Material tag in brackets)

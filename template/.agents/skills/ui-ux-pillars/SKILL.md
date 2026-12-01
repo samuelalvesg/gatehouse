@@ -1,6 +1,6 @@
 ---
 name: ui-ux-pillars
-description: UI/UX review checklist for Flutter shared components and screens, grounded in Material 3 adaptive guidance, WCAG 2.2, Nielsen's 10 usability heuristics and mobile-first performance. Use when reviewing an existing Flutter screen or shared component, its states, navigation shell, tokens or copy against these references. For new UI, route through `frontend-design` (visual direction) and `flutter-design-system` (code) first.
+description: UI/UX review checklist for Flutter shared components and screens, grounded in Material 3 adaptive guidance, WCAG 2.2, Nielsen's 10 usability heuristics and mobile-first performance. Use when reviewing an existing Flutter screen or shared component, its states, navigation shell, tokens or copy against these references. For new UI, route through `frontend-design` (NOT VERIFIED, plugin not on disk) (visual direction) and `flutter-design-system` (code) first.
 ---
 
 > Before acting, read `SPECIFICS.md` in this skill's folder if it exists. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
@@ -17,7 +17,7 @@ Platform detail lives in references, loaded when that platform is in scope:
 
 ## Procedure
 
-This skill reviews existing UI. Create new UI through `frontend-design` (visual direction) and `flutter-design-system` (code) first, then review the result here.
+This skill reviews existing UI. Create new UI through `frontend-design` (NOT VERIFIED: plugin not on disk) (visual direction) and `flutter-design-system` (code) first, then review the result here.
 
 1. **Scope:** the screen or shared component, and its states (default, loading, empty, error).
 2. **Reference list:** when a user is available, ask one question per flow before showing findings. Offer "No problem" and "Not used recently". Ask width and severity (1 annoys, 2 slows, 3 blocks) per reported problem.
@@ -45,14 +45,14 @@ This skill reviews existing UI. Create new UI through `frontend-design` (visual 
 
 **Navigation counts:**
 - Bar: 3 to 5 destinations, mobile and tablet only. Labels 1 to 2 words, never truncated. Fixed positions.
-- Fewer than 3 destinations: tabs. More than 5: rail or drawer.
+- Fewer than 3 peer destinations: tabs group the content at one level, not navigation. More than 5: rail or drawer.
 - Rail: 3 to 7 items, never fully hidden. Compact always uses a bar.
 
 **Navigation containers:**
 
 | Pattern | Use when | Do not use when |
 |---|---|---|
-| Modal drawer | Compact or medium, as the only navigation for 5+ destinations or 2+ levels; from expanded upward, the standard drawer is also allowed | Fewer than 5 destinations; beside a bar or rail |
+| Modal drawer | Compact or medium, as the only navigation for 5+ destinations or 2+ levels; from expanded upward, the standard drawer or the expanded rail (L34: the drawer is no longer recommended with Material 3 Expressive, and the expanded rail replaces it) | Fewer than 5 destinations; beside a bar or rail |
 | Collapsible sidebar (rail or extended) | Expanded and large; the user toggles it | Compact |
 | Resizable splitter | A desktop screen where the user sets a ratio | Default for app screens and phones |
 
@@ -72,10 +72,11 @@ This skill reviews existing UI. Create new UI through `frontend-design` (visual 
 | Side sheet | 400 | M3 read |
 | Search bar | 360–720 | M3 read |
 | Menu | 112–280 | framework source |
-| Snackbar | from 600, `floating`, width 480 | choice |
+| Snackbar | Compact (< 600 dp): full width. From medium (600 dp+): sized to its text, `floating`, maximum width 480 | M3 snackbar/guidelines, read; 480 choice |
 
-- The framework default for a snackbar is full width: use `floating` with `width` 480 from 600.
+- The framework default for a snackbar is full width. On compact (< 600 dp) keep it full width; from medium (600 dp+) use `floating` with a maximum width of 480 (480 is a choice).
 - Compact uses the full width with margins. Above 600 dp, content and components get a maximum and do not stretch.
+- Running text: 40–60 characters per line; never above 80 (WCAG 1.4.8, AAA).
 - Set limits once in the theme, not per call. Centre in scroll views with padding so the empty sides still scroll.
 
 **Tabs and app bars:** tabs group related content at one level; navigation covers distinct pages. An app bar carries one primary action, two at most; more go into a toolbar.
@@ -87,28 +88,30 @@ This skill reviews existing UI. Create new UI through `frontend-design` (visual 
 - Type scale from `textTheme`. A font downloaded at runtime is a recorded decision (offline, privacy).
 - Spacing from a 4/8 scale constant, not literals.
 - Consistency (Nielsen 4): the same control, label and token for the same job on every screen.
-- Typography review checks [frontend-design, typography anti-patterns]: no single accent word in a headline; no all-caps labels; no decorative label above content unless the content is a real sequence.
+- Typography review checks [frontend-design (NOT VERIFIED: plugin not on disk), typography anti-patterns]: no single accent word in a headline; no all-caps labels; no decorative label above content unless the content is a real sequence.
 - Figma alignment: `NOT VERIFIED`. The Figma skills are not readable on disk; no Figma variable or token rule is recorded yet.
 
 ## 3. Accessibility
 
-- **Touch targets:** 48 dp Android, 44 pt iOS. WCAG 2.2 AA floor is 24 px (2.5.8). Games may use 28 pt (platform exception).
+- **Touch targets:** 48 dp Android (L118), 44 pt iOS (HIG L89). WCAG 2.2 AA floor is 24 px (2.5.8). Games may use 28 pt (HIG L89; platform exception).
 - **Contrast:** text 4.5:1; large text and non-text (icons, borders that carry meaning) 3:1. Optional HIG 7:1 for small custom text.
 - **Meaning:** never by colour alone. Pair colour with text or an icon.
 - **Focus:** visible against both themes. Overlays must not hide the focused element (WCAG 2.4.11, AA): partial overlap passes, full coverage fails. Test through the overlay with keyboard focus.
 - **Keyboard:** Tab follows reading order; arrows move between siblings; Enter and Space activate. Test with `sendKeyEvent`.
 - **Text scale 200%:** nothing truncates; text wraps.
 - **Motion:** respect reduced motion (`MediaQuery.disableAnimationsOf(context)`). Motion becomes a cut.
-- **Screen readers:** every control has a label; decorative items are excluded; errors are announced (`liveRegion`).
+- **Screen readers:** every control has a label; decorative items are excluded; errors are announced (`liveRegion`). NOT VERIFIED until tested with TalkBack or VoiceOver.
 
 ## 4. States, feedback and timing
 
 - Every component lists default, hover, focus, pressed, disabled, loading, empty and error.
+- Empty: one clear next step. Hover: no hover on touch screens (no source in docs/LITERATURE.md; hover values on pointer devices NOT VERIFIED). Pressed: platform feedback (see references/material-android.md and references/apple-hig.md); exact values NOT VERIFIED. Disabled: the dimmed control's contrast is NOT VERIFIED until measured; say why it is disabled (heuristic 5).
 - Every action that takes time shows feedback.
 - **Timing (Nielsen 1, 1993):** under about 1 s, an indicator is optional; from about 1 s, show progress; from about 10 s, show progress with an estimate or cancel. Mark `NOT VERIFIED` until measured.
 - **Progress:** determinate when the duration is known, indeterminate when not. Indicators are transient (HIG, L48). Do not switch the indicator type for the same activity.
 - **Loading:** placeholders in the shape of the coming content over a lone spinner. Keep existing data on screen while refreshing. Static under reduced motion.
 - **Errors (Nielsen 9):** next to the source; colour plus text or icon; say what happened and how to recover; no blame; announced; with an action when one exists.
+- **Field validation:** check per character, on blur or on Return; placeholder text is never required information (Fluent iOS L164).
 - **Feedback:** match delivery to significance: status is passive; a data-loss risk interrupts. Confirm significant completions only.
 
 ## 5. Shared package API
@@ -143,7 +146,7 @@ Walk each main task and count its steps. Creating something and then editing it 
 ## 8. Context and performance
 
 - Design and test for the smallest screen and a low-end device first.
-- Set a budget and record it in the item. For Flutter Web: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. `NOT VERIFIED` until measured.
+- Set a budget and record it in the item. For Flutter Web: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 [unsourced: not in docs/LITERATURE.md; NOT VERIFIED until sourced and measured].
 - Flows used on the move finish in few taps; defer optional content; keep images and fonts small.
 - Measurement belongs to `performance-profiling`. This skill checks that the budget exists.
 
@@ -157,7 +160,7 @@ Choose by the priority of the message and the next action. One design system per
 | Blocking decision | Dialog (or alert on iOS) | Snackbar |
 | Choice among actions | Bottom sheet with a menu (or action sheet on iOS) | Alert |
 | Two opposing states | Switch (or toggle on iOS) | Toggle for a list |
-| One mode from a small set, within a view | Segmented control, five segments at most on a phone | A tab bar (tabs are navigation) |
+| One mode from a small set, within a view | Segmented control, five segments at most on a phone | A tab bar (tabs are peer navigation) |
 | Supplementary options | Chips: assist, filter, input, suggestion | Replacing a primary action |
 | Find in a large set | Search bar in the view; search app bar for global search | Hidden search |
 | Extra actions on a list item | Visible overflow on the item; a context menu as a shortcut only (HIG, L44) | A context menu as the only path |
@@ -169,15 +172,15 @@ Choose by the priority of the message and the next action. One design system per
 - One filled button or one FAB for the main action; move low-priority actions into a menu or icon buttons.
 - A card holds one topic; use spacing or dividers when a card adds nothing.
 - Pick one of each choice control per screen and keep its meaning the same everywhere.
-- Brand distinctiveness coexists with Material defaults [frontend-design, design principles]: derive `ColorScheme.fromSeed` from the brand seed; choose curated font families and set them in `textTheme`; put brand-only tokens in a `ThemeExtension`. Material supplies structure and roles; the brand supplies the seed, the type and the extra tokens.
-- Action labels state what happens ("Save changes", not "Submit") and keep the same name through the flow (a "Publish" button leads to a "Published" message) [frontend-design, writing]. For pt-BR text use `ux-copy-ptbr`.
+- Brand distinctiveness coexists with Material defaults [frontend-design (NOT VERIFIED: plugin not on disk), design principles; the Flutter parts come from `flutter-design-system`]: derive `ColorScheme.fromSeed` from the brand seed; choose curated font families and set them in `textTheme`; put brand-only tokens in a `ThemeExtension`. Material supplies structure and roles; the brand supplies the seed, the type and the extra tokens.
+- Action labels state what happens ("Save changes", not "Submit") and keep the same name through the flow (a "Publish" button leads to a "Published" message) [frontend-design (NOT VERIFIED: plugin not on disk), writing]. For pt-BR text use `ux-copy-ptbr`.
 
-**Pending decision:** segmented control for in-view choices, tabs for navigation, select on narrow screens. The Android translation rule in `references/material-android.md` ("turn segmented controls into tabs") conflicts with this and waits for confirmation.
+**Segmented control (decided, see references/audit-decisions.md §1):** segmented controls choose a view or filter within one screen (max five segments); tabs group peer sections; a select replaces the segmented control on narrow screens. The Android translation rule in `references/material-android.md` applies only when the control switches between sections of the app.
 
 ## 10. Platform rules (summary; detail in references)
 
-- `[iOS / HIG]` Back top left, Done or Save top right; default button on the trailing side in alerts; Dynamic Type; badges only for unread counts; permission requested in context.
-- `[Android / M3]` navigation bar 3 to 5 destinations; rail on large screens; predictive back with an 8 dp margin; edge-to-edge with insets; passkeys as the default sign-in; text in sp.
+- `[iOS / HIG]` default button on the trailing side in alerts; Dynamic Type; badges only for unread counts; permission requested in context.
+- `[Android / M3]` navigation bar 3 to 5 destinations; rail on large screens; predictive back with an 8 dp margin; edge-to-edge with insets; passkeys as the default sign-in (Android, L131); text in sp (Android accessibility, L118).
 - `[iOS / alert]` Cancel on the leading side and the default button on the trailing side (HIG, L75). Alerts only.
 - `[Fluent iOS / navigation bar]` Back top left, Done or Save top right (L165). The navigation bar only, not alerts.
 - `[Web / Vanilla]` notification copy: title a verb phrase, 3–6 words per line (L175). Web UI notifications only.
@@ -218,7 +221,7 @@ Choose by the priority of the message and the next action. One design system per
 - Date range picker: full screen on compact (recommended). From 600 dp, at most 560 dp wide. Below 480 dp of height, keep it full screen.
 - A search field in the app bar fills up to 312 dp, then takes half of the extra space.
 - The app bar is uncapped; aligning its title and actions with the content column is optional.
-- A snackbar from medium is sized to its text, one line, away from the edges, and disappears by itself.
+- A snackbar from medium (600 dp+) is sized to its text, with a maximum width of 480 dp, one line, away from the edges, and disappears by itself.
 - An inline banner sits in the same column as the content, at most 840 dp.
 - Widths that depend on the window go in one shared helper.
 - When the content column is capped, align the app bar title and actions with it; the bar background spans the window.
