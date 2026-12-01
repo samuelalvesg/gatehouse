@@ -184,5 +184,51 @@ Choose the component by the priority of the message and by what the person must 
 - **Accounts.** Require an account only when the core function needs it, and delay the sign-in. Explain the benefit in the sign-in view. If the app creates an account, it must offer deletion in the app, not only deactivation; if deletion cannot be done in the app, link directly to a web page for it, easy to find. Deletion and the web version must feel the same. With Sign in with Apple, revoke its tokens on deletion. Explain any data the law requires to keep (HIG, L51). Do not call the authentication step a "passcode" (HIG, L51).
 - **Help and tips.** Tie help to the task on screen: an inline view for one or two steps, a tutorial for multistep goals. A tip is one or two sentences, action-oriented, not promotional, and shown only to people who can use it (HIG, L51).
 
+## 12. Patterns: undo, settings, notifications, sharing (HIG)
+
+- **Undo and redo.** Let people reverse recent actions, and help them predict the result: describe what will be undone in the message or the menu label. Undo and redo buttons use the standard symbols and sit in a toolbar. Do not redefine standard gestures (HIG, L52).
+- **Settings.** Use the system settings for global options (accessibility, scrolling, authentication); do not copy them into the app, which implies that the system choice may not apply. Put general, rarely changed options in an in-app settings area, and put task-specific options inside the task (HIG, L52).
+- **Notifications.** Request permission before any notification. Respect the system's Focus and scheduled delivery; use the lowest interruption level that the information needs. Reserve the critical level for urgent health or safety information (HIG, L53).
+- **Collaboration and sharing.** Use the system share sheet and the Messages integration. Write short phrases that state the permission ("Only invited people can edit"). Keep the custom sharing choices to a minimum and group them so they are understood at a glance (HIG, L54).
+
+## 13. Patterns: haptics, files, search, multitasking (HIG)
+
+- **Haptics.** Use short haptics for discrete events, and match their intensity to the animation they accompany. Avoid overuse: the best haptic is one people notice only when it is off. Long-running haptics dilute the feedback (HIG, L55).
+- **Files.** Let people create and open documents from menus and keyboard shortcuts; offer a preview (Quick Look) even for files the app cannot open (HIG, L55).
+- **Search.** A search field for in-app search; personalise suggestions from earlier searches. Let people scope or filter by attributes. If search history is shown, provide a way to clear it, because others may see it (HIG, L55).
+- **Multitasking.** The app must save and restore context at any time: pause activities that need attention when people switch away, and do not send a notification for a routine task that the person can check on return (HIG, L56).
+
+## 14. Components and gestures (HIG)
+
+- **Menus.** Labels are short: no articles (the rule is "View Settings", not "View the Settings"). An unavailable item is dimmed; a menu with only unavailable items stays openable. An ellipsis (…) means the action needs more input (HIG, L57).
+- **Pop-up buttons and pull-downs.** A pop-up button holds a flat list of mutually exclusive options; use a pull-down for actions, multi-select or submenus. Give a useful default and a label that predicts the options (HIG, L57).
+- **Sliders.** Minimum on the leading side and maximum on the trailing side. Give live feedback while the value changes. A horizontal slider for a fixed range; a circular one for values that repeat (HIG, L58).
+- **Steppers.** Show the value next to the stepper, because the stepper shows no value. Pair it with a text field when the values vary widely (HIG, L58).
+- **Icons.** One concept per icon, simple shapes. Use a selected-state version only when the system does not provide it. Prefer SF Symbols or a consistent custom set (HIG, L58).
+- **Page controls.** Only for an ordered sequence of pages; use a sidebar or split view for hierarchical navigation. Centre at the bottom; at most two indicator images (HIG, L58).
+- **Share (activity views).** Use the system share button. Give custom actions a short verb title without the product name; exclude system actions that do not apply (HIG, L58).
+- **Gestures.** Give more than one way to perform each important action. Custom gestures must be discoverable, distinct, and never the only path. Shortcut gestures supplement the standard ones, never replace them (HIG, L59).
+
+## 15. Materials, containers and layout components (HIG)
+
+- **Materials.** A material separates foreground from background and gives depth. Apple's Liquid Glass is a functional layer for controls and navigation that floats over content; the regular variant keeps text legible and suits alerts, sidebars and popovers. Standard materials differentiate within the content layer (HIG, L60).
+- **Status bar.** Keep it readable: do not let controls show through it, and prefer a blurred edge effect behind it. Hide it briefly for full-screen media (HIG, L60).
+- **Labels.** A label is static text that people read or copy, not edit. A label on a button states the action (for example, "Send") (HIG, L61).
+- **Tab views.** Use only for closely related, mutually exclusive panes; keep each pane self-contained, so its controls change only that pane. Tab labels are short nouns. Do not switch tabs with a pop-up button; for similar choices use a segmented control (HIG, L61).
+- **Collections.** Use the standard row or grid layout; a table is simpler for text. Leave enough padding so each item is easy to reach (HIG, L62).
+- **Boxes.** A box groups related content; keep it small relative to its container, and avoid nested boxes (HIG, L62).
+- **Full screen.** Offer it where people focus on a task, a game or media. Let people choose when to exit; pause media when they leave; hide toolbars for content only if a familiar gesture restores them (HIG, L62).
+
+## 16. Accessibility, writing, privacy and permissions, toolbars, launch (HIG)
+
+- **Contrast and weight.** Meet a contrast standard (WCAG or APCA) for text and icons; a thin weight needs a larger size (HIG, L63).
+- **Writing.** Set a voice and a list of common terms, and keep them consistent. Button and link labels are verbs ("Send"); never "Click here"; avoid clever labels, which screen-reader users hear without context (HIG, L64).
+- **Privacy and permissions.** Ask only for the data the feature needs, and only when it is needed in context. Write the purpose string as an active sentence that says how and why the data is used (not "Turn on microphone access") (HIG, L65).
+- **Pre-alert screens.** If the context does not explain a permission request, show a custom screen before the system alert. Users can review and change the choice in Settings (HIG, L65).
+- **Toolbars.** Hold the title, navigation controls and actions, but not so many items that they crowd. Define which items move to an overflow as the width shrinks. A toolbar acts on the view; a tab bar navigates between areas (HIG, L66).
+- **Keyboard shortcuts.** Do not repurpose standard shortcuts for other actions; add custom shortcuts only for app-specific commands (HIG, L67).
+- **Launch.** Start instantly; no text and no branding on the launch screen, because it cannot be localised (HIG, L67).
+- **Text views.** For long, editable or specially formatted text; for short text use a label or text field. Keep text legible and support Dynamic Type (HIG, L67).
+
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).

@@ -66,6 +66,29 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P54 | Drag and drop moves within a container and copies across containers; prefer undo | L51 | `ui-ux-pillars` §11 | adopted |
 | P55 | An account is required only when the core needs it; account deletion must be possible in the app | L51 | `ui-ux-pillars` §11 | adopted |
 | P56 | Help is tied to the task; a tip is one or two sentences, not promotional, shown to those who can use it | L51 | `ui-ux-pillars` §11 | adopted |
+| P57 | Undo describes its result and uses the standard symbol; standard gestures are not redefined | L52 | `ui-ux-pillars` §12 | adopted |
+| P58 | Global settings stay in the system settings; the app's settings area holds general, rarely changed options | L52 | `ui-ux-pillars` §12 | adopted |
+| P59 | Request notification permission first; pick the lowest interruption level the information needs | L53 | `ui-ux-pillars` §12 | adopted |
+| P60 | Sharing uses the system sheet; permission phrases are short and custom choices are few | L54 | `ui-ux-pillars` §12 | adopted |
+| P61 | Haptics are short and tied to discrete events; overuse is tested with people | L55 | `ui-ux-pillars` §13 | adopted |
+| P62 | Search history, if shown, can be cleared; suggestions are personalised from earlier searches | L55 | `ui-ux-pillars` §13 | adopted |
+| P63 | The app saves and restores context at any time; no notification for a task the person can check on return | L56 | `ui-ux-pillars` §13 | adopted |
+| P64 | Menu labels are short (no articles); an unavailable item is dimmed, not removed; an ellipsis marks input needed | L57 | `ui-ux-pillars` §14 | adopted |
+| P65 | Pop-up button for one exclusive choice from a flat list; pull-down for actions, multi-select or submenus | L57 | `ui-ux-pillars` §14 | adopted |
+| P66 | A stepper shows no value; pair it with a field when values vary widely; a slider's minimum is leading | L58 | `ui-ux-pillars` §14 | adopted |
+| P67 | Page controls only for ordered pages; hierarchical navigation uses a sidebar or split view | L58 | `ui-ux-pillars` §14 | adopted |
+| P68 | Every important action has more than one way to perform it; custom gestures are never the only path | L59 | `ui-ux-pillars` §14 | adopted |
+| P69 | Keep the status bar readable; controls must not show through it | L60 | `ui-ux-pillars` §15 | adopted |
+| P70 | Tab views hold only related, self-contained panes; tab labels are short nouns; no pop-up for tab switching | L61 | `ui-ux-pillars` §15 | adopted |
+| P71 | Collections use the standard row or grid; text goes in a table | L62 | `ui-ux-pillars` §15 | adopted |
+| P72 | Boxes stay small relative to their container and do not nest | L62 | `ui-ux-pillars` §15 | adopted |
+| P73 | Full-screen modes let the person choose when to exit; media pauses on exit | L62 | `ui-ux-pillars` §15 | adopted |
+| P74 | Contrast meets WCAG or APCA for text and icons; a thin weight gets a larger size | L63 | `ui-ux-pillars` §16 | adopted |
+| P75 | Button and link labels are verbs; no "Click here"; no cleverness in labels | L64 | `ui-ux-pillars` §16 | adopted |
+| P76 | Request only the data a feature needs, in context; purpose strings are active sentences with how and why | L65 | `ui-ux-pillars` §16 | adopted |
+| P77 | If context does not explain a permission request, a custom screen comes before the system alert | L65 | `ui-ux-pillars` §16 | adopted |
+| P78 | Toolbars define overflow items as width shrinks; a tab bar only navigates | L66 | `ui-ux-pillars` §16 | adopted |
+| P79 | Standard keyboard shortcuts are not repurposed; launch screens carry no text or branding | L67 | `ui-ux-pillars` §16 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 
