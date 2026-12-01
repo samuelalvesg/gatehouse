@@ -27,7 +27,7 @@ A handoff is not done until its checks are written and each has a status. Develo
 ## States and edge cases
 - For every interactive element: default, hover or focus, pressed, disabled, loading, error, empty.
 - A disabled control states the reason in text.
-- Per interactive element, one row: `element | state | behaviour | token or widget`, with a keyboard column (key, documented, switchable).
+- Per interactive element and state, one row, under this exact header: `| element | state | behaviour | token or widget | key | documented | switchable |`. (project rule)
 - Edge cases: very long text, no data, offline, slow network, permission denied, right-to-left layout.
 
 ## Responsive behaviour

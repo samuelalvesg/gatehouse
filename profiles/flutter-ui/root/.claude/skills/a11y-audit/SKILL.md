@@ -33,16 +33,16 @@ Platform targets are stricter and are not WCAG AA: 48 dp (Android, Material) and
 
 ## Flutter
 
-- Use `Semantics(label:, button:, ...)` where the widget is not natively semantic; add `selected:` and `expanded:` where they apply, and a `liveRegion` for errors. Use `ExcludeSemantics` only for decorative elements.
+- Use `Semantics(label:, button:, ...)` where the widget is not natively semantic; add `selected:` and `expanded:` where they apply, and a `liveRegion` for errors (WCAG 4.1.2; L193, NOT VERIFIED). Use `ExcludeSemantics` only for decorative elements.
 - Tests: `await expectLater(tester, meetsGuideline(androidTapTargetGuideline))`, `iOSTapTargetGuideline`, `labeledTapTargetGuideline`, `textContrastGuideline`.
 - Motion: check `MediaQuery.disableAnimationsOf(context)`.
-- Test recipes (read from project test code, not run here): `TextScaler.linear(2)` for the 200% check; `tester.ensureSemantics()` with `matchesSemantics(isLiveRegion: true)` or `isSemantics(selected:, expanded:)`; `tester.sendKeyEvent` for keyboard.
+- Test recipes (read from project test code, not run here): `TextScaler.linear(2)` for the 200% check; `tester.ensureSemantics()` with `matchesSemantics(isLiveRegion: true)` or `isSemantics(selected:, expanded:)`; `tester.sendKeyEvent` for keyboard. Project rule; NOT VERIFIED until run.
 - Screen readers (TalkBack, VoiceOver): read the screen once on a device. Automated checks catch only part of the issues; anything not read on a device is `NOT VERIFIED`.
 
 ## Procedure
 
 1. Check contrast with a tool and by eye.
-2. Walk the screen with the keyboard only, including focus order and focus visibility. Check that shortcut modifiers do not collide with browser or OS keys, that shortcuts can be switched off, and that they still fire when nothing has focus (needs a focus-scope anchor).
+2. Walk the screen with the keyboard only, including focus order and focus visibility. Check that shortcut modifiers do not collide with browser or OS keys, that shortcuts can be switched off, and that they still fire when nothing has focus (needs a focus-scope anchor). Project rule; NOT VERIFIED.
 3. Read the screen with a screen reader once.
 4. Check zoom at 200% and at 320 CSS px width.
 5. Check drag actions and redundant entry in each multi-step flow.

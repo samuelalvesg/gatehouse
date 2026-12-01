@@ -14,7 +14,7 @@ description: "UI copy guidelines, with Brazilian Portuguese (pt-BR) as the defau
 - Identifiers and localization keys stay in English (`user_profile.save_changes_button`).
 - Visible values go in the locale language, in the project's localization files.
 - Before creating a text file, check the mechanism the package already uses (`intl`, a strings file).
-- One term per concept: use the word the screen already uses, and check the project glossary first.
+- One term per concept: use the word the screen already uses, and check the project glossary first (project rule).
 
 # Output format
 `ELEMENT | text | note`

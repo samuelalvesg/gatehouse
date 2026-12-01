@@ -17,7 +17,7 @@ Read this file to choose the narrowest skill for a task. Load one to three skill
 | Bug with unknown cause | `root-cause-debug` | |
 | Feature or screen before design, or a brand change | `ux-desirability-utility`, `flutter-design-system`, frontend-design (external plugin, not in this template) | a flow handoff: `ui-handoff-spec`, `a11y-audit`; review the built screen with `ui-ux-pillars` |
 | Architecture decision | `adr-writer` | |
-
-Before publishing or merging a change to agent instructions, run `python3 scripts/security/scan_skill_injection.py`. Every line it reports needs a reading, not an automatic removal.
 | Keyboard shortcuts in a Flutter app | `flutter-keyboard-shortcuts`, `a11y-audit` | a shortcut collides with a browser or OS key |
 | A shared skill to copy or compare in a repository | `shared-skill-sync` | a drift report is needed |
+
+Before publishing or merging a change to agent instructions, run `python3 scripts/security/scan_skill_injection.py`. Every line it reports needs a reading, not an automatic removal.
