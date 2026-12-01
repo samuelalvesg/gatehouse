@@ -442,5 +442,11 @@ Choose the component by the priority of the message and by what the person must 
 - **Language.** Use plain, concise, consistent words and short sentences (L147).
 - **Canonical.** Aim for WCAG 2.1 Level AA, check with an accessibility report tool, and use the WAI-ARIA practices. Hide decorative elements from assistive technology (L148).
 
+## 47. Microsoft Learn: breakpoints and responsive techniques
+
+- **Breakpoints.** Design for the width of the app window, not the physical screen. Three width classes: small below 640 px, medium 641–1,007 px, and large 1,008 px and above (Microsoft Learn, L151).
+- **Techniques.** Use reposition (stacked items go side by side on wider windows), resize (margins and element sizes), reflow (show or hide metadata and columns by width), and rearchitect (split or fork the app's structure for a form factor) (L152).
+- **Metadata.** On small windows show the minimum metadata (for example, an avatar); show more detail on larger windows (L152).
+
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).

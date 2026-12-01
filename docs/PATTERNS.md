@@ -211,6 +211,9 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P199 | Text contrast 4.5:1; large text and interactive or non-text elements 3:1 | L147 | `ui-ux-pillars` §46 | adopted |
 | P200 | Focus follows a Z order and is not lost when a temporary UI closes | L147 | `ui-ux-pillars` §46 | adopted |
 | P201 | Canonical and Microsoft both target WCAG 2.1 AA | L147, L148 | `ui-ux-pillars` §46 | adopted |
+| P202 | Design for the app window width, not the physical screen; three width classes (below 640, 641–1,007, 1,008 and above) | L151 | `ui-ux-pillars` §47 | adopted |
+| P203 | Responsive techniques: reposition, resize, reflow, show or hide metadata, rearchitect | L152 | `ui-ux-pillars` §47 | adopted |
+| P204 | On small windows show the minimum metadata; more detail on larger windows | L152 | `ui-ux-pillars` §47 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 
