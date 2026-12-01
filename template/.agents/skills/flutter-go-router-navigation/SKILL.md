@@ -44,7 +44,7 @@ Each feature package exports its routes from one function (`<feature>Routes()`).
 - **Redirects.** The decision is a pure function in the core package (`resolveRouteRedirect`-style: input in, redirect or null out). The `redirect:` callback in the router is a thin adapter that reads state and calls it. The decision is unit-tested without `BuildContext`.
 - **Unknown locations.** Handle them in `onException` and send the user to a safe route.
 - **Navigation calls.** Use the path constants declared by the feature, not literals repeated across screens.
-- **Transitions.** Keep page transitions in the feature's route builder, not in widgets.
+- **Transitions.** Keep page transitions in the feature's route builder, not in widgets. A `Hero` needs a push on the same Navigator; each `StatefulShellRoute` branch has its own Navigator; a full-screen route that must cover the shell uses the root navigator (`parentNavigatorKey`). NOT VERIFIED on the pinned go_router and Flutter versions.
 
 ## Anti-Patterns
 

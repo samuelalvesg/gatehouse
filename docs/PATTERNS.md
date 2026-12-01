@@ -243,3 +243,8 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 
 **Corrections applied (2026-12-01):** the Apple "one-third to two-thirds" split ratio was removed from `ui-ux-pillars` SKILL.md §1 (original §1) (the HIG page was not opened and the search snippets gave no ratio, so it is P33 `NOT VERIFIED`); drawer, collapsible sidebar and resizable panes were added as P29 to P31, and focus-not-obscured as P32. Read in full on 2026-12-01: L31, L32, L35, L36. Later the same day, read via Chrome: L33 (Apple split views and sidebars) and L34 (M3 navigation drawer). L34 showed that M3 deprecates the drawer in favour of the expanded rail and says not to combine a drawer with a navigation bar; P29 and the skill were corrected to match. Only the M2 page and the M3 rail page body remain unread.
+| P230 | Keyboard focus ring only in keyboard highlight mode | project app code | `ui-ux-pillars` SKILL.md §3 Focus | partial |
+| P231 | Shortcuts use Alt+digit and do not collide with browser or OS keys | project app code; L191 | `ui-ux-pillars` SKILL.md §3 Keyboard; `flutter-keyboard-shortcuts` | partial |
+| P232 | HeroController is checked per navigator for nested or shell routes | project app code; L192 | `ui-ux-pillars` SKILL.md §6; `flutter-go-router-navigation` | partial |
+| P233 | Semantics expose state (button, selected, expanded) as well as label | L193 | `ui-ux-pillars` SKILL.md §3 Screen readers; `a11y-audit` | partial |
+| P234 | Custom tap targets with a fixed size reach 48 dp and carry a name | L118, L89 | `ui-ux-pillars` SKILL.md §3 Touch targets | adopted |

@@ -212,3 +212,6 @@ Do not quote these until they are checked. Each line says how to check.
 | L18 | Wroblewski, *Mobile First* | Publisher page or a quotation of the book's thesis |
 
 Snippet-only items (L05, L06, L07, L08, L10, L12, L13, L14, L16) need their full text before any number is quoted. L10 needs the official report, not the press summary.
+| L191 | Browser and OS reserved shortcuts (Ctrl+digit, Alt+digit) | pending: find and cite a source | Pending: the reserved-key list has no source yet | NOT VERIFIED |
+| L192 | Flutter `Hero` and `HeroController` behaviour per navigator | pending: Flutter API docs URL to add | Pending: applies on the pinned version only once tested | NOT VERIFIED |
+| L193 | WCAG 4.1.2 Name, Role, Value | https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html | Accessible name, role and state for each control | read |

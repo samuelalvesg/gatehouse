@@ -93,14 +93,14 @@ This skill reviews existing UI. Create new UI through `frontend-design` (verifie
 
 ## 3. Accessibility
 
-- **Touch targets:** 48 dp Android (L118), 44 pt iOS (HIG L89). WCAG 2.2 AA floor is 24 px (2.5.8). Games may use 28 pt (HIG L89; platform exception).
+- **Touch targets:** 48 dp Android (L118), 44 pt iOS (HIG L89). Custom tap targets built from `GestureDetector` or `InkWell` with a fixed size must still reach 48 dp and carry a name; these are where violations appear. WCAG 2.2 AA floor is 24 px (2.5.8). Games may use 28 pt (HIG L89; platform exception).
 - **Contrast:** text 4.5:1; large text and non-text (icons, borders that carry meaning) 3:1. Optional HIG 7:1 for small custom text.
 - **Meaning:** never by colour alone. Pair colour with text or an icon.
-- **Focus:** visible against both themes. Overlays must not hide the focused element (WCAG 2.4.11, AA): partial overlap passes, full coverage fails. Test through the overlay with keyboard focus.
-- **Keyboard:** Tab follows reading order; arrows move between siblings; Enter and Space activate. Test with `sendKeyEvent`.
+- **Focus:** visible against both themes. Show the focus ring only in keyboard (traditional) highlight mode; pointer focus shows no ring (`FocusManager.instance.highlightMode`; source: project app code, not a published standard). Device behaviour NOT VERIFIED. Overlays must not hide the focused element (WCAG 2.4.11, AA): partial overlap passes, full coverage fails. Test through the overlay with keyboard focus.
+- **Keyboard:** Tab follows reading order; arrows move between siblings; Enter and Space activate. Shortcuts use Alt+digit, not Ctrl+digit, because browsers reserve Ctrl+digit; shortcuts must not collide with browser or OS keys (source: project app code; the reserved-key list is NOT VERIFIED until a source is added). Test with `sendKeyEvent`.
 - **Text scale 200%:** nothing truncates; text wraps.
 - **Motion:** respect reduced motion (`MediaQuery.disableAnimationsOf(context)`). Motion becomes a cut.
-- **Screen readers:** every control has a label; decorative items are excluded; errors are announced (`liveRegion`). NOT VERIFIED until tested with TalkBack or VoiceOver.
+- **Screen readers:** every control has a label and, where it applies, its state (`button`, `selected`, `expanded`) (WCAG 4.1.2); decorative items are excluded; errors are announced (`liveRegion`). NOT VERIFIED until tested with TalkBack or VoiceOver.
 
 ## 4. States, feedback and timing
 
@@ -124,6 +124,7 @@ This skill reviews existing UI. Create new UI through `frontend-design` (verifie
 
 - Pick the pattern by relationship: container transform (card to detail), shared axis (spatial or flow), fade through (unrelated destinations), fade (dialogs, menus).
 - `Hero` needs a route push. A tab switch is not a route. Behaviour inside `OpenContainer` or `PageTransitionSwitcher` is `NOT VERIFIED` until tested on the project's Flutter version.
+- `HeroController` is per navigator: check it for nested or shell routes. NOT VERIFIED on the pinned Flutter version (source: project app code).
 - Durations and curves come from one token set. Animate `transform` and `opacity`.
 - Check `animations` package compatibility with the UI library before proposing it.
 
