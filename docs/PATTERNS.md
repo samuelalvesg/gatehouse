@@ -21,7 +21,7 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P09 | Accessibility checked against WCAG 2.2 AA criteria, with level A items marked as A; platform target stated separately | L02 | `a11y-audit` | adopted (corrected) |
 | P10 | Five users per research round, then iterate; one round is not proof of completeness | L05, L06 | `ui-handoff-spec` | adopted |
 | P11 | Utility and desirability checked before design, with reaction cards after build | L07, L08, L09 | `ux-desirability-utility` | adopted |
-| P12 | Performance budget set before building; mobile-only test profile first | L10, L11 | `ui-ux-pillars` §8 | adopted |
+| P12 | Performance budget set before building; mobile-only test profile first | L11 (L10 removed 2026-12-01: its figures could not be verified) | `ui-ux-pillars` §8 | adopted |
 | P13 | Skill description says what the skill does and when to use it, in the third person, under 1,024 characters | L15 | every `SKILL.md`; validator warning not yet written | adopted (validator warnings at zero) |
 | P14 | Each change to a skill is measured on fixed cases before and after (evaluation first: three scenarios and a baseline), not judged by reading | L15, L14 | skills with a behaviour contract (design, security, review) | proposed (cases written in `evals/`; not run by owner decision on 2026-11-30, cost) |
 | P15 | Long skills: keep the hard rules and the procedure near the top, and put long reference material in separate files | L12, L15 | skills over 150 lines (`humanizer`, `security-audit`, `find-skills`) | proposed |
