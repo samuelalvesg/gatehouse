@@ -19,6 +19,7 @@ Status: **draft, not validated.** No external source was consulted for this file
 - **Button**: verb + clear result ("Save changes", "Create team"). Avoid bare "OK" or "Submit" when the result is not obvious.
 - **Error**: what happened + why (if it helps) + what to do next. Never show stack traces, exception codes or internal details.
 - **Empty state**: what the screen is + why it is empty + how to start. One main action.
+  The text depends on the reason (first use, filter with no result, all done, no permission, load failure). One tone per product; humour never in errors or sensitive subjects. Do not repeat the sentence in the button.
 - **Confirmation**: name the action and its consequence ("Delete 3 files? This cannot be undone."). Buttons: "Delete files" and "Cancel".
 - **Loading**: say what is happening; do not promise an exact time.
 - **Screen titles**: short noun or question.

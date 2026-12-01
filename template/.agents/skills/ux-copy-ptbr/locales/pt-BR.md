@@ -35,12 +35,44 @@ Regras de texto de interface em português do Brasil. Carregue junto com `../SKI
 - **Desfazer** (Nielsen 3): depois de uma ação reversível, a mensagem curta diz o que aconteceu e oferece o botão "Desfazer": "Arquivo movido. Desfazer".
 - **Erro**: o que aconteceu + por que (se ajudar) + o que fazer agora. Nunca mostre stack trace, código de exceção ou detalhe interno. Não revele se um e-mail existe.
 - **Campo ou ação bloqueada** (Nielsen 5): diga por que está indisponível: "Disponível depois de confirmar o e-mail", não só um botão apagado.
-- **Estado vazio**: o que é a tela + por que está vazia + como começar. Uma ação principal.
+- **Estado vazio**: o que é a tela + por que está vazia + como começar. Uma ação principal. Detalhes em "Estados vazios".
 - **Confirmação** (Nielsen 5): título como declaração ou pergunta breve. O texto nomeia a ação e a consequência: "Excluir 3 arquivos? Não dá para desfazer." Botões: "Excluir arquivos" e "Manter".
 - **Carregamento** (Nielsen 1): diga o que está acontecendo. Não prometa tempo exato.
 - **Ajuda** (Nielsen 10): título de ajuda com a pergunta do usuário ("Como importar um arquivo"); o primeiro parágrafo responde; depois, passos numerados, um por linha.
 - **Títulos de tela**: substantivo curto ou pergunta. Evite gerúndio: "Geração de chaves", não "Gerando chaves".
 - **Nomes de opções separadas por barra**: as duas palavras com maiúscula: "Importar/Exportar arquivo".
+
+### Estados vazios
+Escolha primeiro o motivo, porque o texto muda:
+
+| Motivo | O texto | Ação |
+|---|---|---|
+| Primeiro uso, nada criado | convida a começar | criar o primeiro |
+| Busca ou filtro sem resultado | diz que o filtro não achou nada | limpar o filtro |
+| Tudo concluído | confirma que não há pendência | nenhuma ou opcional |
+| Sem permissão ou sem conexão | diz o motivo, sem convidar a criar | pedir acesso ou tentar de novo |
+| Falha ao carregar | é erro, não vazio | tentar de novo |
+
+- **Um tom por produto.** Acolhedor para apps do dia a dia; direto em ferramentas de trabalho; humor só se a marca já usa, e nunca em erro, perda de dados, cobrança, saúde ou assunto jurídico.
+- Título curto e, se ajudar, uma frase. Não repita no botão a frase do texto: texto "Sua agenda está livre", botão "Novo compromisso".
+- Nomeie o item da tela ("compromisso", "equipe"), nunca "item" ou "registro" quando houver nome melhor.
+- Não mande tocar em um botão que a pessoa não vê (sem permissão, ou ação em outro lugar). Prefira "toque" a "clique" quando a tela é de celular, ou não cite o gesto.
+- Evite o masculino genérico e piadas que dependem de região ou época.
+
+<examples>
+<example>
+`agenda.empty | Sua agenda está livre. Adicione o que não pode esquecer. | primeiro uso; botão "Novo compromisso"`
+</example>
+<example>
+`teams.empty | Nenhuma equipe ainda. Crie a primeira ou entre com um convite. | primeiro uso; botões "Nova equipe" e "Tenho um convite"`
+</example>
+<example>
+`search.empty | Nada encontrado com esse filtro. | filtro; botão "Limpar filtro"`
+</example>
+<example>
+`tasks.done | Tudo em dia por aqui. | concluído; sem botão`
+</example>
+</examples>
 
 ### Exemplos de saída
 
