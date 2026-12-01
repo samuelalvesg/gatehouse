@@ -479,5 +479,17 @@ Choose the component by the priority of the message and by what the person must 
 - **Notifications.** Title as a verb phrase with no punctuation; body in 3–6 words per line, at most three lines; primary action matches the title; cancel is secondary (L175).
 - **Text.** Set text to wrap, not crop, at large text sizes and 200% zoom (L174).
 
+## 51. Vanilla Framework: components, layouts and motion
+
+- **Motion.** Vanilla turns off animations and transitions when the system asks for reduced motion. Static state changes use shorter durations than motion: 0.1 s snap, 0.165 s fast, 0.333 s brisk, 0.5 s slow, 1 s sleepy (L183).
+- **Tooltips.** Explain a concept only. Never hide needed information in a tooltip, and do not put one on a disabled element: say why it is disabled instead (L179).
+- **Segmented control.** On narrow screens, swap it for a select (L179).
+- **Modal.** The element that opens a dialog ends its label with an ellipsis, which tells people a dialog follows (L179).
+- **Empty states.** Three cases: no content yet, an empty result after an action, and an error. Each one guides the person to the next step (L179).
+- **Notifications.** Four severities: information, caution, negative, positive. Dismissible, with an optional timestamp and actions (L179).
+- **Lists.** Interactive chips and links never contain another interactive element. Read-only status uses a read-only chip, not a separate status label (L179).
+- **Navigation shell.** Use a header landmark for the bar, one main region per screen, and an aside landmark for side content. Side navigation collapses at 620 px and expands at 1036 px in the web layout; the mobile skill keeps its own breakpoints (L182).
+- **Code blocks.** Wrap long code only on purpose (L181). Web-only, not integrated further.
+
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).

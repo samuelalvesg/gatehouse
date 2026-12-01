@@ -231,6 +231,10 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P219 | Button labels start with a verb and have three words or fewer | L175 | `ui-ux-pillars` §50 | adopted |
 | P220 | Errors say what went wrong and give a verb-first fix, without blame | L175 | `ui-ux-pillars` §50 | adopted |
 | P221 | Notification titles are verb phrases with no punctuation; bodies run 3–6 words per line | L175 | `ui-ux-pillars` §50 | adopted |
+| P222 | Never hide needed information in a tooltip; a disabled control says why it is disabled | L179 | `ui-ux-pillars` §51 | adopted |
+| P223 | Empty states cover no content, an empty result after an action, and an error, and each guides the next step | L179 | `ui-ux-pillars` §51 | adopted |
+| P224 | Animations stop when reduced motion is requested; static changes are shorter than motion | L183 | `ui-ux-pillars` §51 | adopted |
+| P225 | Interactive elements never nest inside other interactive elements | L179 | `ui-ux-pillars` §51 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 
