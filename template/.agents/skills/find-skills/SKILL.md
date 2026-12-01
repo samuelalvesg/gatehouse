@@ -3,6 +3,8 @@ name: find-skills
 description: "Searches for installable agent skills and installs one with the user's approval. Use when the user asks to find or install a skill, asks whether a skill exists for a task, or wants to extend the agent's capabilities."
 ---
 
+> Before acting, read `.claude/skills/find-skills/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Find Skills
 
 This skill helps you discover and install skills from the open agent skills ecosystem.

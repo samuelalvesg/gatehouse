@@ -2,6 +2,8 @@
 name: telemetry-tracing
 description: Structured logs, health metrics and distributed tracing (OpenTelemetry) without degrading performance or leaking data. Use when instrumenting a service, queue, ingestion path or critical endpoint.
 ---
+
+> Before acting, read `.claude/skills/telemetry-tracing/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Basis
 Reuse the project's existing OpenTelemetry setup (check: `grep -rn "AddOpenTelemetry" .`); ask for approval before adding another log or trace library.
 
@@ -40,6 +42,15 @@ Instrumentation must not double latency: compare p95 before/after on the hot pat
 - [ ] Overhead measured (or "not measured")
 - [ ] Test: log/metric emitted on the error path
 
+## Workflow
+
+1. Find the existing OpenTelemetry setup (`grep -rn "AddOpenTelemetry" .`) and reuse it.
+2. List the component's boundaries: inbound requests, consumers, external calls, saturation points.
+3. Add one log template, one RED metric or saturation gauge, and one span per boundary.
+4. Check for personal data and high-cardinality tags before merging.
+5. Measure overhead on the hot path against the budget; write "not measured" if there is no benchmark.
+6. Fill the checklist and the output table.
+
 # Output (≤15 lines)
 `COMPONENT | logs | metrics | spans | overhead | pending`.
 
@@ -47,3 +58,6 @@ Instrumentation must not double latency: compare p95 before/after on the hot pat
 - .NET: OpenTelemetry through the service defaults (ASP.NET Core, HttpClient, runtime, OTLP exporter). Name metrics `<service>.<module>.<measure>`.
 - Rust: `tracing` with `tracing-opentelemetry`; keep span names constant and put identifiers in attributes.
 - Flutter: log through one logger that drops fields marked as personal data before they leave the device.
+
+## Related skills
+- None in this repository.

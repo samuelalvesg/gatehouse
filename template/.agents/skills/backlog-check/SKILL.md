@@ -3,6 +3,8 @@ name: backlog-check
 description: Runs the backlog integrity checks (index and item agreement, orphans, done rules) as a gate. Use before finishing any change that touches backlog files.
 ---
 
+> Before acting, read `.claude/skills/backlog-check/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Backlog check
 
 Run this gate before you finish any change to `docs/BACKLOG.md` or `docs/backlog/`.

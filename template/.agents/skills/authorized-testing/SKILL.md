@@ -3,6 +3,8 @@ name: authorized-testing
 description: "Rules for any active test of a system (validating a finding, probing a staging app, checking a control under load): written scope, authorization, safe fixtures, a verifier before a finding is reported, and the report format. Use before running any test that sends traffic to a running system."
 ---
 
+> Before acting, read `.claude/skills/authorized-testing/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Authorized testing
 
 Testing a running system is allowed only with written authorization for that exact target and window. Without it, stop at the source-code review (see `web-app-security-audit`).

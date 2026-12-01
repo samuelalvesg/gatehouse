@@ -2,6 +2,8 @@
 name: fault-injection-testing
 description: "Test strategies beyond the happy path: fault injection, property-based tests, fuzzing, deterministic time/clock, contract tests, replay/soak/chaos for services, edge gateways and offline-first apps. Use when writing tests for resilience, protocols, parsers, sync, concurrency or timing-dependent code."
 ---
+
+> Before acting, read `.claude/skills/fault-injection-testing/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Goal
 Prove behavior under failure, not just correctness on valid input. A test that cannot fail when the code is wrong proves nothing (`test-mutation-audit`).
 
@@ -25,5 +27,27 @@ Prove behavior under failure, not just correctness on valid input. A test that c
 - Chaos/DAST/fuzz only in local or ephemeral environments, never against production or third parties.
 - Real customer data never in fixtures.
 
+## Workflow
+
+1. Name the resilience claim to test (for example, "a retry does not duplicate a write").
+2. Pick the technique from the table by risk.
+3. Inject the failure at the boundary: fake transport, stopped container, failing handler.
+4. Confirm the test fails when the guard is removed (see Rules).
+5. Assert the outcome: no loss, no duplicate, bounded memory, recovery within N seconds.
+6. Record the seed and the failure injected in the output table.
+
+## Example
+
+Input (illustrative): `PaymentClient.Charge` retries after a timeout.
+
+Test: the fake handler times out on the first call and succeeds on the second. Assert one charge is recorded and the idempotency key is the same on both calls.
+
+| RISK | Technique | Test | Failure injected | Assertion | Tool |
+|---|---|---|---|---|---|
+| high | fault injection | `PaymentClientRetryTest` | timeout, then success | one record, same key | fake `HttpMessageHandler` |
+
 # Output (≤15 lines)
 `RISK | technique | test | failure injected | assertion | tool`.
+
+## Related skills
+- `test-mutation-audit`: check that the fault tests can actually fail.

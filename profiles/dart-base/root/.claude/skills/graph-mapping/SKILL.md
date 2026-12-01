@@ -3,6 +3,8 @@ name: graph-mapping
 description: Maps dependencies and blast radius (callers, dependents) of a symbol. Uses graphify if installed, otherwise grep or AST analyzers. Use before modifying code that other code may depend on.
 ---
 
+> Before acting, read `.claude/skills/graph-mapping/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Objective
 Answer with concrete evidence: **What breaks or changes if I modify X?** Without scanning the entire repository arbitrarily.
 

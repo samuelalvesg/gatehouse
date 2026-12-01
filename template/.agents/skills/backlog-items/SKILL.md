@@ -3,6 +3,8 @@ name: backlog-items
 description: "Models and maintains a file-per-item backlog: one file per item with a metadata line, a status set by the Definition of Done, a spec section and an index table. Use when registering or finishing an item, changing its status, writing a spec inside a backlog file, or migrating a single-file backlog."
 ---
 
+> Before acting, read `.claude/skills/backlog-items/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Backlog items
 
 One item is one file under `docs/backlog/<epic>/<slug>.md`. Its metadata line holds the status. The index in `docs/BACKLOG.md` holds one row per open item, and each row repeats the status.

@@ -2,6 +2,8 @@
 name: query-performance-tuner
 description: Analyzes execution plans (EXPLAIN ANALYZE), indexing and N+1 in Postgres/EF Core. Use for slow queries, index migrations, or listings that fire many queries.
 ---
+
+> Before acting, read `.claude/skills/query-performance-tuner/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Golden rule
 Measure → change **one** thing → measure. Only on a local/Testcontainers database with realistic volume (never production).
 
@@ -35,3 +37,6 @@ Measure → change **one** thing → measure. Only on a local/Testcontainers dat
 # Project notes
 - Run the project's migration checks after an index change, and regenerate any compiled model or query cache the project keeps.
 - Keep database-backed tests in the project's integration suite, and make sure they actually ran, not only that they passed.
+
+## Related skills
+- None in this repository.

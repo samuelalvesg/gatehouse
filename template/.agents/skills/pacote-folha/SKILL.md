@@ -8,6 +8,8 @@ metadata:
     - 'pubspec.yaml'
     - 'lib/**/*_provider*.dart'
 ---
+
+> Before acting, read `.claude/skills/pacote-folha/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Leaf Package (pacote-folha) and Contracts
 
 ## Why this exists

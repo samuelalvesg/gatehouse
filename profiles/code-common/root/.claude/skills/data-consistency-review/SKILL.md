@@ -3,6 +3,8 @@ name: data-consistency-review
 description: Review of how a change keeps data correct under concurrency, retries and partial failure (idempotency, locking, check-then-act, sagas, outbox, dead-letter queues, eventual consistency). Use when a change writes state from several steps, handles events or webhooks, or moves money, quota or stock.
 ---
 
+> Before acting, read `.claude/skills/data-consistency-review/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Data consistency review
 
 Read the write path end to end: request, transaction boundary, external calls, events, retries. Assume every step can run twice and every call can fail after it succeeded.

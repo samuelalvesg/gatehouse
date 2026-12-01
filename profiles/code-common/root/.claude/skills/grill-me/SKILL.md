@@ -4,6 +4,8 @@ description: "Runs a relentless interview that sharpens a plan or design by mapp
 disable-model-invocation: true
 ---
 
+> Before acting, read `.claude/skills/grill-me/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Grill me
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.

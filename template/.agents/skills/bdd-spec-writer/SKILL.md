@@ -3,6 +3,8 @@ name: bdd-spec-writer
 description: Writes executable BDD scenarios (Given/When/Then) with clear acceptance criteria and edge cases. Use before implementing new features or behavior changes.
 ---
 
+> Before acting, read `.claude/skills/bdd-spec-writer/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # BDD spec writer
 
 Scenarios state what the system must do, in the domain's terms. They are the input for the tests that `qa-engineer` writes.
@@ -41,3 +43,10 @@ Feature: <feature name>
 ## Output
 
 Scenarios appended under `## Spec`, with the ids the `qa-engineer` hands back as `SCENARIOS:` in the handoff.
+
+# Additional guidance
+- Domain terms from `the glossary`, kept as the glossary writes them (Tenant, Papel, Slot…). Gherkin: `# language: en` (`Feature/Rule/Scenario/Given/When/Then/Scenario Outline/Examples`), with the step text in English.
+- Ids `R<req>.<n>` become the test-name prefix (`R1_2_<english_description>`).
+- Error and permission-denied scenarios are mandatory for every rule that touches data. Test data is never real/personal.
+- Test mapping: domain rule/service → xUnit unit test (English name, id in name); route/contract → integration test (`WebApplicationFactory`); persistence/tenant → `[DatabaseFact]` (Testcontainers); UI flow → Flutter widget/integration test.
+- Output: a `## Spec` block ready to paste into the backlog item + an `id → test layer` table; gaps become **questions** to the user (max 3). Validate with `openspec-validation`.

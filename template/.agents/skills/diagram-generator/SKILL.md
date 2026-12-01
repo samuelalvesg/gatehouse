@@ -2,6 +2,8 @@
 name: diagram-generator
 description: Generates and updates Mermaid diagrams (flow, sequence, ER, C4, dependency) inside .md files, from real code and with per-part status. Use when architecture, flow, entity or dependency changes.
 ---
+
+> Before acting, read `.claude/skills/diagram-generator/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Repo rules
 - Mermaid **inside the `.md`** (GitHub renders it). Show **packages** (dashed frame = same executable + table of what each holds), **how it should be** per documentation and standing decisions (ADRs), and **status per part**: ✅ exists · 🟡 partial · 📝 only recorded · ❓ open (dashed line = does not exist yet). Status verified in code or `not verified`.
 - Reuse an existing diagram: search the docs first. Update instead of duplicating. Do not delete legacy PlantUML; if updating one, migrate it to Mermaid in the owning `.md` and leave a note.

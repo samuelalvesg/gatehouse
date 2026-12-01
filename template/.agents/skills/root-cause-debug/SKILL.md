@@ -2,6 +2,8 @@
 name: root-cause-debug
 description: Investigates software bugs and unexpected behaviour down to their root cause, using structured hypotheses and reproducible evidence rather than superficial patches. Use when a bug's cause is unknown.
 ---
+
+> Before acting, read `.claude/skills/root-cause-debug/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Systematic Debugging Protocol
 1. **Reproduce**: Establish a minimal, reproducible test case or script demonstrating the failure consistently.
 2. **Isolate**: Formulate competing hypotheses. Test one variable at a time via binary search (git bisect, targeted unit test, isolated execution).
@@ -24,3 +26,9 @@ REGRESSION TEST: <new test path>
 
 # Prevention
 - For the root cause: the test that would have caught it, the guard that stops the class of error, and the owner. Facts before fixes; a fix without a root cause is a symptom patch.
+
+# Additional guidance
+- Stack shortcuts (examples): 500+ tests "passing" but skipped → Docker is down, check "Skipped". 400 at runtime with a clean build → EF compiled models: `dotnet ef dbcontext optimize`. Migration breaks with existing rows → primitive collection without `HasDefaultValueSql`. Mass 401 / photos → request fallback without crash.
+- Isolate: `git log -p --since=... -- <path>`, `git bisect` if a known-good commit exists; logs by `TraceId` (`telemetry-tracing`).
+- Fix order: regression test red first (`@qa-engineer`), then fix, then green. Once the cause is found, `grep` sibling consumers/adapters with the same pattern, **group by root cause**, and fix at the **producer** before patching consumers.
+- Limits: no production/project data/model MCP unless asked; never "fix" a test to pass; assert a cause only with evidence. Output: `SYMPTOM | REPRODUCTION | ROOT-CAUSE (evidência) | FIX | TEST DE REGRESSÃO | PREVENÇÃO`.

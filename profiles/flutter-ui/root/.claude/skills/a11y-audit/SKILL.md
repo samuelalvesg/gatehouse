@@ -3,6 +3,8 @@ name: a11y-audit
 description: Accessibility audit (WCAG 2.2 AA) for Flutter and Web screens. Use before delivering new screens or during UI reviews.
 ---
 
+> Before acting, read `.claude/skills/a11y-audit/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Accessibility audit
 
 Verify each criterion against the official WCAG 2.2 text (W3C Recommendation, 5 October 2023) before quoting it in a report.
