@@ -364,5 +364,68 @@ Choose the component by the priority of the message and by what the person must 
 - **Interaction.** Use one interactive element at most, for essential and temporary actions (pause or resume playback). Give people a control in the app to turn a Live Activity off, and offer an App Shortcut that starts it (HIG, L110).
 - **Layout.** Fit the compact and minimal views into a 28 pt circle, using abbreviations or graphics. Use a 14 pt standard margin on the Lock Screen. Verify contrast in Night Mode. Do not copy the notification layout (HIG, L110).
 
+## 36. Android accessibility (Material guidelines)
+
+- **Vision.** Set text in scalable pixels (sp), with a body size of at least 12 sp. Keep text-to-background contrast at 4.5:1 or more, and surface-to-element contrast at 3:1 or more. Give links and actions more than one visual cue. Use the Material accessible colour system (Android Developers, L118).
+- **Touch.** Every touch area is at least 48 dp, even when the visual element is smaller (L118).
+- **Screen readers.** Describe elements in code with semantic properties. Give icons and images a text description, set decorative items to null, and group elements so people can skip between blocks (L118).
+- **Motor and voice.** Do not rely on gestures alone: give every action a button or accessibility action, so switch access and voice access can reach it (L118).
+
+## 37. System bars and grids (Android Material guidelines)
+
+- **System bars.** Make the status and navigation bars transparent or translucent and let the content show behind them. Use window insets, so that content is not covered. Set the icon style for contrast. Use a translucent bar when the content scrolls beneath it, and a transparent one when it does not (Android Developers, L119).
+- **Grid.** Use an 8 dp grid for layout and spacing, and a 4 dp grid for small elements such as icons. Write sizes in dp and text in sp, never in pixels (L120).
+- **Size classes.** Window size classes are compact, medium and expanded. Use the recommended ratios 16:9, 3:2, 4:3, 1:1, 3:4 and 2:3 for images and surfaces (L120).
+
+## 38. Adaptive layout, navigation, predictive back and settings (Android Material guidelines)
+
+- **Adaptive layout.** Decide by window class width first, then height. Use reflow, reveal and presentation change, not a portrait-only lock (which letterboxes). Cap content width so nothing stretches full width. Let a component change its presentation, for example a bottom sheet becoming a side sheet. Think in panes; foldable cover screens and monitors are also layouts (L121).
+- **Navigation.** A navigation bar holds three to five destinations; a drawer can hold more but is harder to reach on compact widths. Use a navigation rail on large screens, not a bottom bar (L122).
+- **Predictive back.** Show the destination during the back swipe, and let the swipe be cancelled, returning the content to its place. Custom animations keep an 8 dp margin, with a minimum scale of 90% (L123).
+- **Settings.** Respect the system settings and do not override accessibility choices. Keep settings few and infrequent; put frequent actions where they apply. Group 15 or more settings under subscreens, with the same term in the label and the title. Labels are brief, start with the key word, avoid negatives ("Block", not "Don't"), and use impersonal nouns ("Notifications") (L124).
+
+## 39. Edge-to-edge, onboarding and notifications (Android Material guidelines)
+
+- **Edge-to-edge.** Draw backgrounds and scrolling content under the system bars. Do not put tap targets or drag areas under the system insets, where they conflict with gesture navigation. Inset critical UI from display cutouts; solid app bars and carousels may draw into them. Make status bars translucent over scrolling content (L125).
+- **Onboarding.** Ask only for critical information, and collect it in context. Use "permission priming": explain a permission when it is needed, not all at once at launch. Prefer biometric prompts and autofill for sign-in. Consider a short welcome instead of a long walkthrough. Recovery ("Forgot password") is easy to find; show password requirements up front; never pre-fill a password on reset; keep form and button widths capped on large screens (L126).
+- **Notifications.** Ask for permission before sending non-exempt notifications, and link to notification settings. Do not use notifications for cross-promotion, for people who never opened the app, as the main channel of communication, or to pull people back without value. The tap must open UI related to the notification. A collapsed notification shows the app icon, a header, a timestamp and the content text. Content titles are up to 30 characters without the app name; content text is up to 40 characters and does not repeat the title. An expanded one shows at most three actions, none repeating the tap. A foreground service must show a non-dismissible notification with a stop action (L127).
+
+## 40. Colour, components and help (Android Material guidelines)
+
+- **Colour.** Use a small palette and give each colour one meaning. Do not rely on red and green alone, because some people cannot tell them apart; repeat the colour pattern and add text or icons. Use a vibrant primary colour for the most important action and muted colours elsewhere. Build surfaces from tonal palettes, and use the container and "on" role pairs for contrast. Keep a static fallback scheme for devices without dynamic colour (L128).
+- **Components.** Group components as navigation (bar, drawer, tabs, top and bottom app bars), selection (checkboxes, radio buttons, chips, switches, sliders) and text input (text fields) (L129).
+- **Help and feedback.** Keep help secondary: overflow menu, bottom of the drawer, or settings. Use the standard labels "Help" and "Send Feedback" (L130).
+- **Passkeys.** Support passkeys as the default sign-in through the Credential Manager, and offer them at account creation, at recovery, after a password sign-in and in account settings. Use the button label "Create a passkey" and "Sign in" (not "Log in"); do not show a separate button for each sign-in method. Explain a passkey as "sign in with your screen lock", without much technical detail. Confirm when a passkey is created, and in settings show the password manager and the creation date of each passkey (L131).
+
+## 41. Layout structure: basics, anatomy and content (Android Material guidelines)
+
+- **Anatomy.** An Android screen has system bars, a navigation area and a body. The body continues under the navigation area and stays inside the system bar insets (L132, L133).
+- **Margins and grid.** A standard margin is 16 dp for compact widths, and margins grow on larger screens. Body content and actions stay inside the margins. Use column grids, and the baseline grid for spacing units; avoid over-fine grids (L134).
+- **Containment.** Build the containers first, then place content inside them. Use cards for highlights, and spacing or dividers where cards are not needed. Choose a one-dimensional or two-dimensional layout for each element (L134).
+- **Notate.** Describe how content sits in a custom layout: alignment, constraints and how images fit their container (L132).
+- **Safe areas.** Honour display cutouts, edge-to-edge insets, edge displays, the software keyboard and the system bars (L132).
+
+## 42. Common layouts and immersive content (Android Material guidelines)
+
+- **List-detail.** On compact screens show either the list or the detail, not both. Good for messages, contacts and file browsers (L135).
+- **Feed.** Use lazy lists or lazy grids, with consistent spacing across rows and columns (L135).
+- **Supporting content.** Use bottom sheets for supporting content, and open them as a pane on larger screens (L135).
+- **WebView.** Prefer a standard browser for web content; use an in-app WebView only when needed (L135).
+- **Immersive mode.** Tapping the screen reveals the controls and system bars; never hide the system bars permanently on a personal device. Put a scrim behind text and controls drawn over media. Combine immersive mode with picture-in-picture or casting to keep the experience going (L136).
+
+## 43. Images, postures and themes (Android Material guidelines)
+
+- **Images and icons.** Use vector formats first (SVG or Vector Drawable); provide raster assets for each density bucket. Give icons built-in padding so that the touch area stays at least 48 dp. Keep text out of image assets. Provide a scrim between background images and text. Use lowercase file names with a prefix such as "ic_" (L137).
+- **Orientation and postures.** Do not lock to portrait: it looks like a bug and causes letterboxing when multitasking. Support landscape, and think in panes. For foldables, be hinge-aware, and use a navigation rail on a cover screen (L138).
+- **Themes.** Follow the system light or dark, dynamic and contrast settings. Keep a custom theme as a fallback for devices without dynamic colour. Check text and surface contrast in every theme. Do not lock the app to the light theme (L139).
+
+## 44. Live updates, widgets and picture-in-picture (Android Material guidelines)
+
+- **Live updates.** Use them only for a finite, user-started task with a clear end time. Not for information bundled from several apps, recommendations, or visuals that need bespoke animations (L140).
+- **Widgets.** Choose one primary use case; design within the sizing guidelines; test several sizes and form factors (including Android Auto); give every widget a preview that matches its size and does not change size when dropped. Lists in car widgets do not scroll. Checklists need clear tap targets (L141, L142).
+- **Widget sizing and style.** Design adaptive widgets, with breakpoints and responsive rectangular containers, not fixed squares. Use Material colour roles, and support the dark theme (L141, L142).
+- **Configuration.** Ask for configuration at placement when the widget is empty without it; otherwise let people configure it later. Do not cancel adding the widget if the configuration is not completed; show an empty state (L142).
+- **Picture-in-picture.** Declare support. Hide the UI and keep playback running; disable seamless resizing for non-video content; use minimal UI; keep the source rectangle hint for a smooth transition; swipe down removes the window (L143).
+
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).

@@ -160,6 +160,49 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P148 | At most one interactive element in a Live Activity; the app offers a control to turn it off | L110 | `ui-ux-pillars` §35 | adopted |
 | P149 | Compact and minimal views fit a 28 pt circle; abbreviations or graphics replace long text | L110 | `ui-ux-pillars` §35 | adopted |
 | P150 | Live Activities are updated only when the content changes; alerts only for updates that need attention | L110 | `ui-ux-pillars` §35 | adopted |
+| P151 | Body text is at least 12 sp and uses scalable units | L118 | `ui-ux-pillars` §36 | adopted |
+| P152 | Contrast is 4.5:1 for text and 3:1 for surfaces and elements | L118 | `ui-ux-pillars` §36 | adopted |
+| P153 | Touch areas are at least 48 dp even when the visual element is smaller | L118 | `ui-ux-pillars` §36 | adopted |
+| P154 | Every gesture-based action has a button or accessibility action | L118 | `ui-ux-pillars` §36 | adopted |
+| P155 | Status and navigation bars are transparent or translucent, with insets so content is not covered | L119 | `ui-ux-pillars` §37 | adopted |
+| P156 | Layout uses an 8 dp grid; icons and small elements use 4 dp | L120 | `ui-ux-pillars` §37 | adopted |
+| P157 | Sizes are in dp and text in sp, never pixels | L120 | `ui-ux-pillars` §37 | adopted |
+| P158 | Images and surfaces use the recommended aspect ratios (16:9, 3:2, 4:3, 1:1, 3:4, 2:3) | L120 | `ui-ux-pillars` §37 | adopted |
+| P159 | Layout decisions start from window class width; no portrait-only lock | L121 | `ui-ux-pillars` §38 | adopted |
+| P160 | Content width is capped; components change presentation instead of stretching | L121 | `ui-ux-pillars` §38 | adopted |
+| P161 | Navigation bar for three to five destinations; rail on large screens, never a bottom bar there | L122 | `ui-ux-pillars` §38 | adopted |
+| P162 | Predictive back shows the destination and can be cancelled; the app keeps an 8 dp margin in custom animations | L123 | `ui-ux-pillars` §38 | adopted |
+| P163 | Settings respect system choices and accessibility; subscreens for 15 or more settings | L124 | `ui-ux-pillars` §38 | adopted |
+| P164 | Setting labels are brief, start with the key word, avoid negatives, and use impersonal nouns | L124 | `ui-ux-pillars` §38 | adopted |
+| P165 | Tap targets are kept out of the system inset areas (gesture navigation) | L125 | `ui-ux-pillars` §39 | adopted |
+| P166 | Critical UI is inset from display cutouts | L125 | `ui-ux-pillars` §39 | adopted |
+| P167 | Permissions are primed at the moment of need, with the reason shown | L126 | `ui-ux-pillars` §39 | adopted |
+| P168 | Onboarding asks only for critical information and prefers a short welcome | L126 | `ui-ux-pillars` §39 | adopted |
+| P169 | A notification has at most three expanded actions; no action repeats the tap | L127 | `ui-ux-pillars` §39 | adopted |
+| P170 | Notifications ask for permission first and are not used for cross-promotion or as the main channel | L127 | `ui-ux-pillars` §39 | adopted |
+| P171 | Notification titles are up to 30 characters and do not repeat the app name; text is up to 40 characters | L127 | `ui-ux-pillars` §39 | adopted |
+| P172 | Password requirements are shown up front; passwords are never pre-filled on reset | L126 | `ui-ux-pillars` §39 | adopted |
+| P173 | A foreground service notification cannot be dismissed and has a stop action | L127 | `ui-ux-pillars` §39 | adopted |
+| P174 | Colour is never the only signal (red and green); one meaning per colour; a vibrant primary only for the main action | L128 | `ui-ux-pillars` §40 | adopted |
+| P175 | Help sits in secondary navigation with the standard labels | L130 | `ui-ux-pillars` §40 | adopted |
+| P176 | Passkeys are the default sign-in, offered at account creation, recovery, after password sign-in and in settings | L131 | `ui-ux-pillars` §40 | adopted |
+| P177 | Compact margins are 16 dp; body content and actions stay inside the margins and system bar insets | L134 | `ui-ux-pillars` §41 | adopted |
+| P178 | Build containers first, then content; cards for highlights, whitespace or dividers elsewhere | L134 | `ui-ux-pillars` §41 | adopted |
+| P179 | Use a baseline grid for spacing units; avoid over-fine grids | L134 | `ui-ux-pillars` §41 | adopted |
+| P180 | Honour display cutouts, edge-to-edge insets, the keyboard and system bars in every layout | L132 | `ui-ux-pillars` §41 | adopted |
+| P181 | On compact screens, list-detail shows either the list or the detail | L135 | `ui-ux-pillars` §42 | adopted |
+| P182 | Supporting content uses bottom sheets, a pane on large screens; WebViews only when a browser is not enough | L135 | `ui-ux-pillars` §42 | adopted |
+| P183 | Never permanently hide system bars on a personal device; tap reveals the controls | L136 | `ui-ux-pillars` §42 | adopted |
+| P184 | Text and controls over media sit on a scrim | L136 | `ui-ux-pillars` §42 | adopted |
+| P185 | Use vector formats first; icons carry built-in padding for a 48 dp touch area | L137 | `ui-ux-pillars` §43 | adopted |
+| P186 | Do not lock the app to portrait; support landscape and folded or tabletop postures | L138 | `ui-ux-pillars` §43 | adopted |
+| P187 | Follow the system light, dark, dynamic and contrast settings; keep a custom fallback theme | L139 | `ui-ux-pillars` §43 | adopted |
+| P188 | Do not lock the app to the light theme | L139 | `ui-ux-pillars` §43 | adopted |
+| P189 | Live updates only for finite, user-started tasks with a clear end | L140 | `ui-ux-pillars` §44 | adopted |
+| P190 | A widget has one primary use case and a preview that matches its size | L141, L142 | `ui-ux-pillars` §44 | adopted |
+| P191 | Widgets are adaptive, not fixed squares; they support the dark theme | L141, L142 | `ui-ux-pillars` §44 | adopted |
+| P192 | Widget configuration does not cancel the add when unfinished; an empty state is shown | L142 | `ui-ux-pillars` §44 | adopted |
+| P193 | Picture-in-picture hides the UI and keeps playback going; minimal UI; swipe down removes it | L143 | `ui-ux-pillars` §44 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 
