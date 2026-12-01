@@ -2,6 +2,8 @@
 name: auto-doc-updater
 description: Keeps documentation alive by updating the owning document in the same change set as a code, contract or architecture change. Includes a file-to-owner-agent matrix. Use when a change alters behavior, API, schema, commands, versions or structure.
 ---
+
+> Before acting, read `.claude/skills/auto-doc-updater/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Rule
 Code/contract/architecture/command changed → the owning doc changes **in the same delivery** (same commit/PR, when the user asks for a commit). Stale doc = incomplete change. A fact lives in **one file**; others link to it (`AGENTS.md`).
 
@@ -37,3 +39,14 @@ Code/contract/architecture/command changed → the owning doc changes **in the s
 - Re-check a sentence before copying it from another `.md`.
 - Describe the current behaviour; history belongs in `git blame`.
 - Extend an existing doc before creating one.
+
+
+## Additional guidance kept from the promoted version
+
+2. **Find the owner** in the matrix below; edit **only the owner**. Duplicate in another `.md` → replace with a link.
+4. **Numbers**: never type counts/totals/versions; derive them from a script (`grep -c`, `wc`, build files). Prefer writing no number.
+6. **Gates** (compare with baseline; old failures do not count): project doc checks (`<doc freshness / link / path checkers>`) and their tests.
+7. Finished backlog item → update `Status` in the item's own file (do not move it). Generated reports are never edited by hand.
+| Generated backlog/done reports | **nobody by hand** | — |
+# Do not
+Rewrite a whole doc "in passing" · move a doc/item without running the path checker · copy a sentence from another `.md` without re-checking · history comments in docs ("it used to be…") · create a new doc when an existing one serves (reuse).

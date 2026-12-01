@@ -3,6 +3,8 @@ name: web-app-security-audit
 description: Pre-launch security audit of a web app (API routes, auth, uploads, webhooks, client bundles, database policies) as a fixed PASS/FAIL/N/A/NOT VERIFIED table with severities and fixes. Use before release or when a reviewer or the security agent must check a web app.
 ---
 
+> Before acting, read `.claude/skills/web-app-security-audit/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Web app security audit
 
 Read the code, database policies and configuration. Do not guess. An item the repository cannot show is `NOT VERIFIED`, with what is missing. Generic code review (injection, crypto, dependencies): `owasp-sanitizer`.

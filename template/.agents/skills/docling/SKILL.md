@@ -21,6 +21,8 @@ metadata:
 allowed-tools: Bash(docling:*) Bash(docling-tools:*)
 ---
 
+> Before acting, read `.claude/skills/docling/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Docling
 
 Docling converts documents — PDF, DOCX, PPTX, XLSX, HTML, Markdown, AsciiDoc,

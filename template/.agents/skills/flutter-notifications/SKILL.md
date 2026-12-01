@@ -15,6 +15,8 @@ metadata:
       - push
 ---
 
+> Before acting, read `.claude/skills/flutter-notifications/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Flutter Notifications
 
 ## **Priority: P1 (HIGH)**

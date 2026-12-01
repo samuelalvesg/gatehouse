@@ -16,6 +16,8 @@ metadata:
       - idempotent
 ---
 
+> Before acting, read `.claude/skills/transactional-outbox-messaging/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Transactional Outbox and Real-Time Messaging
 
 ## Choose the channel

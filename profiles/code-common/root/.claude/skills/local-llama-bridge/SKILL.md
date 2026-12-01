@@ -2,6 +2,8 @@
 name: local-llama-bridge
 description: Delegates mechanical, verifiable tasks to local models (Ollama on localhost:11434), with local×cloud routing, fixed parameters and deterministic verification. Use BEFORE bulk boilerplate generation, test stubs or summarizing large logs.
 ---
+
+> Before acting, read `.claude/skills/local-llama-bridge/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 **Execution:** LOCAL ONLY (`localhost:11434` does not exist in the cloud). In the cloud this skill does not apply: the cloud model does the task.
 
 # When to delegate (cloud agent decides)
@@ -72,3 +74,7 @@ For large volume use a **standalone script** (log to file, timeout, abort after 
 - [ ] fixed parameters; explicit `num_ctx`
 - [ ] verifier ran; failures reported
 - [ ] nothing written by the model; cloud applied it
+
+## Measuring cost
+
+Every Ollama call that matters goes through `scripts/agents/token_cost.py ollama --item <id> --agent <name> --model <m>` (prompt on stdin). It logs `prompt_eval_count`, `eval_count` and `total_duration` to `scripts/out/token_cost.jsonl`, never the prompt or the answer. `token_cost.py report` gives the table per item. The thresholds above stay **not measured** until a report exists for the same kind of task. A missing count is `NOT VERIFIED`, not zero.

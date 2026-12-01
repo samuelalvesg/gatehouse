@@ -2,6 +2,8 @@
 name: dotnet-flutter-hotspots
 description: "Review checklist of frequent defects in C#/.NET services and Flutter/Dart apps: async misuse, EF Core pitfalls, DI lifetimes, cancellation, disposal, state management, rebuild/stream leaks, offline/sync. Use when reviewing or writing C# backend code or Flutter code."
 ---
+
+> Before acting, read `.claude/skills/dotnet-flutter-hotspots/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # C# / .NET
 - **Async**: async all the way; no `.Result`/`.Wait()`; `CancellationToken` as last parameter and passed down; `ConfigureAwait(false)` in libraries; no `async void` except event handlers; don't fire-and-forget without error handling (use hosted services/queues).
 - **Disposal/lifetimes**: `IHttpClientFactory` (no `new HttpClient()` per call); scoped services not captured by singletons; `IAsyncDisposable`; `using` for streams/connections.
@@ -20,5 +22,18 @@ description: "Review checklist of frequent defects in C#/.NET services and Flutt
 - **Platform/FFI**: generated bindings regenerated not edited; web vs native conditional imports; permissions and lifecycle handled.
 - **Tests**: widget tests for the 5 states, provider tests with overrides, golden tests only for stable UI, integration test that the app starts (cold start + native core responds).
 
+## Workflow
+
+1. Scope the review to the changed files (`git diff --stat`).
+2. Run the checklist for the language of each file (C# or Dart).
+3. For each finding, record file and line, the failure scenario, and the fix.
+4. Confirm a finding with a test or a reproducible step before reporting it as a defect; otherwise report it as a suspicion.
+5. Re-check the changed lines after the fix.
+
 # Output (≤15 lines)
 `FILE:LINE | area | issue | failure scenario | fix`.
+
+## Related skills
+- `performance-profiling`: measure before changing a hot path.
+- `query-performance-tuner`: EF Core and query defects.
+- `resilience-patterns`: timeouts, retries and breakers.

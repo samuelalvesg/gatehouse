@@ -3,6 +3,8 @@ name: ui-handoff-spec
 description: Generates UI/UX handoff specifications for frontend developers, mapping components, interaction states, responsive layouts, design tokens, content, error handling, and the usability and research checks that must pass before build. Use when a screen or flow is handed from design to development.
 ---
 
+> Before acting, read `.claude/skills/ui-handoff-spec/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # UI handoff spec
 
 A handoff is not done until its checks are written and each has a status. Developers build from the spec; the checks decide whether the spec is ready.
@@ -10,7 +12,7 @@ A handoff is not done until its checks are written and each has a status. Develo
 ## Procedure
 
 0. **Choose the layout pattern first.** Decide whether the screen is a list with detail (master-detail), a settings page, or a single form, using `ui-ux-pillars` §1. For a list with detail, write the pane behaviour per window class (compact route, expanded list plus detail, extra-large supporting pane) before listing any component. A handoff without this decision is incomplete.
-1. **Map the components**: the layout widgets, the reusable components they use, and which of them already exist in the project (`reuse-before-create`).
+1. **Map the components**: the layout widgets, the reusable components they use, and which of them already exist in the project (reuse before creating, `AGENTS.md`).
 2. **Specify the tokens and theme** used by each component (see sections below). Name the token, not a literal value.
 3. **Specify every state and edge case** for each interactive element and each screen.
 4. **Write the real content** for every label, empty state and error, using `ux-copy-ptbr` for pt-BR text.
@@ -74,7 +76,7 @@ The test name above is illustrative.
 - Name the task each screen supports and the user who does it (one sentence each). Link it to the item's problem statement.
 - Test the flow with **five users per round**, using a clickable prototype or the running build. Fix what they stumble on, then run the next round with new users. Five users find many problems, not all of them; a single round is not proof that the flow is complete (Nielsen and Landauer, 1993; Faulkner, 2003).
 - Test on the smallest target device, with a slow connection when the flow depends on the network.
-- Record each finding as a backlog item (`backlog-items`), not in the chat.
+- Record each finding as a backlog item, not in the chat (location and skill in SPECIFICS).
 
 ## Acceptance criteria
 - Each screen has its heuristic table, its accessibility result and its layout result, all with a status.
@@ -86,3 +88,14 @@ A structured markdown spec with component names, token names, state tables, the 
 
 ## Related skills
 `ui-ux-pillars` (layout, tokens, states, performance), `a11y-audit` (accessibility), `ux-copy-ptbr` (pt-BR text), `ux-desirability-utility` (utility and desirability before the spec).
+
+## Screen checklist
+
+- Use the app's tokens and theme, not loose values (`grep` the package theme first; do not create a parallel token).
+- States: loading, empty, error, offline, no permission, partial or ok, disabled.
+- Content: character limits, truncation, missing data, long pt-BR text, numbers, dates and time zone.
+- Responsive: phone, tablet, desktop and web (`ui-ux-pillars` §1).
+- Interaction: touch and click, focus and keyboard, gestures, shortcuts, feedback, animation that respects reduced motion.
+- Data: which provider or endpoint feeds each state; offline and sync conflict.
+- Permission: roles, using the glossary's terms. Accessibility goes to `a11y-audit`; text goes to `ux-copy-ptbr`.
+- Reuse: which existing widgets the screen uses, separate from what is really new.

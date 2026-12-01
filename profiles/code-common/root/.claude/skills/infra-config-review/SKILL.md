@@ -3,6 +3,8 @@ name: infra-config-review
 description: Review of infrastructure and delivery configuration (Dockerfiles, Compose, Kubernetes manifests, Terraform, CI pipelines, environment files) for privilege, secrets, pinning and exposure. Use when a change touches build, deploy, container or infrastructure files.
 ---
 
+> Before acting, read `.claude/skills/infra-config-review/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Infrastructure configuration review
 
 Read the files that define how the software is built, shipped and run. A mistake here reaches production without touching the application code.

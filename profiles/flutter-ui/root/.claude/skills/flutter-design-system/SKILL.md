@@ -27,3 +27,26 @@ description: "Enforces Flutter design-system rules: ThemeData and ColorScheme to
 ## Output
 
 Dart widget code that reads its colours, text styles and spacing from the theme, with the tests above. Report the gate result as PASS, FAIL or NOT VERIFIED.
+
+
+## Theme-first rules kept from the vauedge version
+
+1. **Design Token Inheritance (Theme-First)**:
+   - NEVER hardcode arbitrary colors, text styles, or spacing dimensions in widgets.
+   - Always resolve through `Theme.of(context)`:
+     - Colors: `Theme.of(context).colorScheme.<token>` (e.g., `primary`, `surfaceContainer`, `onSurface`).
+     - Typography: `Theme.of(context).textTheme.<style>` (e.g., `titleMedium`, `bodySmall`).
+     - Custom Tokens: Use `ThemeExtension<T>` for domain-specific brand tokens.
+2. **Spacing & Layout Hierarchy**:
+   - Consistent spatial scales using 4/8-point grid constants (e.g. `AppSpacing.xs = 4`, `sm = 8`, `md = 16`, `lg = 24`, `xl = 32`).
+   - Use `Gap` or `SizedBox` with spacing constants over arbitrary paddings.
+3. **Responsive & Adaptive Architecture**:
+   - Use `LayoutBuilder`, `MediaQuery.sizeOf(context)`, or custom breakpoint utilities (`isMobile`, `isTablet`, `isDesktop`).
+   - Ensure layouts scale smoothly without overflow bugs (`SingleChildScrollView`, `Expanded`, `Flexible`).
+4. **Micro-Interactions & Transitions (OpenDesign Standard)**:
+   - Prefer standard Flutter motion primitives: `AnimatedContainer`, `AnimatedSwitcher`, `FadeTransition`.
+   - Respect user accessibility preferences: wrap animations with `MediaQuery.of(context).disableAnimations` or check `prefersReducedMotion`.
+5. **Accessibility & Semantics**:
+   - Maintain minimum tap targets (>= 48 dp Android, >= 44 pt iOS).
+   - Label custom icon buttons and interactive widgets with `Semantics(label:, button: true)`.
+Clean, testable Dart/Flutter widget code that strictly imports design tokens and avoids hardcoded visual styles.

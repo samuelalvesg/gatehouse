@@ -3,6 +3,8 @@ name: ui-ux-pillars
 description: UI/UX review checklist for Flutter shared components and screens, grounded in Material 3 adaptive guidance, WCAG 2.2, Nielsen's 10 usability heuristics and mobile-first performance. Use when reviewing or building navigation shells, themes, tokens, states, error and empty states, or when asked to review a UI against references.
 ---
 
+> Before acting, read `.claude/skills/ui-ux-pillars/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # UI/UX pillars
 
 Check each section and cite file:line. Claim a contrast, layout or timing result only after measuring it. Anything judged only by reading code is `NOT VERIFIED`.
@@ -16,9 +18,9 @@ Check each section and cite file:line. Claim a contrast, layout or timing result
 5. **Mark the rest** as `NOT VERIFIED` (for example, screen-reader behaviour, real device timing).
 
 ## 1. Adaptive layout (mobile first, then scale up)
-- **Before building a list, detail or settings screen, decide the pattern.** Answer these in the handoff, before the components: is there a list of items that opens a detail, a sub-screen or an editor? If yes, the screen uses `ListDetailLayout` (or the route pattern for compact widths) per the decisions in `docs/backlog/ux-frontend/master-detail-panes-*` (D1 to D6). If it is a settings page, state its sections and whether they fit one column. Record "no list-detail" with a reason when none applies. A screen built without this answer is a finding (priority medium).
-- **Design the phone layout first.** Every screen is complete and usable in one column at the compact width. Wider layouts add space and panes; what a screen does stays the same at every width. This is progressive enhancement, Wroblewski's "mobile first" (2011), applied to Flutter's window classes.
-- Decide by **width of the space the widget gets** (`LayoutBuilder`), not by orientation or device type. Material 3 window classes: compact < 600 dp; medium 600–839 dp; expanded 840–1199 dp; large 1200–1599 dp; extra-large ≥ 1600 dp. A breakpoint that uses orientation is a finding (the phone in landscape gets a rail, a narrow desktop window gets a bottom bar).
+- **Before building a list, detail or settings screen, decide the pattern.** Answer these in the handoff, before the components: is there a list of items that opens a detail, a sub-screen or an editor? If yes, the screen uses a list-detail layout (or the route pattern for compact widths) per the project's recorded decisions (see SPECIFICS). If it is a settings page, state its sections and whether they fit one column. Record "no list-detail" with a reason when none applies. A screen built without this answer is a finding (priority medium).
+- **Design the phone layout first.** Every screen is complete and usable in one column at the compact width. Wider layouts add space and panes; what a screen does stays the same at every width. This is progressive enhancement (Wroblewski's "mobile first", 2011), applied to window classes.
+- Decide by **width of the space the widget gets** (`LayoutBuilder`), not by orientation or device type. Material 3 window size classes: compact < 600 dp; medium 600–839 dp; expanded 840–1199 dp; large 1200–1599 dp; extra-large ≥ 1600 dp. A breakpoint that uses orientation is a finding (the phone in landscape gets a rail, a narrow desktop window gets a bottom bar).
 - **Pane pattern by class:**
 
 | Class | Layout | Use |
@@ -27,22 +29,25 @@ Check each section and cite file:line. Claim a contrast, layout or timing result
 | Medium | Navigation rail + one pane | Tablet portrait, half-screen window |
 | Expanded | List-detail: list (or navigation) on the left, detail on the right; a supporting pane can collapse | Tablet landscape, desktop window |
 | Large | One or two panes: list-detail, with a supporting pane only when it can collapse | Desktop window |
-| Extra-large (≥ 1600 dp) | Up to three panes: navigation, main content, supporting content (for example, the chat list of WhatsApp Web or a conversation panel). The third pane can collapse | Ultra-wide monitor |
+| Extra-large (≥ 1600 dp) | Up to three panes: navigation, main content, supporting content (for example, a conversation list next to a chat). The third pane can collapse | Ultra-wide monitor |
 
-- At medium, use two panes only for low-density content with clear actions (for example, a settings view). Dense content stays in one pane.
-- Use the rail only with 3 or more destinations.
+- Material 3 (Android canonical layouts) has three layouts: list-detail, supporting pane and feed. A supporting pane sits beside the main content at expanded (about 70/30) and goes below the content or into a bottom sheet at compact. The table above keeps the third pane for extra-large only; that is a project choice, not a Material rule. Record it as a decision and revisit it with a trial before changing it.
+- At medium, use two panes only for low-density content with clear actions (for example, a settings view). Dense content stays in one pane. Material's list-detail shows one pane at medium and compact; a two-pane medium is an exception that needs a reason.
+- Use the rail only with 3 or more destinations. From expanded, the rail can be extended or become a permanent drawer.
 - **Five questions when moving across breakpoints** (Material 3): what is revealed, how the screen is divided, what is resized, what is repositioned, what is swapped (for example, a navigation bar becomes a rail). Keep 40–60 characters per line for text at every breakpoint.
 - **Route versus pane.** The route decides the main pane. Side panes are UI state in the state layer (for example, a provider), not routes, so the same action opens a route on compact and a pane on expanded. One function decides which, so callers stay free of width checks.
-- **Keep state when the width changes.** Build one widget tree and hide or show its parts. Show or hide parts instead of swapping `if (wide) Row(...) else Column(...)`, because a branch swap remounts the content and loses scroll, focus and typed text. The `EquipesShell` of Symmetris already handles this with one `Flex` of variable axis.
+- **Keep state when the width changes.** Build one widget tree and hide or show its parts. Show or hide parts instead of swapping `if (wide) Row(...) else Column(...)`, because a branch swap remounts the content and loses scroll, focus and typed text.
 - **Show a pointer, not a copy.** If a supporting pane shows a conversation, the main pane links to it, because two copies of one input and scroll drift apart.
 - **Decide the panes by width only.** The third pane appears from 1600 dp and can collapse, with touch targets of 48 dp. Do not gate it on the pointer kind: a touch laptop or a tablet with a mouse would change layout during use.
+- **Selection stays visible.** While a detail is open, its row in the list stays highlighted (Apple HIG, split views). On compact, going back to the list restores the same scroll position and selection.
+- **Pane widths have a minimum and a maximum.** Apple recommends a default split near one-third to two-thirds. Record the list width and the minimum detail width as project choices; do not present them as Material numbers.
 - Breakpoints are starting points. Validate each one on a real window of that width, and test the boundary values (599, 600, 1199, 1200, 1599, 1600 dp).
 
 ### Maximum widths on wide windows
 
-Compact windows use the available width with margins. From 600 dp (M3 `text-fields/guidelines`: full width is for compact), content and components get a maximum width and do not stretch ([Android: adapt layout](https://developer.android.com/design/ui/mobile/guides/layout-and-content/adapt-layout); [Android adaptive quality, Tier 2](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/tier-2): text fields, buttons and bottom sheets are not full width on large screens; both read). Keep values as tokens or component themes, set once.
+Compact windows use the available width with margins. From 600 dp (M3 `text-fields/guidelines`: full width is for compact), content and components get a maximum width and do not stretch ([Android: adapt layout](https://developer.android.com/design/ui/mobile/guides/layout-and-content/adapt-layout); [Android adaptive quality, Tier 2](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/tier-2): text fields, buttons and bottom sheets are not full width on large screens). Keep values as tokens or component themes, set once.
 
-Levels (pages read 2026-11-30): **read** = on the page or in the source file; **choice** = project choice, no source gives the number. Flutter lines are `package:material_ui` 1.11.0, under `lib/src/`; check them on the project's version. M3 = `https://m3.material.io/components/`.
+Levels: **read** = checked on the Material page or in the framework source; **choice** = a project choice, no source gives the number. Framework defaults change between versions: check them in the source of the Flutter version the project uses. M3 components: `https://m3.material.io/components/`.
 
 | Element | Maximum width (dp) | Source and level |
 |---|---|---|
@@ -51,24 +56,24 @@ Levels (pages read 2026-11-30): **read** = on the page or in the source file; **
 | Running text | 40–60 characters; never above 80, even inside an 840 page | M3 [snackbar guidelines](https://m3.material.io/components/snackbar/guidelines), read; [WCAG 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) (AAA), read |
 | Text field, dropdown, date or time field | No M3 number. Bound by the column (480); a short value gets a narrower field | M3 `text-fields/guidelines`, read; [NN/g](https://www.nngroup.com/articles/web-form-design/) on field size, read; 480 choice |
 | Button | No M3 number. Constrain it or place it beside other content; at most the column | M3 `buttons/guidelines`, read; column cap choice |
-| Basic dialog | 280–560. Flutter sets only the minimum (`dialog.dart:283`), so set `DialogThemeData.constraints` | M3 `dialogs/specs`, read; source read |
+| Basic dialog | 280–560. The framework sets only a minimum by default, so set the dialog theme constraints | M3 `dialogs/specs`, read; framework default checked in source |
 | Full-screen dialog | Compact only; basic dialog from medium | M3 `dialogs/guidelines`, read |
-| Bottom sheet | 640 (Flutter M3 default, `generated/bottom_sheet_defaults_m3.g.dart:18`: keep it). It may become a side sheet | M3 `bottom-sheets/specs`, read; Android adapt layout, read |
+| Bottom sheet | 640 (Flutter M3 default: keep it). It may become a side sheet | M3 `bottom-sheets/specs`, read; Android adapt layout, read |
 | Side sheet | 400 | M3 `side-sheets/specs`, read |
-| Date and time picker dialogs | Flutter fixed sizes: date 360 or 496 wide, time 310 or 524 (`date_picker.dart:46-47`, `time_picker.dart:2452-2453`): keep them. Do not scale a date picker up on large windows | source read; M3 `date-pickers/guidelines`, read |
+| Date and time picker dialogs | Framework fixed sizes: keep them. Do not scale a date picker up on large windows | framework source checked; M3 `date-pickers/guidelines`, read |
 | Date picker form | Dialog on compact; the docked picker (dropdown under a text field) works best on medium and expanded | M3 `date-pickers/guidelines`, read |
-| Date range picker | Compact: full screen (recommended). Flutter calendar mode takes the whole window (`date_picker.dart:1726-1727`). From 600, show it at most 560 wide (theme or `builder`). Below 480 dp of height, keep it full screen (the M3 page does not address height) | M3 `date-pickers/guidelines`, read; source read; 560 and 480 choice |
-| Search bar and docked search view | 360–720. Flutter's bar default is 800 (`generated/search_bar_defaults_m3.g.dart:68`) | M3 `search/specs`, read; source read |
+| Date range picker | Compact: full screen (recommended). From 600, show it at most 560 wide (theme or `builder`). Below 480 dp of height, keep it full screen (the M3 page does not address height) | M3 `date-pickers/guidelines`, read; 560 and 480 choice |
+| Search bar and docked search view | 360–720 | M3 `search/specs`, read |
 | Search field inside an app bar | Fills the free space up to 312, then takes half of the extra space | M3 `app-bars/guidelines`, read |
 | App bar | Container spans the window: leave it uncapped. Aligning title and actions with the content column is optional | M3 `app-bars/guidelines`, read; alignment choice |
-| Menu | 112–280 (`PopupMenuButton` default, `popup_menu.dart:47-49`). `MenuAnchor` has no default maximum (`menu_anchor.dart:3754`) | M3 `menus/specs`, baseline variant, read; source read |
-| Snackbar | No M3 number read. From medium, size to the text, one line, away from the edges. Flutter default is `fixed`, full width (`snack_bar.dart:425-426`): use `floating` with `width` 480 from 600 | M3 `snackbar/guidelines`, read; 480 choice |
+| Menu | 112–280 (framework default for the popup menu). A menu anchor has no default maximum | M3 `menus/specs`, baseline variant, read; framework source checked |
+| Snackbar | No M3 number read. From medium, size to the text, one line, away from the edges. The framework default is full width: use `floating` with `width` 480 from 600 | M3 `snackbar/guidelines`, read; 480 choice |
 | Inline banner | Same column as the content (at most 840) | choice |
 
 - In a scroll view, centre with padding, so the empty sides still scroll.
 - Set these limits once in the app theme (dialog, search bar), not on each call. A width that depends on the window (date range picker, bottom message) goes in one shared helper.
 - When the content column is capped, align the app bar's title and actions with it, and keep the bar's background across the window.
-- A theme-level dialog maximum also reaches Flutter's picker dialogs, which pass no constraints (`date_picker.dart:1815`). It also narrows the full-screen range calendar, which is a plain `Dialog` (`material_ui` 1.11.0): in the full-screen case, wrap the picker in a `DialogTheme` that drops the maximum. Test each picker with the theme applied, including compact and landscape.
+- A theme-level dialog maximum also reaches the framework's picker dialogs, which pass no constraints. It also narrows a full-screen range calendar that is a plain dialog: in the full-screen case, wrap the picker in a dialog theme that drops the maximum. Test each picker with the theme applied, including compact and landscape.
 - Test each capped element at 360, 700, 1280 and 1700 dp, and measure the rendered width.
 
 ## 2. Tokens and theme

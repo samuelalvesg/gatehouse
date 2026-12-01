@@ -35,6 +35,21 @@ echo "keep" > "$tmp/AGENTS.md"
 "$root/install.sh" "$tmp" >/dev/null
 [ "$(cat "$tmp/AGENTS.md")" = "keep" ] || { echo "install overwrote existing file"; fail=1; }
 
+# SPECIFICS.md belongs to the repository: a forced install keeps it and --check ignores it.
+spec_tmp="$(mktemp -d)"
+"$root/install.sh" "$spec_tmp" --profile code-repo >/dev/null
+spec_file="$(find -L "$spec_tmp/.claude/skills" -name SKILL.md -print -quit | xargs dirname)/SPECIFICS.md"
+echo "repo paths" > "$spec_file"
+"$root/install.sh" "$spec_tmp" --profile code-repo --force >/dev/null
+[ "$(cat "$spec_file")" = "repo paths" ] || { echo "forced install overwrote SPECIFICS.md"; fail=1; }
+"$root/install.sh" "$spec_tmp" --profile code-repo --check >/dev/null || { echo "--check reported SPECIFICS.md"; fail=1; }
+rm -rf "$spec_tmp"
+# A source that ships SPECIFICS.md must be refused.
+bad_src="$(mktemp -d)"; cp -a "$root/." "$bad_src/" 2>/dev/null || true
+echo "x" > "$bad_src/template/.agents/skills/grill-me/SPECIFICS.md"
+if "$bad_src/install.sh" "$(mktemp -d)" >/dev/null 2>&1; then echo "install accepted a SPECIFICS.md in template/"; fail=1; fi
+rm -rf "$bad_src"
+
 # Profiles: a fresh install must
 # pass --check, hold valid agents/skills/JSON, and --check must notice drift.
 for lf in "$root"/profiles/*/LAYERS; do

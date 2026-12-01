@@ -3,6 +3,8 @@ name: verify-delivery
 description: Runs this repository's delivery gate (build, lint, tests, migration checks) and reports PASS, FAIL or NOT RUN per command. Use before handing off to @qa-engineer or @reviewer, before marking a PR ready, and whenever someone asks whether it is green.
 ---
 
+> Before acting, read `.claude/skills/verify-delivery/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Verify delivery
 
 ## Procedure

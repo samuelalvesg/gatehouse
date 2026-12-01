@@ -14,6 +14,8 @@ metadata:
       - userId
 ---
 
+> Before acting, read `.claude/skills/offline-first-local-sync/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Offline-First Local Sync
 
 ## Rules

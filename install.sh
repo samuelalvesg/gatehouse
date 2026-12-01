@@ -10,8 +10,12 @@
 # --check copies nothing: it lists files that are missing or different in the
 # target (and agents/skills in the target that the profile does not know) and
 # exits 1 if there is any difference.
+#
+# SPECIFICS.md (in any skill folder) belongs to the repository: it is never
+# copied, overwritten or reported by --check. Sources must not contain it.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
+specifics="SPECIFICS.md"
 target=""; force=""; profile=""; check=""
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -45,6 +49,10 @@ else
   src="$here/template"
 fi
 
+if find "$src" -name "$specifics" | grep -q .; then
+  echo "$specifics must not be in template/ or profiles/: the repository owns it" >&2; exit 1
+fi
+
 if [ -n "$check" ]; then
   diffs=0
   cd "$src"
@@ -64,7 +72,7 @@ if [ -n "$check" ]; then
       while IFS= read -r p; do
         p="${p#"$target"/}"
         [ -e "$p" ] || [ -L "$p" ] || { echo "unknown  $p (in the repo, not in the profile)"; diffs=$((diffs+1)); }
-      done < <(find "$target/$d" \( -type f -o -type l \) -not -name SESSION_HANDOFF.md | sort)
+      done < <(find "$target/$d" \( -type f -o -type l \) -not -name SESSION_HANDOFF.md -not -name "$specifics" | sort)
     done
   fi
   echo "$diffs difference(s)"

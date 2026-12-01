@@ -3,6 +3,8 @@ name: api-change-review
 description: "Review of a change to a public or cross-team API (HTTP, gRPC, events, webhooks): compatibility, versioning, deprecation, delivery guarantees and limits at the boundary. Use when a change alters a request, response, event schema or webhook payload."
 ---
 
+> Before acting, read `.claude/skills/api-change-review/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # API change review
 
 Decide who is affected before reading the diff: mobile apps that cannot be updated, partners, other services, and webhook receivers.
@@ -20,6 +22,15 @@ Decide who is affected before reading the diff: mobile apps that cannot be updat
 - **V9 Errors.** Error codes are stable and documented. The message can change; the code cannot.
 - **V10 Contract tests.** The published schema or proto is checked against the implementation in the test suite, and a consumer test exists for each breaking-risk field. `NOT VERIFIED` if the suite cannot run in this review.
 - **V11 Documentation.** The contract change is written where consumers read it, with an example request and response.
+
+## Example
+
+Input (illustrative): the diff renames `customer_name` to `name` in the response of `GET /customers/{id}`.
+
+| ID | Check | Status | Severity | Evidence | Fix |
+|---|---|---|---|---|---|
+| V1 | Compatibility | FAIL | CRITICAL | `CustomerResponse.cs:12` (field renamed) | keep `customer_name` alongside `name`; deprecate it with a date |
+| V3 | Deprecation | FAIL | HIGH | no deprecation note in the contract | mark `customer_name` deprecated and name its replacement |
 
 ## Related skills
 

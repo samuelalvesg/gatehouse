@@ -3,6 +3,8 @@ name: backlog-triage
 description: Read a file-per-item backlog and report facts about it (open and done items, contradictions, empty bodies) without editing anything. Use before planning work from the backlog or when auditing its state.
 ---
 
+> Before acting, read `.claude/skills/backlog-triage/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Backlog triage
 
 Triage reads the backlog and reports. It leaves items, statuses and classifications unchanged, so the owner keeps every decision.

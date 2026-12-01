@@ -3,6 +3,8 @@ name: ux-desirability-utility
 description: Checks whether a feature is useful (it solves a real need) and desirable (it creates a positive emotional response and expresses the product's identity), before and after design. Use when a new feature, screen or brand change is proposed, or before a spec is written.
 ---
 
+> Before acting, read `.claude/skills/ux-desirability-utility/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Utility and desirability
 
 Two questions come before any visual work: does the product solve a real need (utility), and does the experience make people want to use it (desirability). Aesthetics serve the task: a desirable screen that hides the task fails heuristic 8 in `ui-ux-pillars`.
