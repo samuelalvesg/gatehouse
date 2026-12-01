@@ -157,3 +157,16 @@ Each merged bullet keeps the original section and tag. Trimmed or moved lines:
 - **Chosen rule (§2):** when a shared package's theme comes from another library, the package exposes its tokens through its own theme; the `ColorScheme` and `textTheme` rules apply to that exposed theme, not to the wrapped library. Source: project review of pillar_ui (project-review rule; NOT VERIFIED as a published standard).
 - **Reason:** the pillar_ui review found the bar scrolls and hides tabs past the fifth, and that the skill did not say whose theme a wrapping package exposes.
 - **Status:** applied as recommended (option A of the review).
+
+## 20. Changes from the dry run on bible_with_me and the SDK (2026-12-01)
+
+Each change answers one failure found by applying the skill to real files. The app-side failures themselves belong to their repositories and are not fixed here.
+
+- **§3 Text scale 200% (titles):** the dry run could not tell whether an app-bar title counts as truncated text. Reason: the rule now allows an ellipsis only when the full text appears elsewhere on the same screen; the 200% result stays NOT VERIFIED.
+- **§3 Shortcuts (Ctrl+letter and bare keys):** the rule covered digits only, so Ctrl+F on Web (bible_with_me) went unflagged. Reason: Ctrl+letter collisions and bare-key capture of text input are now named. Source is the dry run, not a published standard; NOT VERIFIED.
+- **§4 Busy controls keep their name:** the submit button lost its accessible name while a spinner replaced its label (bible_with_me). Reason: a busy control keeps its name; NOT VERIFIED until read on a device.
+- **§4 Disabled icon-only controls:** a disabled chevron had no reason shown (SDK). The rule for "say why it is disabled" was written for forms and did not fit icon controls. Reason: the reason may be a tooltip or nearby text, or the list edge if that makes it obvious; NOT VERIFIED.
+- **§5 Localization in published packages:** the rule did not say whether a published package may ship its own strings (the SDK does). Reason: allowed only when the caller can override them; a fixed language is a finding.
+- **§7 #6 Affordance of text buttons:** a text button used as a control had no affordance (SDK example). Reason: a visible affordance is required; NOT VERIFIED.
+
+Not changed: the Procedure step about asking questions when a user is available. The dry run was non-interactive, so that step was not tested and is not a gap in the rule.
