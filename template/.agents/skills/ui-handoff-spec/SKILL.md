@@ -9,6 +9,7 @@ A handoff is not done until its checks are written and each has a status. Develo
 
 ## Procedure
 
+0. **Choose the layout pattern first.** Decide whether the screen is a list with detail (master-detail), a settings page, or a single form, using `ui-ux-pillars` §1. For a list with detail, write the pane behaviour per window class (compact route, expanded list plus detail, extra-large supporting pane) before listing any component. A handoff without this decision is incomplete.
 1. **Map the components**: the layout widgets, the reusable components they use, and which of them already exist in the project (`reuse-before-create`).
 2. **Specify the tokens and theme** used by each component (see sections below). Name the token, not a literal value.
 3. **Specify every state and edge case** for each interactive element and each screen.
