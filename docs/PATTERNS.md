@@ -214,6 +214,11 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P202 | Design for the app window width, not the physical screen; three width classes (below 640, 641–1,007, 1,008 and above) | L151 | `ui-ux-pillars` §47 | adopted |
 | P203 | Responsive techniques: reposition, resize, reflow, show or hide metadata, rearchitect | L152 | `ui-ux-pillars` §47 | adopted |
 | P204 | On small windows show the minimum metadata; more detail on larger windows | L152 | `ui-ux-pillars` §47 | adopted |
+| P205 | One primary button per layout for the most important action | L157 | `ui-ux-pillars` §48 | adopted |
+| P206 | A button's accessible label starts with the same word as its visible label; icon-only buttons are labelled | L157 | `ui-ux-pillars` §48 | adopted |
+| P207 | FABs briefly disappear when people move between tabs | L157 | `ui-ux-pillars` §48 | adopted |
+| P208 | Progress indicators only for work longer than a second; shimmer for known-structure content | L158 | `ui-ux-pillars` §48 | adopted |
+| P209 | Do not switch the indicator type for the same activity; labels for screen readers are short and without a full stop | L158 | `ui-ux-pillars` §48 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 

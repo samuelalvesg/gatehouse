@@ -448,5 +448,11 @@ Choose the component by the priority of the message and by what the person must 
 - **Techniques.** Use reposition (stacked items go side by side on wider windows), resize (margins and element sizes), reflow (show or hide metadata and columns by width), and rearchitect (split or fork the app's structure for a form factor) (L152).
 - **Metadata.** On small windows show the minimum metadata (for example, an avatar); show more detail on larger windows (L152).
 
+## 48. Fluent 2 Android: buttons, progress and labels
+
+- **Buttons.** Use one primary button per layout, for the most important action. Give every button an accessible label whose first word matches the visible label; an icon-only button needs a label that says what it does. Use one active verb, and text labels on menu FABs. A FAB briefly disappears when people move between tabs (Fluent 2, L157).
+- **Progress.** Use an indicator only for work that takes more than a second. For content with a known structure that does not block the UI, use a shimmer placeholder. Prefer determinate progress. Do not switch the indicator type for the same activity. Add an animated label for screen readers, short and without a full stop (L158).
+- **Desktop references.** Title bar and app silhouette rules (Microsoft Learn, L154–L155) apply to Windows desktop and are not integrated into the mobile skill.
+
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).
