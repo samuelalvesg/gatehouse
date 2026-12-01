@@ -203,6 +203,9 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P191 | Widgets are adaptive, not fixed squares; they support the dark theme | L141, L142 | `ui-ux-pillars` §44 | adopted |
 | P192 | Widget configuration does not cancel the add when unfinished; an empty state is shown | L142 | `ui-ux-pillars` §44 | adopted |
 | P193 | Picture-in-picture hides the UI and keeps playback going; minimal UI; swipe down removes it | L143 | `ui-ux-pillars` §44 | adopted |
+| P194 | Primary navigation has five items or fewer on parent views; secondary items move to the top app bar | L145 | `ui-ux-pillars` §45 | adopted |
+| P195 | Cross-platform translation: sheets become full-screen dialogs or bottom sheets, alerts become system dialogs | L145 | `ui-ux-pillars` §45 | adopted |
+| P196 | Each platform keeps its own colour, type, icons and motion; a one-sheet style guide is the shared source | L145 | `ui-ux-pillars` §45 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 

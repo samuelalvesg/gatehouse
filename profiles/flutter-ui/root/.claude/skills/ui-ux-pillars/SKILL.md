@@ -427,5 +427,11 @@ Choose the component by the priority of the message and by what the person must 
 - **Configuration.** Ask for configuration at placement when the widget is empty without it; otherwise let people configure it later. Do not cancel adding the widget if the configuration is not completed; show an empty state (L142).
 - **Picture-in-picture.** Declare support. Hide the UI and keep playback running; disable seamless resizing for non-video content; use minimal UI; keep the source rectangle hint for a smooth transition; swipe down removes the window (L143).
 
+## 45. Glossary and translating between platforms (Android Material guidelines)
+
+- **Terms.** CTA is the primary action the person should take. Canonical layouts are reusable compositions for common sizes. A task is a sequence of activities on the back stack (L144).
+- **Translating a design.** Keep primary navigation at five items or fewer on parent views, and move secondary items (profile, settings) into the top app bar. Use a navigation drawer or a rail where the design has one. Turn iOS sheets into full-screen dialogs or bottom sheets, action sheets into bottom sheets, and alerts into system dialogs. Turn segmented controls into tabs. Do not use list indicators, and keep to the 8 dp grid (L145).
+- **Style.** Keep platform-specific colour, type, icons and motion: Roboto is the default system font, use Material icons, and keep Material motion with its ripple feedback. A one-sheet style guide can serve as the source for both platforms (L145).
+
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).
