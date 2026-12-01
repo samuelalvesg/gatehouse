@@ -96,3 +96,14 @@ Each item keeps its original wording, source tag and the reason it is condensed.
 - **Layout decision (restored):** the original prohibition on deciding by device type is back in SKILL.md §1: decide by the width the widget gets, never orientation or device type.
 - **Spinner (restored, not superseded):** the original rule "A spinner is for background work or small areas, and is not labelled" is back in `apple-hig.md` §22. Nothing supersedes it.
 - **Audit log corrections:** items 3, 4 and 5 of section 10 now point to the restored pane text in SKILL.md §1. Item 12 now states that the tag is recorded here and that the earlier "§9 note" never existed.
+
+## 12. Scope and overlap changes (this branch, from the cross-check against the original baseline)
+
+- **Notification copy (item 1):** scope tags added. Vanilla limits (L175) apply to web UI notifications; Android limits (L127) apply to system notifications. They do not transfer.
+- **Button positions (item 2):** scope tags added. Alert placement (HIG L75) applies to alerts; navigation-bar placement (Fluent L165) applies to the bar.
+- **Trigger overlap (item 3):** the description now limits the skill to reviewing existing UI. New UI goes through `frontend-design` and `flutter-design-system` first.
+- **Distinctiveness (item 4):** brand distinctiveness coexists with Material defaults through the seed, a curated type family in `textTheme`, and a `ThemeExtension`. Source: frontend-design plugin, design principles.
+- **Typography checks (item 5):** three review checks added (single accent word, all-caps labels, decorative labels). Source: frontend-design plugin, typography.
+- **Action naming (item 6):** action labels state what happens and keep one name through the flow. Source: frontend-design plugin, writing guidance; pt-BR uses `ux-copy-ptbr`.
+- **Figma (item 7):** NOT VERIFIED. No Figma variable or token rule is recorded, because the Figma skills are not readable on disk.
+- **Process routing (item 8):** new UI goes through `frontend-design` and `flutter-design-system` first; this skill reviews the result.

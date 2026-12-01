@@ -82,3 +82,7 @@ Load only when Android is in scope. Source tags (L..) are in `docs/LITERATURE.md
 - Grid [§37, L120]: "Write sizes in dp and text in sp, never in pixels."
 - Adaptive layout [§38, L121]: "Decide by window class width first, then height."
 - Safe areas [§41, L132]: "Honour display cutouts, edge-to-edge insets, edge displays, the software keyboard and the system bars."
+
+## Scope tag (this branch)
+
+- [Android / system notification] Content title up to 30 characters; content text up to 40 characters, not repeating the title (L127). Android system notifications only; web UI notification copy is in vanilla-web.md.

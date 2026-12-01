@@ -56,3 +56,7 @@ Web only. Load for web UI review. Values are the web framework's, not mobile rul
 - Code blocks. Wrap long code only on purpose (L181). Web-only, not integrated further.
 - Code: inline code in `code`; blocks in `pre` with at most two per snippet.
 - Notifications: the primary action matches the title; cancel is the secondary action [§50, L175].
+
+## Scope tag (this branch)
+
+- [Web / Vanilla] Notification copy: title a verb phrase with no punctuation; 3–6 words per line; at most three lines (L175). Web UI notifications only; Android system notifications are in material-android.md.

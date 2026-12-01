@@ -53,3 +53,7 @@ Reference only: not applied to mobile screens. Load when a desktop or cross-plat
 
 - Progress, iOS [§49, L166]: "Indicators only for work longer than a second; for long processes, use a determinate bar."
 - Tooltip [§49, L171]: "Plain text, non-essential, to teach or explain. Limit it to the essentials; no end punctuation unless it is a full sentence."
+
+## Scope tag (this branch)
+
+- [Fluent iOS / navigation bar] Back top left, Done or Save top right (L165). Applies to the navigation bar only, not to alerts (apple-hig.md, [iOS / alert]).

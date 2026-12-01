@@ -1,6 +1,6 @@
 ---
 name: ui-ux-pillars
-description: UI/UX review checklist for Flutter shared components and screens, grounded in Material 3 adaptive guidance, WCAG 2.2, Nielsen's 10 usability heuristics and mobile-first performance. Use when reviewing or building navigation shells, themes, tokens, states, error and empty states, or when asked to review a UI against references.
+description: UI/UX review checklist for Flutter shared components and screens, grounded in Material 3 adaptive guidance, WCAG 2.2, Nielsen's 10 usability heuristics and mobile-first performance. Use when reviewing an existing Flutter screen or shared component, its states, navigation shell, tokens or copy against these references. For new UI, route through `frontend-design` (visual direction) and `flutter-design-system` (code) first.
 ---
 
 > Before acting, read `SPECIFICS.md` in this skill's folder if it exists. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
@@ -16,6 +16,8 @@ Platform detail lives in references, loaded when that platform is in scope:
 - `references/vanilla-web.md`: web framework rules. Web only.
 
 ## Procedure
+
+This skill reviews existing UI. Create new UI through `frontend-design` (visual direction) and `flutter-design-system` (code) first, then review the result here.
 
 1. **Scope:** the screen or shared component, and its states (default, loading, empty, error).
 2. **Reference list:** when a user is available, ask one question per flow before showing findings. Offer "No problem" and "Not used recently". Ask width and severity (1 annoys, 2 slows, 3 blocks) per reported problem.
@@ -85,6 +87,8 @@ Platform detail lives in references, loaded when that platform is in scope:
 - Type scale from `textTheme`. A font downloaded at runtime is a recorded decision (offline, privacy).
 - Spacing from a 4/8 scale constant, not literals.
 - Consistency (Nielsen 4): the same control, label and token for the same job on every screen.
+- Typography review checks [frontend-design, typography anti-patterns]: no single accent word in a headline; no all-caps labels; no decorative label above content unless the content is a real sequence.
+- Figma alignment: `NOT VERIFIED`. The Figma skills are not readable on disk; no Figma variable or token rule is recorded yet.
 
 ## 3. Accessibility
 
@@ -165,6 +169,8 @@ Choose by the priority of the message and the next action. One design system per
 - One filled button or one FAB for the main action; move low-priority actions into a menu or icon buttons.
 - A card holds one topic; use spacing or dividers when a card adds nothing.
 - Pick one of each choice control per screen and keep its meaning the same everywhere.
+- Brand distinctiveness coexists with Material defaults [frontend-design, design principles]: derive `ColorScheme.fromSeed` from the brand seed; choose curated font families and set them in `textTheme`; put brand-only tokens in a `ThemeExtension`. Material supplies structure and roles; the brand supplies the seed, the type and the extra tokens.
+- Action labels state what happens ("Save changes", not "Submit") and keep the same name through the flow (a "Publish" button leads to a "Published" message) [frontend-design, writing]. For pt-BR text use `ux-copy-ptbr`.
 
 **Pending decision:** segmented control for in-view choices, tabs for navigation, select on narrow screens. The Android translation rule in `references/material-android.md` ("turn segmented controls into tabs") conflicts with this and waits for confirmation.
 
@@ -172,6 +178,10 @@ Choose by the priority of the message and the next action. One design system per
 
 - `[iOS / HIG]` Back top left, Done or Save top right; default button on the trailing side in alerts; Dynamic Type; badges only for unread counts; permission requested in context.
 - `[Android / M3]` navigation bar 3 to 5 destinations; rail on large screens; predictive back with an 8 dp margin; edge-to-edge with insets; passkeys as the default sign-in; text in sp.
+- `[iOS / alert]` Cancel on the leading side and the default button on the trailing side (HIG, L75). Alerts only.
+- `[Fluent iOS / navigation bar]` Back top left, Done or Save top right (L165). The navigation bar only, not alerts.
+- `[Web / Vanilla]` notification copy: title a verb phrase, 3–6 words per line (L175). Web UI notifications only.
+- `[Android / system notification]` content title up to 30 characters; content text up to 40 characters (L127). Android system notifications only; not web UI copy.
 - `[Fluent 2]` (reference, not applied on mobile) spacing in 4 px steps; breakpoints in `fluent-canonical.md`.
 
 ## Supplementary rules (restored from the audit)

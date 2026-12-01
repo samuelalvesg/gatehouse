@@ -301,3 +301,7 @@ Load only when iOS, iPadOS, macOS, visionOS or watchOS is in scope. Source tags 
 - Refresh [§22, L83]: "Offer a pull-to-refresh control, and also update the data automatically; people should not have to start every update."
 - Defer permissions [§24, L89]: "Ask for a permission when the feature that needs it is in use, with the reason shown in that context."
 - Gender [§29, L99]: "If the product must know a person's gender, offer inclusive options and say why."
+
+## Scope tag (this branch)
+
+- [iOS / alert] Default button on the trailing side and Cancel on the leading side (HIG, L75). Applies to alerts only; the navigation bar rule is in fluent-canonical.md.
