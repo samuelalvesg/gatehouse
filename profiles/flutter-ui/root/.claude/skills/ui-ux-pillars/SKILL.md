@@ -242,5 +242,127 @@ Choose the component by the priority of the message and by what the person must 
 - **Disclosure.** Hide details until they matter; put the most used controls at the top, always visible, and advanced options collapsed by default. A disclosure control must say its state (collapsed or expanded) (HIG, L71).
 - **Popovers.** Only for a small amount of information or a few related tasks, because the popover disappears after use. Point the arrow at the element that opened it. Do not use a popover to show a warning: use an alert. Do not use popovers in compact layouts; the system adapts them to the size class (HIG, L72).
 
+## 19. Buttons, alerts, sheets and toggles (HIG)
+
+- **Buttons.** Offer a set of choices with buttons of the same size; highlight the preferred one with a more prominent style. Give the primary role to the most likely non-destructive choice, which answers Return. Never give the primary role to a destructive action. Use a loading indicator inside the button for feedback (HIG, L74).
+- **Alerts.** The title says what happened, its context and why, in one or two lines; avoid "Error" or a code alone. Add informative text only when it adds value. Button titles name the action ("Delete", "Erase"), not "OK". Put the default button on the trailing side and Cancel on the leading side. Use the destructive style only for an action the person did not deliberately choose (HIG, L75).
+- **Sheets.** Show one sheet at a time from the main interface: close the first before opening the next. Use a non-modal sheet for supplementary controls that affect the main task. Offer a way to dismiss that does not depend only on a Done button. On iPhone, the large detent is the default; a medium detent lets content be shown in stages (HIG, L76).
+- **Toggles.** Two opposing states; use a checkbox when the settings form a hierarchy, and radio buttons for more than two mutually exclusive options. Label a group whose relationship is unclear. When an icon already says what the button does, do not add a text label (HIG, L77).
+
+## 20. Tab bars, search, feedback and layout adaptation (HIG)
+
+- **Tab bars.** Prefer a tab bar for the sections people use most. A badge only for critical information, because badges lose meaning when overused. If people can choose their own tabs, the default is five or fewer, so compact and regular layouts match (HIG, L78).
+- **Search.** Default to a broader scope and let people narrow it. Tokens filter by a term or attribute; pair them with search suggestions so people learn they exist. Search can live in a tab, in a bottom toolbar or in the top toolbar, depending on space (HIG, L79).
+- **Feedback.** Confirm a completion only for significant actions; people expect success and need to hear about failure. When a command cannot run, say why (HIG, L80).
+- **Adaptation.** Support Dynamic Type: stack adjacent views vertically at large sizes, let rows grow, and never crop text. Use a scroll edge effect rather than a solid background under controls. Resize for window sizes and orientation changes (HIG, L81).
+
+## 21. Size classes, safe areas and grids (HIG layout, full page)
+
+- **Size classes.** Choose the layout by the space available (compact or regular, per axis), not by device type or orientation. Check every combination, including resized windows. Keep the same functionality at every size; only the visible amount changes. Larger space may switch a tab bar to a sidebar. Keep the device idiom recognisable (HIG, L82).
+- **Safe areas and guides.** Respect the safe area so that the status bar, toolbars, tab bars and hardware features (such as the Dynamic Island) never cover content. Use the standard margins and text-width guides (HIG, L82).
+- **Windows (macOS).** Keep controls and critical information away from the bottom edge, because people move windows partly off screen (HIG, L82).
+- **Grids (tvOS).** Use the standard grids: unfocused content width 860 pt, horizontal spacing 40 pt, minimum vertical spacing 100 pt. Keep spacing consistent, and extra space above titled rows. Keep partly hidden content symmetrical on both sides (HIG, L82).
+- **Windows and volumes (visionOS).** Support resizing and keep content centred at large sizes. Set minimum and maximum sizes when needed. Use 3D content sparingly in a window. Show supplementary content in an adjacent window, not in an ornament (HIG, L82).
+- **watchOS.** No more than three glyph buttons, or two text buttons, in a row (HIG, L82).
+
+## 22. Progress, text fields, pickers and lists (HIG)
+
+- **Progress.** Switch from indeterminate to determinate as soon as the duration is known. Never switch between the spinner and the bar. Describe the task accurately and briefly; avoid "loading" or "authenticating". Show the indicator in one consistent place. A spinner is for background work or small areas, and is not labelled (HIG, L83).
+- **Refresh.** Offer a pull-to-refresh control, and also update the data automatically; people should not have to start every update (HIG, L83).
+- **Text fields.** Choose the clipping behaviour on purpose: clip, wrap or truncate. Show the keyboard type that matches the input. Offer a clear button for quick clearing. Use the leading end for the field's purpose and the trailing end for extra features. Prefer a list of options to typed text where possible (HIG, L84).
+- **Pickers.** Use a compact date picker when space is tight, a graphical or inline one when people browse dates or pick ranges. Use a picker for medium-to-long lists, and a button that opens the list for longer ones (HIG, L85).
+- **Lists and tables.** Limit the rows in short watch lists and show the most relevant items first. Keep detail views short when people move between them with page navigation. On macOS, sort by a clicked column, and let people resize columns (HIG, L86).
+
+## 23. Notification content, actions and badges (HIG, rest of page)
+
+- **Content.** Do not put the app name or icon in the notification body; the system shows the app icon. A sound supports a notification but is never the only signal, because people may not hear it (HIG, L87).
+- **Actions.** Use a short title-case term for each action, with no app name. Do not offer an action that only opens the app. Prefer non-destructive actions, and give each action a simple interface icon (HIG, L87).
+- **Badges.** Use a badge only for the count of unread notifications, never for other numbers such as scores or prices. Badging must not be the only way to show important information, because people can turn it off. Update the badge as soon as the notifications are read (HIG, L87).
+- **Watch.** A short look is brief and discreet: no sensitive text in the title, and never the only channel for critical information. A long look keeps the system structure and offers up to four custom actions. The first non-destructive action is the default for a double tap (HIG, L87).
+
+## 24. Cross-platform rules from the visionOS and games pages (HIG)
+
+- **Perceivability.** Do not rely on colour alone for an important detail; give text alternatives to audio or video (subtitles). Let people customise text size, control mapping and motion intensity (HIG, L88, L89).
+- **Defer permissions.** Ask for a permission when the feature that needs it is in use, with the reason shown in that context (HIG, L89).
+- **Touch targets.** Buttons keep a minimum size; the HIG gives 44x44 pt as the iOS default and 28x28 pt as the minimum for games (HIG, L89).
+- **Comfort and safety.** Keep content in the field of view, avoid jarring motion and warn about unsafe use where the device demands it (visionOS) (HIG, L88).
+
+## 25. Inputs: focus, Action button, Apple Pencil (HIG)
+
+- **Focus.** Focus shows the item an input will act on; focusing an item selects it only when that does not switch the view. Use a focus ring for text and search fields, and a highlight for list and collection rows. If the focused item disappears during discrete directional input, move focus to a nearby item; otherwise hide the indicator. Keep the system's keyboard focus order and groups (HIG, L90).
+- **Action button.** Labels are title case, start with a verb, use present tense, drop articles and prepositions, and stay at three words at most ("Start Race"). Let the system teach the setup; do not repeat its guidance. Offer few secondary functions, and make later presses continue the first one (HIG, L91).
+- **Apple Pencil.** A mark starts the moment the pencil touches the screen, with no button or mode first. Respond to pressure, tilt and orientation with simple, continuous changes. Avoid hover that acts; use hover only as a preview. Double tap and squeeze must not run destructive actions. Keep Scribble available wherever text entry is natural, do not autoscroll or resize a field while the person writes, and give enough space to write (HIG, L92).
+- **Pointing devices.** Not yet read in full (23,290 characters); no rule is recorded from them.
+
+## 26. Pointing devices (HIG)
+
+- **Consistency.** People expect the same gestures everywhere. A modifier key (for example, Option while dragging) must give the same result with a touch and with a pointer (HIG, L93).
+- **Pointer effects.** Prefer the system effects (highlight, lift, hover) for elements that behave like standard ones. Do not create decorative pointer effects. Keep custom pointer shapes simple. Do not show instructional text with the pointer (HIG, L93).
+- **Hit regions.** Add about 12 pt of padding around elements with a bezel and about 24 pt around elements without one. Make the hit regions of adjacent bar buttons contiguous (HIG, L93).
+- **Hidden controls.** Reveal a hidden control on touch only when it is essential, and hide it again after use or after a few seconds. Do not keep hidden controls visible just for touch. A tap on a hidden control's area reveals it without activating it (HIG, L93).
+- **Pointer hiding.** Hide the pointer while a trackpad gesture is in progress; it returns when the person moves it (HIG, L93).
+
+## 27. Dark mode and branding (HIG)
+
+- **Appearance.** Follow the system appearance; do not add an app-only appearance setting, which makes people think the app ignores their choice. Check both modes. Use semantic colours that adapt, and system label colours for text. Contrast at least 4.5:1; aim for 7:1 for custom small text. Soften large white backgrounds in images so they do not glow in dark mode (HIG, L96).
+- **Icons and images.** Use symbols that adapt to the mode, and separate light and dark assets when one asset does not work in both (HIG, L96).
+- **Branding.** Apply the accent colour sparingly, for primary actions and status (for example, an unread badge). Keep system fonts for body text and captions. Use familiar components and keep their size, placement and behaviour. Branding must not take space from content. Apple trademarks do not appear in the app name or images (HIG, L97).
+
+## 28. Right-to-left layouts (HIG)
+
+- **Mirroring.** Use standard components and layouts so they flip by themselves. Flip progress and slider controls, and reverse the order of numerals that show progress or counting; never flip the digits themselves. Keep the direction of a control that means a real direction ("to the right") (HIG, L98).
+- **Text.** Align one- and two-line text to the reading direction; align a paragraph to its own language. Use the same alignment for all items in a list (HIG, L98).
+- **Icons and images.** Flip interface icons that show text direction or forward motion. Do not flip photographs, artwork, logos, or universal signs such as the checkmark. Increase Arabic or Hebrew text by about 2 pt next to uppercase Latin text so it does not look small (HIG, L98).
+
+## 29. Inclusion and plain language (HIG)
+
+- **Copy.** Use plain, direct words; define any technical term the first time, or avoid it. Replace colloquial expressions, which do not translate. Use "we" and "our" for the product or company only, not as a personal tone (HIG, L99).
+- **Gender.** Avoid gendered wording and gendered avatars; give people tools to customise them. If the product must know a person's gender, offer inclusive options and say why. Use gender-neutral symbols (for example, person.crop.circle) for generic people (HIG, L99).
+- **Security questions.** Do not ask questions that depend on one culture or experience (for example, "first car"). Use universal prompts instead (HIG, L99).
+- **Stereotypes and examples.** Show a range of people and places; avoid stereotyped roles and high-affluence settings where they do not fit (HIG, L99).
+- **Accessibility as a range.** Disabilities are a spectrum, and anyone can have temporary or situational ones. Do not assume a disability stops someone from using the app. Put accomplishments before a disability in any description of a person (HIG, L99).
+- **Languages.** Prepare for other languages and regions before translating. Check that colours carry the same meaning in each locale (HIG, L99).
+
+## 30. Sensors and nearby devices (HIG)
+
+- **Motion data.** Collect motion data only when it gives the person a tangible benefit, never just to have it. Explain why in the copy that the system shows in the permission request (HIG, L100).
+- **Nearby interactions.** They need a permission, use random identifiers that last only for the session, and must never be the only way to finish a task. Keep the device in portrait for accurate distance and direction (HIG, L100).
+- **Feedback.** Mix visual, audible and haptic feedback to suit the context: visual when the person looks at the screen, audible and haptic when they look at the room (HIG, L100).
+
+## 31. Images and resolution (HIG)
+
+- **Scale.** Deliver bitmap images at each scale factor the platform uses (iOS: @2x and @3x; iPadOS: @2x; tvOS and macOS: @1x and @2x). Design at the lowest resolution and scale up. Prefer resizable vector shapes, with control points on whole values (HIG, L102).
+- **Formats.** Use de-interlaced PNG for bitmap art, an 8-bit palette for PNG that does not need full colour, and optimised JPEG for photos (HIG, L102).
+- **Safe zone.** Keep essential content inside the safe zone of an image that is cropped or scaled, such as a focused layered image (HIG, L102).
+
+## 32. Symbols and icon states (HIG)
+
+- **Variants.** Use the variant that shows the state: a slash for unavailable, fill for selected, enclosed shapes for small sizes. The view decides the default (outline or fill) (HIG, L103).
+- **Colour.** Use variable colour to show change, not depth; use hierarchical rendering for depth. Check the rendering mode in each context for legibility (HIG, L103).
+- **Animation.** Animate a symbol only when it says something; too many animations distract. Symbols that depict Apple products cannot be customised (HIG, L103).
+- **Labels.** Give each custom symbol an accessibility label, so that screen readers describe it (HIG, L103).
+
+## 33. System surfaces: shortcuts, snippets and controls (HIG)
+
+- **Shortcuts.** Offer shortcuts for the most common and important tasks, in order of importance. Use short, memorable activation phrases. Ask only for missing information, and offer a likely default. Put all critical information in the full dialogue text, because audio-only devices read it out (HIG, L106, L107).
+- **Snippets.** Keep the view short (no taller than 400 pt), legible in both appearances, and deep-link to the app for detail (HIG, L106).
+- **Controls.** Offer a control only for an action that saves a visit to the app. Update it when its state changes. Give a toggle a symbol for both states. Redact the title and value on a locked device when they are sensitive, and require authentication for actions that affect security (HIG, L108).
+
+## 34. Widgets (HIG)
+
+- **Content.** Choose one simple idea tied to the app's main purpose, with dynamic and timely content. Show only what relates to the widget's purpose; do not replicate the app icon or mirror the widget inside the app (HIG, L109).
+- **Freshness.** Let the system refresh dates and times. Show when the data was last updated if people check more often than it refreshes. Use animation of up to two seconds for updated data (HIG, L109).
+- **Layout.** Standard margin of 16 pt (11 pt only for grouped content). Text at 11 pt or larger; never rasterise text, so that it scales and VoiceOver can read it. Use the system Dynamic Type range from Large to AX5 (HIG, L109).
+- **Interaction.** Deep-link to the exact content or action. Keep the targets few and large enough; an inline accessory has one target. Avoid app-like layouts inside a widget (HIG, L109).
+- **Appearance.** Use full-colour images only for media, and keep semantic colours so that light, dark, tinted and clear appearances all stay legible. Describe the widget with a verb-first sentence and one description for all sizes (HIG, L109).
+
+## 35. Live Activities (HIG)
+
+- **When.** Only for tasks and events with a clear start and end, lasting a few hours at most. Show only information related to that task. Update only when the content changes; alert only for updates that need attention (HIG, L110).
+- **Ending.** End the Live Activity as soon as the task or event ends. A custom dismissal time of 15 to 30 minutes is usually enough (HIG, L110).
+- **Privacy.** Show an innocuous summary on the Lock Screen and Always-On display; the person taps for the sensitive detail (HIG, L110).
+- **Interaction.** Use one interactive element at most, for essential and temporary actions (pause or resume playback). Give people a control in the app to turn a Live Activity off, and offer an App Shortcut that starts it (HIG, L110).
+- **Layout.** Fit the compact and minimal views into a 28 pt circle, using abbreviations or graphics. Use a 14 pt standard margin on the Lock Screen. Verify contrast in Night Mode. Do not copy the notification layout (HIG, L110).
+
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).

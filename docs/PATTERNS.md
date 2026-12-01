@@ -94,6 +94,72 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P82 | An image view only displays; a tappable image is a button; icons are symbols | L70 | `ui-ux-pillars` §17 | adopted |
 | P83 | Disclosure hides advanced options by default and states its collapsed or expanded state | L71 | `ui-ux-pillars` §18 | adopted |
 | P84 | Popovers hold a few related tasks; a warning uses an alert; no popovers in compact layouts | L72 | `ui-ux-pillars` §18 | adopted |
+| P85 | The primary role goes to the likely non-destructive choice, never to a destructive action | L74 | `ui-ux-pillars` §19 | adopted |
+| P86 | Alert titles say what happened and why; button titles name the action, not "OK" | L75 | `ui-ux-pillars` §19 | adopted |
+| P87 | Destructive style only for actions the person did not deliberately choose | L75 | `ui-ux-pillars` §19 | adopted |
+| P88 | One sheet at a time; a sheet offers a dismissal path that does not rely only on Done | L76 | `ui-ux-pillars` §19 | adopted |
+| P89 | Checkbox for hierarchical settings; radio buttons for more than two exclusive options | L77 | `ui-ux-pillars` §19 | adopted |
+| P90 | Badges only for critical information; a user-customised tab bar defaults to five or fewer | L78 | `ui-ux-pillars` §20 | adopted |
+| P91 | Search starts with a broad scope; tokens are paired with suggestions | L79 | `ui-ux-pillars` §20 | adopted |
+| P92 | Confirm only significant completions; always say why a command cannot run | L80 | `ui-ux-pillars` §20 | adopted |
+| P93 | Support Dynamic Type by stacking views and growing rows; never crop text | L81 | `ui-ux-pillars` §20 | adopted |
+| P94 | Layout follows the space available (size class), not the device type or orientation; the same functionality at every size | L82 | `ui-ux-pillars` §21 | adopted |
+| P95 | Respect the safe area; no controls or critical information at the bottom edge of a macOS window | L82 | `ui-ux-pillars` §21 | adopted |
+| P96 | Supplementary content goes in an adjacent window or panel, not in a control overlay | L82 | `ui-ux-pillars` §21 | adopted |
+| P97 | Button limits in small layouts: at most three glyph buttons or two text buttons in a row | L82 | `ui-ux-pillars` §21 | adopted |
+| P98 | Switch from indeterminate to determinate once the duration is known; never switch between spinner and bar | L83 | `ui-ux-pillars` §22 | adopted |
+| P99 | Avoid vague progress text such as "loading"; a spinner is not labelled | L83 | `ui-ux-pillars` §22 | adopted |
+| P100 | Refresh controls complement automatic updates; people do not start every update | L83 | `ui-ux-pillars` §22 | adopted |
+| P101 | Text fields choose clipping on purpose; the keyboard type matches the input | L84 | `ui-ux-pillars` §22 | adopted |
+| P102 | Compact date picker when space is tight; a list of options is preferred to typed text where possible | L84, L85 | `ui-ux-pillars` §22 | adopted |
+| P103 | Short lists limit their rows; detail views stay short when people move between them | L86 | `ui-ux-pillars` §22 | adopted |
+| P104 | Notification bodies do not repeat the app name or icon; sound is never the only signal | L87 | `ui-ux-pillars` §23 | adopted |
+| P105 | Notification actions are short title-case terms, never only "open the app", and non-destructive when possible | L87 | `ui-ux-pillars` §23 | adopted |
+| P106 | Badges show only unread counts; badging is never the only way to show important information | L87 | `ui-ux-pillars` §23 | adopted |
+| P107 | Critical information is never only in a short look or a badge | L87 | `ui-ux-pillars` §23 | adopted |
+| P108 | Information is never carried by colour alone; audio and video get text alternatives; people customise text size and motion | L88, L89 | `ui-ux-pillars` §24 | adopted |
+| P109 | Permissions are requested when the feature needs them, with the reason shown in that context | L89 | `ui-ux-pillars` §24 | adopted |
+| P110 | Touch targets keep a platform minimum; the game guidance gives 44x44 pt as the iOS default | L89 | `ui-ux-pillars` §24 | adopted |
+| P111 | Focus ring for text fields, highlight for list rows; hide the focus indicator when the focused item disappears | L90 | `ui-ux-pillars` §25 | adopted |
+| P112 | Action labels: title-case verb, present tense, no articles, three words at most | L91 | `ui-ux-pillars` §25 | adopted |
+| P113 | Apple Pencil marks on touch with no mode; hover previews only, never hover actions | L92 | `ui-ux-pillars` §25 | adopted |
+| P114 | Double tap and squeeze never run destructive actions | L92 | `ui-ux-pillars` §25 | adopted |
+| P115 | A modifier key gives the same result with touch and pointer | L93 | `ui-ux-pillars` §26 | adopted |
+| P116 | Pointer effects are the system ones for standard elements; no decorative pointer effects or instructional pointer text | L93 | `ui-ux-pillars` §26 | adopted |
+| P117 | Hit regions add about 12 pt (bezel) or 24 pt (no bezel) of padding | L93 | `ui-ux-pillars` §26 | adopted |
+| P118 | No app-only appearance setting; the app follows the system light or dark mode | L96 | `ui-ux-pillars` §27 | adopted |
+| P119 | Text contrast at least 4.5:1, and 7:1 for custom small text | L96 | `ui-ux-pillars` §27 | adopted |
+| P120 | Accent colour used sparingly, for primary actions and status | L97 | `ui-ux-pillars` §27 | adopted |
+| P121 | Branding never takes space from content; no Apple trademarks in the app name | L97 | `ui-ux-pillars` §27 | adopted |
+| P122 | Use standard components so they mirror in right-to-left; flip progress controls and reverse progress numerals, never the digits | L98 | `ui-ux-pillars` §28 | adopted |
+| P123 | Flip icons that show text direction or forward motion; never flip photos, logos or universal signs | L98 | `ui-ux-pillars` §28 | adopted |
+| P124 | Align text to its reading direction; one alignment for all list items | L98 | `ui-ux-pillars` §28 | adopted |
+| P125 | Plain words; technical terms defined or avoided; "we" refers to the product only | L99 | `ui-ux-pillars` §29 | adopted |
+| P126 | No gendered wording or avatars; inclusive options when gender must be known | L99 | `ui-ux-pillars` §29 | adopted |
+| P127 | Security questions use universal prompts, not culture-specific ones | L99 | `ui-ux-pillars` §29 | adopted |
+| P128 | Internationalise before translating; colour meanings are checked per locale | L99 | `ui-ux-pillars` §29 | adopted |
+| P129 | Motion and nearby data are collected only for a tangible benefit, with the reason in the permission copy | L100 | `ui-ux-pillars` §30 | adopted |
+| P130 | A nearby interaction is never the only way to finish a task | L100 | `ui-ux-pillars` §30 | adopted |
+| P131 | Bitmap images are delivered at each scale factor the platform uses; vectors are preferred where possible | L102 | `ui-ux-pillars` §31 | adopted |
+| P132 | Essential content stays in the safe zone of a cropped or scaled image | L102 | `ui-ux-pillars` §31 | adopted |
+| P133 | An icon's variant shows its state: slash for unavailable, fill for selected | L103 | `ui-ux-pillars` §32 | adopted |
+| P134 | Variable colour shows change, not depth; check the rendering mode in each context | L103 | `ui-ux-pillars` §32 | adopted |
+| P135 | Custom icons carry an accessibility label; animations only when they say something | L103 | `ui-ux-pillars` §32 | adopted |
+| P136 | Shortcuts cover the most common tasks in order of importance; critical information is in the spoken text too | L107 | `ui-ux-pillars` §33 | adopted |
+| P137 | Snippets stay under 400 pt and deep-link to the app for detail | L106 | `ui-ux-pillars` §33 | adopted |
+| P138 | Controls update when their state changes; sensitive title and value are hidden on a locked device | L108 | `ui-ux-pillars` §33 | adopted |
+| P139 | Actions that affect security require authentication, including when started from a control | L108 | `ui-ux-pillars` §33 | adopted |
+| P140 | A widget shows one simple idea tied to the app's main purpose, with dynamic content | L109 | `ui-ux-pillars` §34 | adopted |
+| P141 | Text in a widget is 11 pt or larger and never rasterised | L109 | `ui-ux-pillars` §34 | adopted |
+| P142 | Widget margins are 16 pt (11 pt for grouped content) | L109 | `ui-ux-pillars` §34 | adopted |
+| P143 | A widget interaction deep-links to the exact content; few large targets | L109 | `ui-ux-pillars` §34 | adopted |
+| P144 | Full-colour images in widgets only for media content | L109 | `ui-ux-pillars` §34 | adopted |
+| P145 | Show when a widget's data was last updated if people check it more often than it refreshes | L109 | `ui-ux-pillars` §34 | adopted |
+| P146 | Live Activities only for tasks with a clear start and end; end them when the task ends | L110 | `ui-ux-pillars` §35 | adopted |
+| P147 | Lock Screen and Always-On views show an innocuous summary of sensitive data | L110 | `ui-ux-pillars` §35 | adopted |
+| P148 | At most one interactive element in a Live Activity; the app offers a control to turn it off | L110 | `ui-ux-pillars` §35 | adopted |
+| P149 | Compact and minimal views fit a 28 pt circle; abbreviations or graphics replace long text | L110 | `ui-ux-pillars` §35 | adopted |
+| P150 | Live Activities are updated only when the content changes; alerts only for updates that need attention | L110 | `ui-ux-pillars` §35 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 
