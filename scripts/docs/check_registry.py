@@ -4,7 +4,8 @@
 Only the table before the first "## " heading is checked; later tables (such as the pending list) are notes.
 
 Errors (exit 1): duplicate IDs; a pattern cites a literature ID that does not exist;
-a pattern status outside the allowed set; a literature row without a link.
+a pattern status outside the allowed set; a literature row without a link, unless its status is
+explicitly NOT VERIFIED (a pending source, not a claim).
 Warnings (exit 0): a literature item no pattern cites.
 """
 
@@ -15,7 +16,7 @@ import sys
 from pathlib import Path
 
 STATUSES = {"adopted", "partial", "proposed", "internal"}
-ROW = re.compile(r"^\|\s*([LP]\d{2})\s*\|(.*)\|\s*$", re.M)
+ROW = re.compile(r"^\|\s*([LP]\d{2,})\s*\|(.*)\|\s*$", re.M)
 
 
 def rows(path: Path) -> dict[str, list[str]]:
@@ -34,14 +35,15 @@ def main(root: Path = Path(".")) -> int:
     pat = rows(root / "docs" / "PATTERNS.md")
     errors, warnings = [], []
     for pid, cells in lit.items():
-        if not re.search(r"https?://|\(book\)|\(paper\)", cells[1] if len(cells) > 1 else ""):
+        pending = bool(cells) and "NOT VERIFIED" in cells[-1]
+        if not pending and not re.search(r"https?://|\(book\)|\(paper\)", cells[1] if len(cells) > 1 else ""):
             errors.append(f"{pid}: no link or reference")
     cited: set[str] = set()
     for pid, cells in pat.items():
         if len(cells) < 4:
             errors.append(f"{pid}: row has too few columns")
             continue
-        refs = set(re.findall(r"\bL\d{2}\b", cells[1]))
+        refs = set(re.findall(r"\bL\d{2,}\b", cells[1]))
         for ref in refs:
             if ref not in lit:
                 errors.append(f"{pid}: cites {ref}, which is not in LITERATURE.md")
