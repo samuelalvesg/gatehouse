@@ -3,6 +3,8 @@ name: flutter-design-system
 description: "Enforces Flutter design-system rules: ThemeData and ColorScheme token inheritance, responsive widget architecture, motion with reduced-motion support, and accessible semantics. Use when building or styling Flutter widgets, screens, and design tokens."
 ---
 
+> Before acting, read `.claude/skills/flutter-design-system/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+
 # Flutter design system
 
 ## Rules
