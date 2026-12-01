@@ -457,5 +457,17 @@ Choose the component by the priority of the message and by what the person must 
 - **Shimmer.** A skeleton reflects only the consistent structure of the content (for example avatar, title and subtitle). Do not use it for long loads: a long shimmer makes people think something is broken (L161).
 - **Desktop references.** Title bar and app silhouette rules (Microsoft Learn, L154–L155) apply to Windows desktop and are not integrated into the mobile skill.
 
+## 49. Fluent 2 iOS components and Microsoft content spacing
+
+- **Navigation bar.** Shows the title and actions for the current screen; Back goes top left, Done or Save top right. For complex hierarchies, a segmented control in the bar flattens them. Give white text on gradient backgrounds enough contrast (Fluent 2 iOS, L162).
+- **Segmented control.** One option selected at a time, for changing views within one context, not for actions or navigation (use buttons or the tab bar). Five segments at most on a phone; concise labels; do not mix text and icon segments (L163).
+- **Text field.** Short free-form input. Validate per character, when the field loses focus, or on Return. Placeholder text is a hint, never required information, and has no full stop. Helper text states the format (for example "MM/DD/YYYY"). For long input, use a text view (L164).
+- **Button.** Use one primary button per layout; a Back, Done or Save button follows the native position (L165).
+- **Progress and loading.** Indicators only for work longer than a second; for long processes, use a determinate bar. Keep the indicator in one consistent place. A shimmer does not animate when Reduce Motion is on (L166, L167, L168, L169).
+- **HUD.** Modal by default and centred; for quick, user-started tasks such as saving or downloading (L170).
+- **Tooltip.** Plain text, non-essential, to teach or explain. Limit it to the essentials; no end punctuation unless it is a full sentence (L171).
+- **Card nudge.** A dismissible reminder or recommendation at the top of a screen; never used for status or feedback (L172).
+- **Content spacing (Microsoft, L173).** Consistent spacing groups controls: 8 epx between buttons and between a control and its header, 12 epx between a control and its label, 16 epx between a control and an expander button; use Body and Caption type for lists, with 32 epx icons.
+
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).
