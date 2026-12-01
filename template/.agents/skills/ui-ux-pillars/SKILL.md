@@ -500,6 +500,7 @@ Choose the component by the priority of the message and by what the person must 
 - **Measure.** Aim for about 90 characters per line for running text (L187).
 - **Disabled controls.** Vanilla dims disabled inputs to 0.5 opacity. Check that the dimmed label still meets the 4.5:1 text contrast rule before relying on it (L185, L186).
 - **Brochure layout.** Grids of 4, 6 or 12 columns; widths in 25% steps (50/50, 25/25/50, 25/75) (L188).
+- **Changing type or colour tokens.** Expect visual shifts and QA every screen after the change, even when no API breaks (Vanilla v4 migration, L190).
 
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).
