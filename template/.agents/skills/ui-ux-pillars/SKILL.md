@@ -433,5 +433,14 @@ Choose the component by the priority of the message and by what the person must 
 - **Translating a design.** Keep primary navigation at five items or fewer on parent views, and move secondary items (profile, settings) into the top app bar. Use a navigation drawer or a rail where the design has one. Turn iOS sheets into full-screen dialogs or bottom sheets, action sheets into bottom sheets, and alerts into system dialogs. Turn segmented controls into tabs. Do not use list indicators, and keep to the 8 dp grid (L145).
 - **Style.** Keep platform-specific colour, type, icons and motion: Roboto is the default system font, use Material icons, and keep Material motion with its ripple feedback. A one-sheet style guide can serve as the source for both platforms (L145).
 
+## 46. Microsoft Fluent 2 and Canonical: layout, spacing and accessibility
+
+- **Spacing.** Use a spacing ramp in multiples of 4 px (2, 4, 6, 8, 10 and so on). Space groups content: more space means a weaker relationship, so use space rather than dividers. Extra space gives more importance to an element (Microsoft Fluent 2, L146).
+- **Grid and breakpoints.** A 12-column grid, with gutters and margins that change by breakpoint. Breakpoints: small 320–479, medium 480–639, large 640–1023, x-large 1024–1365, xx-large 1366–1919. Use reposition, resize and show-more-or-less responses (L146).
+- **Contrast.** Text needs 4.5:1; large text needs 3:1; interactive and non-text elements such as icons need 3:1 against adjacent colours (L147).
+- **Focus and reflow.** Focus follows a Z pattern (left to right, top to bottom), and is not lost when a temporary UI such as a dialog closes. Content reflows without horizontal scrolling at high zoom, and can be used in both orientations (L147).
+- **Language.** Use plain, concise, consistent words and short sentences (L147).
+- **Canonical.** Aim for WCAG 2.1 Level AA, check with an accessibility report tool, and use the WAI-ARIA practices. Hide decorative elements from assistive technology (L148).
+
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).

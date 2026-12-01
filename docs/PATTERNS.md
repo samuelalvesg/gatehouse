@@ -206,6 +206,11 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P194 | Primary navigation has five items or fewer on parent views; secondary items move to the top app bar | L145 | `ui-ux-pillars` §45 | adopted |
 | P195 | Cross-platform translation: sheets become full-screen dialogs or bottom sheets, alerts become system dialogs | L145 | `ui-ux-pillars` §45 | adopted |
 | P196 | Each platform keeps its own colour, type, icons and motion; a one-sheet style guide is the shared source | L145 | `ui-ux-pillars` §45 | adopted |
+| P197 | Spacing uses multiples of 4 px; space groups content instead of dividers | L146 | `ui-ux-pillars` §46 | adopted |
+| P198 | Breakpoints and size classes drive reposition and resize; the layout reflows without horizontal scroll at zoom | L146, L147 | `ui-ux-pillars` §46 | adopted |
+| P199 | Text contrast 4.5:1; large text and interactive or non-text elements 3:1 | L147 | `ui-ux-pillars` §46 | adopted |
+| P200 | Focus follows a Z order and is not lost when a temporary UI closes | L147 | `ui-ux-pillars` §46 | adopted |
+| P201 | Canonical and Microsoft both target WCAG 2.1 AA | L147, L148 | `ui-ux-pillars` §46 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 
