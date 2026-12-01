@@ -114,7 +114,7 @@ Each item keeps its original wording, source tag and the reason it is condensed.
 - **Tabs vs segmented (status reconciled):** segmented controls choose a view within one screen (max 5 segments); tabs group content at one level; the bar and drawer navigate peer sections. The Android translation rule stays narrowed (decision 1).
 - **80-character ceiling and Expressive drawer note:** restored in SKILL.md §1 only (running-text line under the width table).
 - **Scope tags:** the Fluent navigation-bar rule is no longer tagged iOS HIG; passkeys and text-size rules carry Android tags.
-- **Status after §14 and §16:** the duplicates and the snackbar conflict are resolved. Still open: the typography "brief wins" clause from frontend-design, the L41–L49 literature re-check, and no recorded run of `evals/ui-ux-pillars.json` (the file is git-tracked at the repo root).
+- **Status (after §17):** the "brief wins" clause from frontend-design is now in SKILL.md §2. The L41–L49 specific rules are marked NOT VERIFIED (literature read only in part). `evals/ui-ux-pillars.json` is not run: the owner decided on 2026-11-30 not to run the evals for cost reasons, so a run needs the owner's approval. The duplicates and the snackbar conflict were resolved in §14 and §16.
 
 ## 14. Duplicate merge in apple-hig.md (this pass)
 
@@ -135,3 +135,9 @@ Each merged bullet keeps the original section and tag. Trimmed or moved lines:
 - **Snackbar (Option B, decided by the user):** on compact (< 600 dp) the snackbar stays full width; from medium (600 dp+) it is sized to its text with `floating` and a maximum width of 480 dp (480 is a project choice). The width table, the note and the line on snackbars from medium now say the same. The earlier conflict was "from 600 dp, floating, width 480" against "from medium"; the M3 snackbar page was read and gives no 480 number, so 480 stays a choice.
 - **Literature additions (decided):** the desktop breakpoints and title-bar rules in `fluent-canonical.md` and the Vanilla rules in `vanilla-web.md` are kept as post-baseline reference additions. They are not applied to the mobile core, and each file says so.
 - **frontend-design citations (decided):** kept, each marked `NOT VERIFIED: plugin not on disk`, until the plugin is available locally to check against.
+
+## 17. Closing the last open items
+
+- **"Brief wins" (frontend-design, typography):** added to SKILL.md §2 in both copies. Where the brief fixes a visual direction, the brief is followed; the typography checks apply where it leaves the choice open.
+- **L41–L49 literature:** the rows were read only in part (first 2,500 characters). Each row now says the specific rules cited from it are NOT VERIFIED until re-read in full. No rule was removed.
+- **Evals:** `evals/ui-ux-pillars.json` is not run, per the owner's 2026-11-30 decision recorded in `evals/README.md`. A run needs approval.

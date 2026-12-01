@@ -88,7 +88,7 @@ This skill reviews existing UI. Create new UI through `frontend-design` (verifie
 - Type scale from `textTheme`. A font downloaded at runtime is a recorded decision (offline, privacy).
 - Spacing from a 4/8 scale constant, not literals.
 - Consistency (Nielsen 4): the same control, label and token for the same job on every screen.
-- Typography review checks [frontend-design (verified against the local plugin copy), typography anti-patterns]: no single accent word in a headline; no all-caps labels; no decorative label above content unless the content is a real sequence.
+- Typography review checks [frontend-design (verified against the local plugin copy), typography anti-patterns]: no single accent word in a headline; no all-caps labels; no decorative label above content unless the content is a real sequence. Where the brief fixes a visual direction, follow the brief; these checks apply where the brief leaves the choice open.
 - Figma alignment: `NOT VERIFIED`. The Figma skills are not readable on disk; no Figma variable or token rule is recorded yet.
 
 ## 3. Accessibility
