@@ -226,6 +226,11 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P214 | Tooltips are plain, non-essential hints; card nudges are dismissible and never show status | L171, L172 | `ui-ux-pillars` §49 | adopted |
 | P215 | Shimmers and animated indicators respect Reduce Motion | L168 | `ui-ux-pillars` §49 | adopted |
 | P216 | Content spacing: 8 epx between buttons, 12 epx between a control and its label, 16 epx to an expander | L173 | `ui-ux-pillars` §49 | adopted |
+| P217 | Colour alone never carries meaning; errors have text | L174 | `ui-ux-pillars` §50 | adopted |
+| P218 | Focus is visible, never trapped; dialogs return focus to their trigger and close with Escape | L174 | `ui-ux-pillars` §50 | adopted |
+| P219 | Button labels start with a verb and have three words or fewer | L175 | `ui-ux-pillars` §50 | adopted |
+| P220 | Errors say what went wrong and give a verb-first fix, without blame | L175 | `ui-ux-pillars` §50 | adopted |
+| P221 | Notification titles are verb phrases with no punctuation; bodies run 3–6 words per line | L175 | `ui-ux-pillars` §50 | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 

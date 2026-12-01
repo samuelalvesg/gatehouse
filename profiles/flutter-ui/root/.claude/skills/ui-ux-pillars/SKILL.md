@@ -469,5 +469,15 @@ Choose the component by the priority of the message and by what the person must 
 - **Card nudge.** A dismissible reminder or recommendation at the top of a screen; never used for status or feedback (L172).
 - **Content spacing (Microsoft, L173).** Consistent spacing groups controls: 8 epx between buttons and between a control and its header, 12 epx between a control and its label, 16 epx between a control and an expander button; use Body and Caption type for lists, with 32 epx icons.
 
+## 50. Vanilla Framework: accessibility, copy and error messages
+
+- **Accessibility checks.** Text contrast 4.5:1; other elements such as icons 3:1. No flashing above 3 flashes per second. Interactive targets at least 24 px, or enough space around them. Audio or video longer than 3 seconds must not autoplay and must be pausable. Keyboard focus is visible and never trapped; a dialog takes focus on open, returns it to its trigger on close, and closes with Escape. Respect reduced motion, and show a tooltip on focus as well as hover (Vanilla, L174).
+- **Meaning.** Do not convey meaning by colour alone: an error needs text as well as a red border (L174).
+- **Copy.** Put the most important information first; use short words and sentences, sentence case, and inclusive language. Button labels start with a verb and are three words or fewer. Links say where they go, not "learn more" or "click here" (L175).
+- **Errors.** Do not blame the person. Say what went wrong and give a short, verb-first fix (L175).
+- **Alt text.** Under about 125 characters; empty alt for decoration; logos use the brand name only (L175).
+- **Notifications.** Title as a verb phrase with no punctuation; body in 3–6 words per line, at most three lines; primary action matches the title; cancel is secondary (L175).
+- **Text.** Set text to wrap, not crop, at large text sizes and 200% zoom (L174).
+
 # Output
 Findings by priority (high, medium, low), each with file:line, the reference (section, WCAG number or heuristic number), and the status (`PASS`, `FAIL` or `NOT VERIFIED`).
