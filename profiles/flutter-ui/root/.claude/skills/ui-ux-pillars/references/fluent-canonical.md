@@ -3,7 +3,7 @@
 Reference only: not applied to mobile screens. Load when a desktop or cross-platform comparison is requested. Source tags (L..) are in `docs/LITERATURE.md`.
 
 ## Layout, spacing, accessibility (Fluent 2 and Canonical, L146–L148)
-- Spacing ramp in multiples of 4 px (2, 4, 6, 8, 10 and so on). Space groups content; more space means a weaker relationship. Extra space gives importance.
+- Spacing ramp in multiples of 4 px (2, 4, 6, 8, 10 and so on). Space groups content; more space means a weaker relationship. Extra space gives importance. Use space rather than dividers.
 - 12-column grid; gutters and margins change by breakpoint. Fluent breakpoints: small 320–479, medium 480–639, large 640–1023, x-large 1024–1365, xx-large 1366–1919. Responses: reposition, resize, show more or less.
 - Contrast: text 4.5:1; large text 3:1; interactive and non-text 3:1 against adjacent colours.
 - Focus follows a Z pattern and is not lost when a temporary UI closes. Content reflows without horizontal scrolling at high zoom, in both orientations.

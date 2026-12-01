@@ -82,8 +82,9 @@ Load only when iOS, iPadOS, macOS, visionOS or watchOS is in scope. Source tags 
 - watchOS: at most three glyph buttons, or two text buttons, in a row.
 
 ## Progress, text fields, pickers, lists (L83–L86)
-- Progress: switch indeterminate to determinate once the duration is known; never switch between spinner and bar; describe the task briefly; spinner only for background work.
+- Progress: switch indeterminate to determinate once the duration is known; never switch between spinner and bar; describe the task briefly; a spinner is for background work or small areas, and is not labelled.
 - Refresh: pull-to-refresh and automatic updates.
+- Text fields: use them for small input (HIG, L48).
 - Text fields: clip, wrap or truncate on purpose; matching keyboard type; a clear button; a list of options over free text where possible.
 - Pickers: compact for tight space; graphical or inline for browsing dates; pickers for medium lists; a button opening the list for longer ones.
 - Lists: limit rows; most relevant first.
@@ -128,13 +129,13 @@ Load only when iOS, iPadOS, macOS, visionOS or watchOS is in scope. Source tags 
 - Avoid gendered wording and avatars; inclusive options when gender must be known.
 - Security questions: universal prompts, not culture-specific ones.
 - Show a range of people and places; avoid stereotyped roles.
-- Disability is a spectrum; put accomplishments before a disability.
+- Disability is a spectrum; put accomplishments before a disability. Do not assume a disability stops someone from using the app.
 - Prepare for other languages before translating; check colour meaning per locale.
 
 ## Sensors and nearby devices (L100)
 - Motion data: only for a tangible benefit; explain in the permission copy.
 - Nearby interactions: permission; session-only random identifiers; never the only way to finish a task.
-- Feedback mixes visual, audible and haptic to suit the context.
+- Feedback mixes visual, audible and haptic to suit the context. Visual when the person looks at the screen; audible and haptic when they look at the room (HIG, L100).
 
 ## Images and resolution (L102)
 - Bitmaps at each scale the platform uses (iOS @2x and @3x; iPadOS @2x; tvOS and macOS @1x and @2x); design low and scale up; vector where possible.

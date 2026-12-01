@@ -25,7 +25,7 @@ Platform detail lives in references, loaded when that platform is in scope:
 
 ## 1. Layout and navigation (Material 3 first)
 
-**Window classes** (by the width the widget gets, via `LayoutBuilder`, never orientation):
+**Window classes** (by the width the widget gets, via `LayoutBuilder`, never orientation or device type):
 
 | Class | Width (dp) | Layout |
 |---|---|---|
@@ -35,10 +35,11 @@ Platform detail lives in references, loaded when that platform is in scope:
 | Large | 1200–1599 | List-detail, with a supporting pane only when it can collapse |
 | Extra-large | ≥ 1600 | Up to three panes; the third collapses |
 
-- Design the phone layout first. Wider layouts add space and panes; what a screen does stays the same.
+- Design the phone layout first. Wider layouts add space and panes; what a screen does stays the same. Every screen is complete and usable in one column at the compact width.
 - Route versus pane: the route decides the main pane; side panes are state, so one function decides, and callers have no width checks.
 - Keep state across width changes: show or hide parts of one widget tree. Do not swap `if (wide) Row else Column`, which remounts and loses scroll, focus and typed text.
 - Test breakpoints at 599, 600, 1199, 1200, 1599 and 1600 dp, on real windows.
+- Pane widths have a minimum and a maximum. Record the list width and the minimum detail width as project choices; do not present them as Material numbers.
 
 **Navigation counts:**
 - Bar: 3 to 5 destinations, mobile and tablet only. Labels 1 to 2 words, never truncated. Fixed positions.
@@ -71,6 +72,7 @@ Platform detail lives in references, loaded when that platform is in scope:
 | Menu | 112–280 | framework source |
 | Snackbar | from 600, `floating`, width 480 | choice |
 
+- The framework default for a snackbar is full width: use `floating` with `width` 480 from 600.
 - Compact uses the full width with margins. Above 600 dp, content and components get a maximum and do not stretch.
 - Set limits once in the theme, not per call. Centre in scroll views with padding so the empty sides still scroll.
 
@@ -98,8 +100,9 @@ Platform detail lives in references, loaded when that platform is in scope:
 ## 4. States, feedback and timing
 
 - Every component lists default, hover, focus, pressed, disabled, loading, empty and error.
+- Every action that takes time shows feedback.
 - **Timing (Nielsen 1, 1993):** under about 1 s, an indicator is optional; from about 1 s, show progress; from about 10 s, show progress with an estimate or cancel. Mark `NOT VERIFIED` until measured.
-- **Progress:** determinate when the duration is known, indeterminate when not. Do not switch the indicator type for the same activity.
+- **Progress:** determinate when the duration is known, indeterminate when not. Indicators are transient (HIG, L48). Do not switch the indicator type for the same activity.
 - **Loading:** placeholders in the shape of the coming content over a lone spinner. Keep existing data on screen while refreshing. Static under reduced motion.
 - **Errors (Nielsen 9):** next to the source; colour plus text or icon; say what happened and how to recover; no blame; announced; with an action when one exists.
 - **Feedback:** match delivery to significance: status is passive; a data-loss risk interrupts. Confirm significant completions only.
@@ -153,7 +156,7 @@ Choose by the priority of the message and the next action. One design system per
 | One mode from a small set, within a view | Segmented control, five segments at most on a phone | A tab bar (tabs are navigation) |
 | Supplementary options | Chips: assist, filter, input, suggestion | Replacing a primary action |
 | Find in a large set | Search bar in the view; search app bar for global search | Hidden search |
-| Extra actions on a list item | Visible overflow on the item | A context menu as the only path |
+| Extra actions on a list item | Visible overflow on the item; a context menu as a shortcut only (HIG, L44) | A context menu as the only path |
 
 - Snackbars and alerts are not for information without an action; give non-actionable news in context.
 - A tab bar navigates between top-level sections and carries no actions.
@@ -225,7 +228,7 @@ Choose by the priority of the message and the next action. One design system per
 - One meaning per colour. Status and interactive colours stay consistent across the app.
 - Material colour role pairs have at least 3:1 contrast. Custom components map to those roles.
 - Add motion only where it supports the task. The system adjusts motion to accessibility settings.
-- Material's physics-based (Expressive) motion is unavailable in Flutter. Do not promise it.
+- Material's physics-based (Expressive) motion is unavailable in Flutter. Do not promise it. Use the Flutter primitives in `flutter-design-system`.
 - Keep feedback accessible through more than one channel.
 - Medium FAB is recommended; small FAB is no longer recommended.
 
@@ -263,6 +266,7 @@ Choose by the priority of the message and the next action. One design system per
 - §10 Expressive motion [L47].
 
 **Final restorations (original wording and tags)**
+- §1 [original §1 pane table]: expanded: list (or navigation) on the left, detail on the right; a supporting pane can collapse. Large: one or two panes, list-detail, with a supporting pane only when it can collapse. Extra-large: up to three panes: navigation, main content, supporting content (for example, a conversation list next to a chat); the third collapses.
 - §1 [original §1 layout]: "A breakpoint that uses orientation is a finding (the phone in landscape gets a rail, a narrow desktop window gets a bottom bar)."
 - §1 [original §1 breakpoints]: "Breakpoints are starting points. Validate each one on a real window of that width, and test the boundary values (599, 600, 1199, 1200, 1599, 1600 dp)."
 - §1 width table, tags kept: text field [M3 text-fields/guidelines; NN/g web-form-design, field size; 480 choice]; basic dialog 280–560 [M3 dialogs/specs]; full-screen dialog [M3 dialogs/guidelines]; bottom sheet 640 [M3 bottom-sheets/specs; Android adapt layout]; side sheet 400 [M3 side-sheets/specs]; search bar 360–720 [M3 search/specs]; search field in app bar 312 dp and uncapped app bar [M3 app-bars/guidelines]; menu 112–280 [M3 menus/specs].

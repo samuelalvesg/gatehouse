@@ -77,15 +77,22 @@ Each item keeps its original wording, source tag and the reason it is condensed.
 |---|---|---|---|---|---|
 | 1 | Procedure 2 | "Ask them questions instead of handing them a document to fill." | none | not in proposal | Procedure wording in core is shorter; the intent (ask, do not hand a form) is accepted as a known loss |
 | 2 | §20 Adaptation | "Resize for window sizes and orientation changes (HIG, L81)." | HIG L81 | §21 keeps "check every combination" only | Covered by §21 size-class rule; L81 kept as a source note only |
-| 3 | §1 pane table, Expanded | "List-detail: list (or navigation) on the left, detail on the right; a supporting pane can collapse." | M3 | "List-detail; a supporting pane can collapse" | Left/right arrangement is in the M3 reference (material-android.md) |
-| 4 | §1 pane table, Large | "One or two panes: list-detail, with a supporting pane only when it can collapse." | M3 | "List-detail, with a supporting pane only when it can collapse" | "One or two panes" is dropped; the M3 reference keeps the pane count |
-| 5 | §1 pane table, Extra-large | "Up to three panes: navigation, main content, supporting content (for example, a conversation list next to a chat)." | M3 | "Up to three panes; the third collapses" | Pane roles and example moved to the M3 reference |
+| 3 | §1 pane table, Expanded | "List-detail: list (or navigation) on the left, detail on the right; a supporting pane can collapse." | M3 | "List-detail; a supporting pane can collapse" | Restored in SKILL.md §1 (provenance block, "Final restorations") |
+| 4 | §1 pane table, Large | "One or two panes: list-detail, with a supporting pane only when it can collapse." | M3 | "List-detail, with a supporting pane only when it can collapse" | Restored in SKILL.md §1 (provenance block, "Final restorations") |
+| 5 | §1 pane table, Extra-large | "Up to three panes: navigation, main content, supporting content (for example, a conversation list next to a chat)." | M3 | "Up to three panes; the third collapses" | Restored in SKILL.md §1 (provenance block, "Final restorations") |
 | 6 | §1 pane table, Use column | "Phone, narrow window; tablet portrait, half-screen window; desktop window; ultra-wide monitor." | none | "phone, tablet, desktop, ultra-wide monitor" (provenance block) | Mapping of use to class is lost; restore from the original table if needed |
 | 7 | §1 route versus pane | "The same action opens a route on compact and a pane on expanded." | none | omitted | Consequence of the route-versus-pane rule; the rule itself is kept |
 | 8 | §1 width table, Lists | "840 (the M3 expanded breakpoint, reused as a width)." | M3 expanded breakpoint | "840, choice" | Rationale (reuses M3 breakpoint) is lost; the value is kept |
 | 9 | §21 size classes | "Check every combination, including resized windows." | HIG L82 | "check every combination" | "Resized windows" dropped; resized windows are covered by the §1 breakpoint tests |
 | 10 | §49 card nudge | "A dismissible reminder or recommendation at the top of a screen." (no placement beyond "top") | Fluent iOS L172 | "beneath the navigation bar" added | The added placement comes from the Fluent source (L172), not the original; kept as source note |
 | 11 | §48 progress | "Add an animated label for screen readers." | Fluent Android L158 | "short screen-reader label without a full stop" | "Animated" dropped; the label rule is kept |
-| 12 | §1 five questions | "Five questions when moving across breakpoints (Material 3)." | M3 | rule line without "(Material 3)" tag | Tag moved to the section-level note in §9 of this file |
+| 12 | §1 five questions | "Five questions when moving across breakpoints (Material 3)." | M3 | rule line without "(Material 3)" tag | Original tag (Material 3) recorded here; the rule stays in SKILL.md §1. The earlier "§9 note" never existed |
 
 **Decision:** these 12 items are accepted as known condensations. The split keeps the core short. The original wording stays in the original `SKILL.md` and is recoverable there.
+
+## 11. Changes in the fix pass (current branch)
+
+- **Segmented control vs tabs (kept deliberately):** the Android translation rule in `material-android.md` is narrowed on purpose (decision 1). The original wording, "Turn segmented controls into tabs.", is kept in this file for provenance and as the source reference. Rationale is in decision 1 and was not changed by this pass.
+- **Layout decision (restored):** the original prohibition on deciding by device type is back in SKILL.md §1: decide by the width the widget gets, never orientation or device type.
+- **Spinner (restored, not superseded):** the original rule "A spinner is for background work or small areas, and is not labelled" is back in `apple-hig.md` §22. Nothing supersedes it.
+- **Audit log corrections:** items 3, 4 and 5 of section 10 now point to the restored pane text in SKILL.md §1. Item 12 now states that the tag is recorded here and that the earlier "§9 note" never existed.
