@@ -3,7 +3,7 @@ name: token-optimization
 description: Enforces high-density conciseness, prompt token optimization, and zero conversational filler across all agent interactions. Use to cut context bloat and token consumption without loss of technical accuracy.
 ---
 
-> Before acting, read `.claude/skills/token-optimization/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Rules for Maximum Conciseness ("Be Concise")
 1. **Zero Conversational Filler**:
    - Eliminate all polite pleasantries ("Sure!", "I would be happy to help with that", "Certainly").

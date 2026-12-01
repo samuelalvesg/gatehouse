@@ -3,7 +3,7 @@ name: test-mutation-audit
 description: Evaluates test suite quality by introducing artificial faults (mutations) and checking that the tests fail. Use when judging whether a test suite really detects defects.
 ---
 
-> Before acting, read `.claude/skills/test-mutation-audit/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Mutation Types
 1. **Conditional Mutations**: Invert comparison operators (`>` to `<=`, `==` to `!=`).
 2. **Boundary Mutations**: Offset loop boundaries and thresholds (`< n` to `<= n`, `offset + 1`).

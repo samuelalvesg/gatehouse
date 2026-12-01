@@ -3,7 +3,7 @@ name: local-llama-bridge
 description: Delegates mechanical, verifiable tasks to local models (Ollama on localhost:11434), with local×cloud routing, fixed parameters and deterministic verification. Use BEFORE bulk boilerplate generation, test stubs or summarizing large logs.
 ---
 
-> Before acting, read `.claude/skills/local-llama-bridge/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 **Execution:** LOCAL ONLY (`localhost:11434` does not exist in the cloud). In the cloud this skill does not apply: the cloud model does the task.
 
 # When to delegate (cloud agent decides)

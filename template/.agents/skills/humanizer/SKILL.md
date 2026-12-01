@@ -10,7 +10,7 @@ metadata:
   version: "4.0.0"
 ---
 
-> Before acting, read `.claude/skills/humanizer/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # Humanizer: remove AI writing patterns
 Rewrite AI-sounding text so it reads like the writer, not a chatbot. Keep what it says.

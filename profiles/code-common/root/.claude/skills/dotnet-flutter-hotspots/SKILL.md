@@ -3,7 +3,7 @@ name: dotnet-flutter-hotspots
 description: "Review checklist of frequent defects in C#/.NET services and Flutter/Dart apps: async misuse, EF Core pitfalls, DI lifetimes, cancellation, disposal, state management, rebuild/stream leaks, offline/sync. Use when reviewing or writing C# backend code or Flutter code."
 ---
 
-> Before acting, read `.claude/skills/dotnet-flutter-hotspots/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # C# / .NET
 - **Async**: async all the way; no `.Result`/`.Wait()`; `CancellationToken` as last parameter and passed down; `ConfigureAwait(false)` in libraries; no `async void` except event handlers; don't fire-and-forget without error handling (use hosted services/queues).
 - **Disposal/lifetimes**: `IHttpClientFactory` (no `new HttpClient()` per call); scoped services not captured by singletons; `IAsyncDisposable`; `using` for streams/connections.

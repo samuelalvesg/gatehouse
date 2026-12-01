@@ -3,7 +3,7 @@ name: ui-ux-pillars
 description: UI/UX review checklist for Flutter shared components and screens, grounded in Material 3 adaptive guidance, WCAG 2.2, Nielsen's 10 usability heuristics and mobile-first performance. Use when reviewing or building navigation shells, themes, tokens, states, error and empty states, or when asked to review a UI against references.
 ---
 
-> Before acting, read `.claude/skills/ui-ux-pillars/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # UI/UX pillars
 

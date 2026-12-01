@@ -3,7 +3,7 @@ name: api-change-review
 description: "Review of a change to a public or cross-team API (HTTP, gRPC, events, webhooks): compatibility, versioning, deprecation, delivery guarantees and limits at the boundary. Use when a change alters a request, response, event schema or webhook payload."
 ---
 
-> Before acting, read `.claude/skills/api-change-review/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # API change review
 

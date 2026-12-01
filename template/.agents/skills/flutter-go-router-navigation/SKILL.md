@@ -15,7 +15,7 @@ metadata:
       - route guard
 ---
 
-> Before acting, read `.claude/skills/flutter-go-router-navigation/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # go_router Navigation
 

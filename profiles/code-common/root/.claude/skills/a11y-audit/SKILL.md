@@ -3,7 +3,7 @@ name: a11y-audit
 description: Accessibility audit (WCAG 2.2 AA) for Flutter and Web screens. Use before delivering new screens or during UI reviews.
 ---
 
-> Before acting, read `.claude/skills/a11y-audit/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # Accessibility audit
 

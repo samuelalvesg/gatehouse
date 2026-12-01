@@ -3,7 +3,7 @@ name: authorized-testing
 description: "Rules for any active test of a system (validating a finding, probing a staging app, checking a control under load): written scope, authorization, safe fixtures, a verifier before a finding is reported, and the report format. Use before running any test that sends traffic to a running system."
 ---
 
-> Before acting, read `.claude/skills/authorized-testing/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # Authorized testing
 

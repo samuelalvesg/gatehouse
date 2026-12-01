@@ -3,7 +3,7 @@ name: openspec-validation
 description: Validates functional and technical specifications against OpenSpec standards for completeness, testability, contract consistency and unambiguous acceptance criteria. Use when a specification is written or changed.
 ---
 
-> Before acting, read `.claude/skills/openspec-validation/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Checklist
 1. **Unambiguous Requirements**: No vague qualifiers ("fast", "scalable", "user-friendly") without measurable numeric targets (e.g. p95 < 200ms).
 2. **Contract Completeness**: Endpoints, schemas, DTOs, headers, status codes, and error payloads explicitly defined.

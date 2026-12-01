@@ -3,7 +3,7 @@ name: fault-injection-testing
 description: "Test strategies beyond the happy path: fault injection, property-based tests, fuzzing, deterministic time/clock, contract tests, replay/soak/chaos for services, edge gateways and offline-first apps. Use when writing tests for resilience, protocols, parsers, sync, concurrency or timing-dependent code."
 ---
 
-> Before acting, read `.claude/skills/fault-injection-testing/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Goal
 Prove behavior under failure, not just correctness on valid input. A test that cannot fail when the code is wrong proves nothing (`test-mutation-audit`).
 

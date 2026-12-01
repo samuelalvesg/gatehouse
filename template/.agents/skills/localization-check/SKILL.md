@@ -3,7 +3,7 @@ name: localization-check
 description: Keep translation files complete and consistent with the reference language, add new strings in the right order, and review machine drafts before they ship. Use when a change adds or edits user-facing text, or before a release that ships translations.
 ---
 
-> Before acting, read `.claude/skills/localization-check/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # Localization check
 

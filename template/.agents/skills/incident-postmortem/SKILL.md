@@ -3,7 +3,7 @@ name: incident-postmortem
 description: Generates blameless post-mortem analysis of incidents, regressions or production bugs, covering root cause, timeline, contributing factors and preventive measures. Use after an incident, regression or production bug.
 ---
 
-> Before acting, read `.claude/skills/incident-postmortem/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Principles
 - Blameless culture: Analyze system flaws, missing safeguards, and process gaps, never individual human error.
 - Fact-driven: Base timeline and causal factors strictly on logs, metrics, telemetry, and commit history.

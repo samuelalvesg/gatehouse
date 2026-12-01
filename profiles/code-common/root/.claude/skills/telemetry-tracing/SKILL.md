@@ -3,7 +3,7 @@ name: telemetry-tracing
 description: Structured logs, health metrics and distributed tracing (OpenTelemetry) without degrading performance or leaking data. Use when instrumenting a service, queue, ingestion path or critical endpoint.
 ---
 
-> Before acting, read `.claude/skills/telemetry-tracing/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Basis
 Reuse the project's existing OpenTelemetry setup (check: `grep -rn "AddOpenTelemetry" .`); ask for approval before adding another log or trace library.
 

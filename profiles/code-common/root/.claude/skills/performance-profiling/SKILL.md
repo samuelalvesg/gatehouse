@@ -3,7 +3,7 @@ name: performance-profiling
 description: "Measures and improves performance across C#, Rust and Flutter: define a budget, profile before changing, optimize the hot path, prove the gain with a repeatable benchmark/load test. Use for latency/throughput/memory/startup/frame-time work or before claiming an optimization."
 ---
 
-> Before acting, read `.claude/skills/performance-profiling/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Rule
 No optimization without a **budget** (p95/p99, throughput, memory, frame time, startup) and a **before/after measurement** on a repeatable workload. "Faster" without numbers is "not measured".
 

@@ -12,7 +12,7 @@ metadata:
       - gate
 ---
 
-> Before acting, read `.claude/skills/generated-docs-freshness/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # Generated Docs and Freshness
 
