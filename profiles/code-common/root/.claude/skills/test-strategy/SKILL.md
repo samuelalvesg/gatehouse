@@ -3,7 +3,7 @@ name: test-strategy
 description: Defines test coverage plans, the distribution of test levels (unit, integration, contract, end to end), edge cases and regression suites for new features and bug fixes. Use when planning tests for a feature or a bug fix.
 ---
 
-> Before acting, read `.claude/skills/test-strategy/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Testing Pyramid & Allocation
 1. **Unit Tests (Fast, Isolated, Deterministic)**:
    - High volume (~70%). Cover pure business domain logic, calculation rules, edge cases, and state machines without I/O or network.

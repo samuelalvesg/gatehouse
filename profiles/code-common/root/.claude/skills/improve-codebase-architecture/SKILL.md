@@ -4,7 +4,7 @@ description: "Scans a codebase for deepening opportunities, presents them as a v
 disable-model-invocation: true
 ---
 
-> Before acting, read `.claude/skills/improve-codebase-architecture/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # Improve Codebase Architecture
 

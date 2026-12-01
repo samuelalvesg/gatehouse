@@ -3,7 +3,7 @@ name: tool-contract-design
 description: Designs reliable, safe and robust tool contracts (MCP or CLI tools) with explicit input schemas, strict validation and structured error responses. Use when defining or changing a tool's interface.
 ---
 
-> Before acting, read `.claude/skills/tool-contract-design/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Contract Design Principles
 1. **Explicit Schemas**: Use JSON Schema / strong types for all inputs and outputs.
 2. **Deterministic Inputs**: Require explicit paths or IDs; reject ambiguous wildcard or freeform prompts where precise inputs are expected.

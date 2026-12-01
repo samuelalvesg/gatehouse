@@ -3,7 +3,7 @@ name: tech-debt-triage
 description: Analyzes, categorizes and prioritizes technical debt, legacy code and architectural inconsistencies into actionable backlog tasks with a risk and reward balance. Use when planning debt reduction or auditing legacy code.
 ---
 
-> Before acting, read `.claude/skills/tech-debt-triage/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Debt Categories
 1. **Architecture & Design**: Broken boundaries, cyclic dependencies, missing abstractions.
 2. **Code Quality**: Duplicated logic, monolithic methods, missing type safety.

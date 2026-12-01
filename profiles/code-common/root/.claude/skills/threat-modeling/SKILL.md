@@ -3,7 +3,7 @@ name: threat-modeling
 description: Structured threat model (data-flow diagram, trust boundaries, STRIDE per element, mitigations mapped to existing controls) for a new feature or a changed architecture. Use when a design introduces a new entry point, a new trust boundary, third-party data, or a new privileged role.
 ---
 
-> Before acting, read `.claude/skills/threat-modeling/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # Threat modeling
 

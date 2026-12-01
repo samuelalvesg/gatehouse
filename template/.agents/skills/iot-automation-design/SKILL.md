@@ -3,7 +3,7 @@ name: iot-automation-design
 description: "Guides design and review of IoT/industrial automation data paths (Modbus, OPC UA, MQTT, gRPC, edge gateways, SCADA-like dashboards, rules/automation): timestamps and clocks, data quality, store-and-forward, sampling, ordering, security and safe commands. Use when touching collectors, protocols, ingestion, telemetry storage, alarms or automation rules."
 ---
 
-> Before acting, read `.claude/skills/iot-automation-design/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Data model
 - Every sample carries: **source id, tag/point, value, quality, source timestamp, ingest timestamp, sequence/offset**. Keep `quality` (good/uncertain/bad/stale) end to end, including the UI, and leave a missing or bad value empty, because `0` reads as a real measurement.
 - Time: devices drift. Use monotonic clocks for intervals, UTC for wall time, record both source and ingest time, tolerate out-of-order and duplicate samples (dedupe by `(source, tag, ts, seq)`); document the clock-sync assumption (NTP/PTP).

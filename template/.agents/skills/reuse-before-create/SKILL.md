@@ -3,7 +3,7 @@ name: reuse-before-create
 description: Check for an existing helper, widget, service or document before creating a new one, and unify duplicates instead of adding a second copy. Use before writing any new function, class, screen, component or document in a repository that already has code.
 ---
 
-> Before acting, read `.claude/skills/reuse-before-create/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # Reuse before create
 

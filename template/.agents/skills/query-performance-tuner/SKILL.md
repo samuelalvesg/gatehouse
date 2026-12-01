@@ -3,7 +3,7 @@ name: query-performance-tuner
 description: Analyzes execution plans (EXPLAIN ANALYZE), indexing and N+1 in Postgres/EF Core. Use for slow queries, index migrations, or listings that fire many queries.
 ---
 
-> Before acting, read `.claude/skills/query-performance-tuner/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Golden rule
 Measure → change **one** thing → measure. Only on a local/Testcontainers database with realistic volume (never production).
 

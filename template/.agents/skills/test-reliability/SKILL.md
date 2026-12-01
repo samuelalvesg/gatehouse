@@ -3,7 +3,7 @@ name: test-reliability
 description: Decide whether a failing or skipped test is a real problem, a flaky test, or a skip that hides a gap. Use when a test fails once and passes on rerun, when a suite reports skipped tests, or before marking a test as ignored.
 ---
 
-> Before acting, read `.claude/skills/test-reliability/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # Test reliability
 

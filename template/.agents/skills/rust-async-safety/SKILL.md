@@ -3,7 +3,7 @@ name: rust-async-safety
 description: "Review checklist for Rust services, edge collectors and FFI crates: error handling, async/tokio pitfalls, concurrency, unsafe/FFI boundaries, memory and dependency hygiene. Use when writing or reviewing Rust code, especially async, networked, protocol or FFI code."
 ---
 
-> Before acting, read `.claude/skills/rust-async-safety/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Errors and API
 - `Result` with a typed error (`thiserror`; `anyhow` only at binaries' edges); no `unwrap`/`expect`/indexing panics on external input; `#[must_use]` on results that matter; propagate I/O errors, because a swallowed error hides a failure; add context at boundaries.
 - Make illegal states unrepresentable (enums, newtypes, builders); `#[non_exhaustive]` for public enums that will grow.

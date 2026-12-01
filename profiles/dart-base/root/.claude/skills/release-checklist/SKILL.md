@@ -3,7 +3,7 @@ name: release-checklist
 description: "Verifies pre-release and deployment readiness: CI tests pass, migrations are clean, versions are bumped, security scans are done and the changelog is updated. Use before a release or deployment."
 ---
 
-> Before acting, read `.claude/skills/release-checklist/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Pre-Release Checklist
 1. **Tests & Build**:
    - Clean compilation without warnings or deprecation errors.

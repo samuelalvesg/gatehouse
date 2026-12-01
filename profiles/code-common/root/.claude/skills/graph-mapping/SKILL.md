@@ -3,7 +3,7 @@ name: graph-mapping
 description: Maps dependencies and blast radius (callers, dependents) of a symbol. Reads the generated graph report first, then confirms each claim with grep. Use before modifying code that other code may depend on.
 ---
 
-> Before acting, read `.claude/skills/graph-mapping/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # Objective
 Answer with concrete evidence: **What breaks or changes if I modify X?** Without scanning the whole repository.

@@ -3,7 +3,7 @@ name: code-smell-eliminator
 description: Identifies and eliminates code smells, dead code, excessive complexity, and architectural degradation without altering behavior. Use for technical debt reduction and refactoring tasks.
 ---
 
-> Before acting, read `.claude/skills/code-smell-eliminator/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Principles
 - Behavior preservation: Existing tests MUST pass before and after refactoring. Keep behavior changes in a separate change, so a failing test points to one cause.
 - Small atomic steps: Rename, extract method, move class, inline variable one step at a time. Run the tests after each step. Commit only when the user asks.

@@ -3,7 +3,7 @@ name: ui-handoff-spec
 description: Generates UI/UX handoff specifications for frontend developers, mapping components, interaction states, responsive layouts, design tokens, content, error handling, and the usability and research checks that must pass before build. Use when a screen or flow is handed from design to development.
 ---
 
-> Before acting, read `.claude/skills/ui-handoff-spec/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # UI handoff spec
 

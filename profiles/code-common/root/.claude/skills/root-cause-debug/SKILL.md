@@ -3,7 +3,7 @@ name: root-cause-debug
 description: Investigates software bugs and unexpected behaviour down to their root cause, using structured hypotheses and reproducible evidence rather than superficial patches. Use when a bug's cause is unknown.
 ---
 
-> Before acting, read `.claude/skills/root-cause-debug/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Systematic Debugging Protocol
 1. **Reproduce**: Establish a minimal, reproducible test case or script demonstrating the failure consistently.
 2. **Isolate**: Formulate competing hypotheses. Test one variable at a time via binary search (git bisect, targeted unit test, isolated execution).

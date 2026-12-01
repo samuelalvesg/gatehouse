@@ -3,7 +3,7 @@ name: release-safety-review
 description: Review of how a change is rolled out and reversed (schema migrations, feature flags, blue-green, canary and rolling deploys, rollback, health checks, backup and restore evidence, disaster recovery). Use before a release or when a change touches migrations, configuration or infrastructure.
 ---
 
-> Before acting, read `.claude/skills/release-safety-review/SPECIFICS.md` if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
+> Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 
 # Release safety review
 
