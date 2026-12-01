@@ -239,6 +239,11 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P227 | Sortable column headers are buttons that work with Enter and Space; small screens may show a card view | L185 | `ui-ux-pillars` references/vanilla-web.md (original §52) | adopted |
 | P228 | One semantic set for statuses: negative, caution, positive, information | L186 | `ui-ux-pillars` references/vanilla-web.md (original §52) | adopted |
 | P229 | Visually hidden content stays available to screen readers | L187 | `ui-ux-pillars` references/vanilla-web.md (original §52) | adopted |
+| P230 | Keyboard focus ring only in keyboard highlight mode | pillar_ui `lib/src/widgets/focus_ring.dart` (project code, not a published standard) | `ui-ux-pillars` SKILL.md §3 Focus | partial |
+| P231 | Shortcuts use Alt+digit and do not collide with browser or OS keys | project app code; L191 | `ui-ux-pillars` SKILL.md §3 Keyboard; `flutter-keyboard-shortcuts` | partial |
+| P232 | HeroController is checked per navigator for nested or shell routes | project app code; L192 | `ui-ux-pillars` SKILL.md §6; `flutter-go-router-navigation` | partial |
+| P233 | Semantics expose state (button, selected, expanded) as well as label | L193 | `ui-ux-pillars` SKILL.md §3 Screen readers; `a11y-audit` | partial |
+| P234 | Custom tap targets with a fixed size reach the platform minimum (48 dp Android, 44 pt iOS) and carry a name | L118, L89 | `ui-ux-pillars` SKILL.md §3 Touch targets | adopted |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 
