@@ -10,6 +10,7 @@ Read this file to choose the narrowest skill for a task. Load one to three skill
 | Writes from several steps, retries, webhooks, money, quotas, cache | `data-consistency-review` | the change touches a cache (C12–C13) |
 | Public or cross-team API, event or webhook schema changes | `api-change-review` | the change also touches the release (`release-safety-review`) |
 | Migration, feature flag, rollout, rollback, backup | `release-safety-review` | the release changes data (R1–R3) |
+| EF Core migration file, or a model change that generates one | `ef-core-migration-safety` | the release as a whole is at risk: `release-safety-review` |
 | Dockerfile, Compose, Kubernetes, Terraform, CI pipeline | `infra-config-review` | a secret is passed to the build |
 | Any test that sends traffic to a running system | `authorized-testing` | always, with `scripts/security/scope_check.py` first |
 | Backlog item creation, status change, done report | `backlog-items`, `backlog-check` | a triage question: `backlog-triage` |

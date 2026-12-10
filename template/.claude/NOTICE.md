@@ -4,3 +4,5 @@ As skills `test-strategy`, `tech-debt-triage`, `root-cause-debug`, `release-chec
 Licença: <https://www.apache.org/licenses/LICENSE-2.0>
 
 As skills `evidence-report`, `tool-contract-design` e `test-mutation-audit` se inspiram nos princípios de `morluto/rea` (MIT) e `storytold/craft-anything` (Apache-2.0/MIT). Nenhum código ou texto foi copiado.
+
+The skill `ef-core-migration-safety` is a derived work of the skill `migration-safety` of the `backend-design` plugin 0.2.0 (`sheitabrk/backend-design`, MIT, copyright sheitabrk and contributors). Changes: rewritten for EF Core and PostgreSQL, SQL examples replaced by `migrationBuilder` calls. License: <https://opensource.org/license/mit>
