@@ -25,7 +25,7 @@ description: Runs this repository's delivery gate (build, lint, tests, migration
 ## Commands by stack (copy the ones that apply into the repository's gate, then delete this list)
 
 - .NET: start Docker; `dotnet test <path>/Tests.csproj`; require `Skipped: 0`.
-- Flutter / melos: `melos bootstrap`; `flutter analyze` and `flutter test` in each touched package.
+- Flutter / melos: `melos bootstrap`; run the code generator (build_runner) when generated sources changed; `flutter analyze` and `flutter test` in each touched package, with the package list derived from the diff. An IDE or MCP analyzer does not replace a real `flutter analyze` and `flutter test` run.
 - Rust: `cargo fmt --all --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo test --workspace --locked`.
 - Node: `npm ci`; `npm run lint`; `npm test`.
 

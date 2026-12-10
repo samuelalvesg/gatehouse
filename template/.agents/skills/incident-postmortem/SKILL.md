@@ -24,6 +24,9 @@ Standard markdown document saved under `docs/incidents/YYYY-MM-DD-incident-title
 # Communication
 - During the incident: one status update per interval, with current status, actions taken, next steps. Facts only; name the owner of each next step.
 - After: share the postmortem with everyone affected, and keep the timeline in UTC.
+- Production actions (rollback, data fixes, config changes) belong to the user: propose them, and run one only when asked.
+- Revert before fixing, and read the runbook first; a fix goes in after service is restored.
+- Never send customer or external communications; draft them for the owner.
 
 # Review
 - What went well: detection, response and tools that worked, so they are kept.
