@@ -59,7 +59,7 @@ Run these from `template/` when you change skills:
 | `spec-analyst` | Requirements analyst. |
 | `sre-database` | Reliability and database specialist. |
 
-### Skills (47)
+### Skills
 
 | Skill | What it covers |
 |---|---|
@@ -109,6 +109,7 @@ Run these from `template/` when you change skills:
 | `ui-ux-pillars` | UI/UX review checklist for Flutter shared components and screens, grounded in Material 3 adaptive guidance, WCAG 2.2 and NN/g heuristics. |
 | `ux-copy-ptbr` | Brazilian Portuguese (pt-BR) interface copy guidelines (buttons, errors, empty states, confirmation dialogs). |
 | `verify-delivery` | Runs this repository's delivery gate (build, lint, tests, migration checks) and reports PASS, FAIL or NÃO EXECUTADO per command. |
+| `vertical-slice-review` | Procedure for reviewing one end-to-end feature slice (client to database and back, plus the failure path of every hop) across the layers it touches. |
 | `web-app-security-audit` | Pre-launch security audit of a web app (API routes, auth, uploads, webhooks, client bundles, database policies) as a fixed PASS/FAIL/N/A/NOT VERIFIED  |
 
 `template/.agents/SKILLS-INDEX.md` maps a task's signal (an API change, a login path, a Dockerfile) to the skills to load, so an agent reads one to three skills per pass instead of all of them.
