@@ -77,6 +77,7 @@ Run these from `template/` when you change skills:
 | `diagram-generator` | Generates and updates Mermaid diagrams (flow, sequence, ER, C4, dependency) inside .md files, from real code and with per-part status. |
 | `docling` | > |
 | `dotnet-flutter-hotspots` | Review checklist of frequent defects in C#/.NET services and Flutter/Dart apps: async misuse, EF Core pitfalls, DI lifetimes, cancellation, disposal,  |
+| `ef-core-migration-safety` | Safety review for EF Core migrations against PostgreSQL: lock-ups, NOT NULL without default, one-shot drop or rename, blocking index builds, backfills. |
 | `evidence-report` | Generates fact-based evidence reports for code reviews, QA audits, and security assessments. |
 | `fault-injection-testing` | Test strategies beyond the happy path: fault injection, property-based tests, fuzzing, deterministic time/clock, contract tests, replay/soak/chaos for |
 | `find-skills` | Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or e |
