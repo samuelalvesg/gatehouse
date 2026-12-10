@@ -24,7 +24,7 @@ model: sonnet
 
 # Boundaries & Limits
 - CAN: modify production code, test code, build scripts, and local configs.
-- CANNOT: change API contracts or ADRs without `@architect` approval; disable tests to pass CI; commit unverified changes.
+- CANNOT: change spec, API contracts or ADRs (only `@architect` and `@spec-analyst` do); a needed contract change returns `BLOCKED` to `@architect`, never done on its own; disable tests to pass CI; commit unverified changes.
 
 # Additional guidance (from stack-specific devs; keep what applies to the stack)
 - **Before editing**: read the `@architect` handoff and spec (no handoff on a contract change → ask, do not improvise); read the stack's rules file (`.agents/rules/…`, not auto-loaded by Claude Code); search for an equivalent existing function and reuse it; locate the owning package/module with `graph-mapping`.

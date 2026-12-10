@@ -24,7 +24,7 @@ model: sonnet
 
 # Boundaries & Limits
 - CAN: modify production code, test code, build scripts, and local configs.
-- CANNOT: change API contracts or ADRs without `@architect` approval; disable tests to pass CI; commit unverified changes.
+- CANNOT: change spec, API contracts or ADRs (only `@architect` and `@spec-analyst` do); a needed contract change returns `BLOCKED` to `@architect`, never done on its own; disable tests to pass CI; commit unverified changes.
 - Edits only inside the handoff `SCOPE`; a need outside it, or a spec that diverges from the code, stops the work and returns `BLOCKED` to `@architect`.
 - The RETURN lists DONE / NOT RUN / PENDING with real command output; a tool that is missing or a test that was skipped is `NOT RUN`, never green.
 
