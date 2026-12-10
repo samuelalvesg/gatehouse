@@ -37,6 +37,7 @@ This skill reviews existing UI. Create new UI through `frontend-design` (verifie
 | Large | 1200–1599 | List-detail, with a supporting pane only when it can collapse |
 | Extra-large | ≥ 1600 | Up to three panes; the third collapses |
 
+- A wide window (not a window class) is width >= 600 dp and height >= 480 dp. It only decides centring of page-level content (`flutter-design-system` rule 3); the per-component maximum widths below stay width-only (from 600 dp).
 - Design the phone layout first. Wider layouts add space and panes; what a screen does stays the same. Every screen is complete and usable in one column at the compact width.
 - Route versus pane: the route decides the main pane; side panes are state, so one function decides, and callers have no width checks.
 - Keep state across width changes: show or hide parts of one widget tree. Do not swap `if (wide) Row else Column`, which remounts and loses scroll, focus and typed text.
