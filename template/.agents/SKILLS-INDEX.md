@@ -11,6 +11,7 @@ Read this file to choose the narrowest skill for a task. Load one to three skill
 | Public or cross-team API, event or webhook schema changes | `api-change-review` | the change also touches the release (`release-safety-review`) |
 | Migration, feature flag, rollout, rollback, backup | `release-safety-review` | the release changes data (R1–R3) |
 | Dockerfile, Compose, Kubernetes, Terraform, CI pipeline | `infra-config-review` | a secret is passed to the build |
+| A feature slice to audit end to end, or a defect that may live between layers | `vertical-slice-review` | the review needs a security pass (`owasp-sanitizer`) or a test audit (`test-mutation-audit`) |
 | Any test that sends traffic to a running system | `authorized-testing` | always, with `scripts/security/scope_check.py` first |
 | Backlog item creation, status change, done report | `backlog-items`, `backlog-check` | a triage question: `backlog-triage` |
 | Tests, flaky behaviour, coverage | `test-strategy`, `test-mutation-audit` | |

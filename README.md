@@ -108,6 +108,7 @@ Run these from `template/` when you change skills:
 | `ui-handoff-spec` | Generates UI/UX handoff specifications for frontend developers, mapping components, interaction states, responsive layouts, design tokens, and error h |
 | `ui-ux-pillars` | UI/UX review checklist for Flutter shared components and screens, grounded in Material 3 adaptive guidance, WCAG 2.2 and NN/g heuristics. |
 | `ux-copy-ptbr` | Brazilian Portuguese (pt-BR) interface copy guidelines (buttons, errors, empty states, confirmation dialogs). |
+| `vertical-slice-review` | Procedure for reviewing one end-to-end feature slice (client to database and back, plus the failure path of every hop) across the layers it touches. |
 | `verify-delivery` | Runs this repository's delivery gate (build, lint, tests, migration checks) and reports PASS, FAIL or NÃO EXECUTADO per command. |
 | `web-app-security-audit` | Pre-launch security audit of a web app (API routes, auth, uploads, webhooks, client bundles, database policies) as a fixed PASS/FAIL/N/A/NOT VERIFIED  |
 
