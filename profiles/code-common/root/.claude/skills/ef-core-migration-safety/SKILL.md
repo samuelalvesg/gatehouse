@@ -11,7 +11,7 @@ A migration runs against production data, not the empty development database. Th
 
 ## Gate (all must hold before commit)
 
-1. The repository's migration check passes, if it has one (a script that rejects `AddColumn` with `nullable: false` and no `defaultValue` or `defaultValueSql` is the minimum). Without one: `NOT RUN`, and review item 2 below by hand.
+1. The repository's migration check passes, if it has one (a script that rejects `AddColumn` with `nullable: false` and no `defaultValue` or `defaultValueSql` is the minimum). Without one: `NOT RUN`, and check item 2 of "Review order" below (`Drop*`, `Rename*`, `nullable: false`, `AlterColumn`, raw `Sql(...)`) by hand.
 2. The integration tests ran against a real PostgreSQL, with no skipped database tests. A skipped database test is a gap, not a pass. Test the migration against a table with at least one row.
 3. The generated SQL was read, not only the C#: `dotnet ef migrations script <previous> <this> --idempotent`, with the project flags of the repository. If `dotnet-ef` is not installed: `NOT RUN`, and the C# was reviewed by hand.
 4. `Down()` undoes `Up()`, or the change description says why it cannot, naming the data lost.
