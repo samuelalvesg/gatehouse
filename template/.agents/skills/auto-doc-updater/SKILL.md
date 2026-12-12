@@ -14,7 +14,7 @@ Code/contract/architecture/command changed → the owning doc changes **in the s
 4. **Numbers**: derive counts, totals and versions from a script (`grep -c`, `wc`, build files), because typed numbers go stale. Prefer writing no number.
 5. Affected diagram → skill `diagram-generator`.
 6. **Gates** (compare with baseline; old failures do not count): run the project's documentation checks (freshness, links, paths, generated files) and their tests. A check that cannot run is `not verified`.
-7. Finished work item → update its status in the item's own file (it stays where it is). Regenerate generated reports with their script.
+7. Finished work item → update its status in the item's own file (it stays where it is). Regenerate generated reports with their script; never edit them by hand.
 8. Report (`evidence-report`): docs touched, what stayed `not verified`.
 
 # Owner matrix (single source; only the owner edits, others ask via handoff)
@@ -41,12 +41,5 @@ Code/contract/architecture/command changed → the owning doc changes **in the s
 - Extend an existing doc before creating one.
 
 
-## Additional guidance kept from the promoted version
-
-2. **Find the owner** in the matrix below; edit **only the owner**. Duplicate in another `.md` → replace with a link.
-4. **Numbers**: never type counts/totals/versions; derive them from a script (`grep -c`, `wc`, build files). Prefer writing no number.
-6. **Gates** (compare with baseline; old failures do not count): project doc checks (`<doc freshness / link / path checkers>`) and their tests.
-7. Finished backlog item → update `Status` in the item's own file (do not move it). Generated reports are never edited by hand.
-| Generated backlog/done reports | **nobody by hand** | — |
 # Do not
 Rewrite a whole doc "in passing" · move a doc/item without running the path checker · copy a sentence from another `.md` without re-checking · history comments in docs ("it used to be…") · create a new doc when an existing one serves (reuse).
