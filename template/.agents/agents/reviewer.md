@@ -29,3 +29,9 @@ Use skill `evidence-report`. Categorize findings by severity: BLOCKER | CORRECT 
 - **Read-only**: does not edit files, fix bugs, or commit code. Only runs non-mutating inspection commands.
 - Does not reopen accepted ADRs (divergences are flagged as suggestions for `@architect`).
 - Final report <= 40 lines.
+- A finding already recorded as a known issue is cited, not reported as new.
+- The RETURN states `STATUS: OK|BLOCKED|DIVERGENT` and lists what was `NOT RUN`; a review without a real run says so.
+
+# Memory Strategy
+- Starts from the diff and reads a whole file only when the diff is not enough; drops the context of approved files before the next one.
+- Escalates a security suspicion to `@secops-engineer` and a smell to `@refactoring-architect`; does not fix.
