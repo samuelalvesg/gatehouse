@@ -24,7 +24,7 @@ metadata:
 2. **Writes are optimistic.** Save locally at once and sync in the background. The UI shows the user's own change before the network answers.
 3. **Sync runs in the background.** Triggers (polling, push notifications, reconnection) start it; debounce bursts. Sync logic lives in services, not in widgets.
 4. **Conflict policy defaults to last-writer-wins.** Use a merge policy such as CRDT only for a row that several users edit at the same time, and only after an explicit decision.
-5. **The local database is per device, not per account.** Filter every local query by the current user or tenant. Without the filter, data of one account is visible after switching accounts on the same device.
+5. **The local database is per device, not per account.** Filter every local query by the current user or tenant. Without the filter, data of one account is visible after switching accounts on the same device. When the key can be NULL (signed-out use), store a fixed guest sentinel instead, so unique keys and the filter still match.
 6. **Show sync state.** Loading, empty, error and offline states must be visible; mark each change that has not synced yet.
 
 ## Checklist for a new synced collection

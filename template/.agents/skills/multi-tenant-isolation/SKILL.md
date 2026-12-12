@@ -21,6 +21,7 @@ metadata:
 ## Rules
 
 1. **Resolve the tenant once, per request, from the authenticated identity.** Treat a tenant in the request body or in a client-chosen header as untrusted, because the client can pick another tenant.
+   Webhooks and other unauthenticated callers have no identity: resolve their tenant in one place (a signed or looked-up key), never per handler.
 2. **Choose one isolation boundary and state it.** Schema per tenant, database per tenant or a discriminator column are valid options. Document the choice in an architecture decision record before writing the first entity.
 3. **Global data is separate from tenant data.** Keep identity and catalog data that every tenant shares in a global area, with no direct navigation from tenant data into it.
 4. **Cross-boundary links are checked in code** when the database cannot enforce them. Test both sides of each link.

@@ -32,7 +32,8 @@ metadata:
 3. **Skipped integration tests fail the gate.** If the container runtime is missing, the run must report the skip count, and a non-zero count is not a pass.
 4. **Every change brings both levels** for its logic and its persisted path. A bug fix also brings a regression test that fails before the fix.
 5. **Migrations are tested against existing rows.** An empty table hides a missing default on a non-nullable column.
-6. **Fix the code when a test fails.** Never skip, delete or loosen an assertion to get green, because that hides the defect.
+6. **Raw SQL bypasses the ORM's query filters and tracking.** Cover each raw query with an integration test that checks soft-delete and tenant filters by hand.
+7. **Fix the code when a test fails.** Never skip, delete or loosen an assertion to get green, because that hides the defect.
 
 ## Related Topics
 
