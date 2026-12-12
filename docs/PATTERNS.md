@@ -244,6 +244,7 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P232 | HeroController is checked per navigator for nested or shell routes | project app code; L192 | `ui-ux-pillars` SKILL.md §6; `flutter-go-router-navigation` | partial |
 | P233 | Semantics expose state (button, selected, expanded) as well as label | L193 | `ui-ux-pillars` SKILL.md §3 Screen readers; `a11y-audit` | partial |
 | P234 | Custom tap targets with a fixed size reach the platform minimum (48 dp Android, 44 pt iOS) and carry a name | L118, L89 | `ui-ux-pillars` SKILL.md §3 Touch targets | adopted |
+| P235 | Test cadence: L0 inner loop per edit, L1 package gate per task, L2 full gate once per integration of worktree branches, L3 on the final head before ready; the never-skipped list stays at every level | L194, L195, L196, L197, L198, L199; internal, adapted (no source defines it for LLM agents) | `verify-delivery` (Gate levels); `template/AGENTS.md` | proposed |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 
