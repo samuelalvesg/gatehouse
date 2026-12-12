@@ -35,6 +35,7 @@ When the design is missing, ask the user for it. Do not invent a mockup and pres
 ## Responsive behaviour
 - The breakpoints where the layout changes, and what collapses, stacks or hides at each one.
 - Overflow and text-wrap behaviour for each text element.
+- Optional: max content width / measure (dp tier, or characters per line for prose screens).
 
 ## Motion
 - Duration, easing, and the behaviour with reduced motion (a cut, not movement).
