@@ -12,7 +12,7 @@ description: Runs this repository's delivery gate (build, lint, tests, migration
 1. **Detect capability.** Run `command -v <tool>` for each tool the stack needs. A missing tool is `NOT RUN: <tool> missing` for every command that needs it.
 2. **List the gate.** Use the commands of the CI workflow, in CI order. If the repository has no CI, the gate is `NOT VERIFIED` until the owner names the commands.
 3. **Run each command once.** Record PASS, FAIL (with the count) or NOT RUN (with the reason).
-4. **Fix only what failed.** Re-run the failing command after each fix. Run the full gate again at the end.
+4. **Fix only what failed.** Re-run the failing command after each fix. Run the full gate once at the end of the integration (see Gate levels), not after every edit.
 5. **Report** with the block below.
 
 ## Rules
@@ -21,6 +21,17 @@ description: Runs this repository's delivery gate (build, lint, tests, migration
 - Fix the code, or report the failing test. Changing a test is a stated decision with a reason, because a weakened test hides the defect it was written to catch.
 - A test runner that skips tests silently (database, container, device) is FAIL until the skip count is zero or each skip has a stated reason.
 - Keep only failures, totals and skip lines in the report; drop green logs.
+
+## Gate levels (fast loop per edit, slow gate once per integration)
+
+Internal adaptation (P235); no source defines it for LLM agents. Not enforced by a hook.
+
+- **L0, after each edit (the agent):** compile or analyze the touched files, or run only the test just written (a filter, one file, one test name). Never the full suite.
+- **L1, once per task, before handoff (the developer agent):** all tests of the touched package or project, plus the migration check if a migration was added. Report a `VERIFY` block with an honest `NOT RUN`.
+- **L2, once per integration (the main session or the QA agent, never a developer agent):** parallel agents work in separate worktrees, each on its own branch, and do not run the full suite. Merge the branches one at a time into one integration branch, re-sync the rest after each merge, then run the full gate of every touched repo once. Tasks that touch the same files stay sequential; batches of 2 to 4 branches.
+- **L3, before a PR is marked ready (reviewer and main session):** the L2 result on the final head SHA, plus review. If anything was pushed after L2, run L2 again. A draft push needs no gate when drafts run no CI.
+- **Red L2:** stop merging. Rerun the failing test 2 or 3 times; a result that changes with no code change is flaky (skill `test-reliability`), never fixed by weakening. Otherwise find the branch the failing test touches (`git diff --stat`, test-to-file mapping), or bisect by merge order. The owning agent fixes it, or the merge is reverted; then rerun L2.
+- **Never skipped or deferred:** (1) a regression test is shown failing before the fix and passing after, at least once, in L0 or L1; (2) security tasks run their own tests at L1 and L2; (3) a migration: the migration check plus a database test with at least one pre-existing row, at L1 and again at L2; (4) a single-agent, single-file task still needs L1; (5) no agent weakens, skips or deletes a test, and a skipped database test is FAIL.
 
 ## Commands by stack (copy the ones that apply into the repository's gate, then delete this list)
 
