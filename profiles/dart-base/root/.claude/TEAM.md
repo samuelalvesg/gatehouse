@@ -27,6 +27,7 @@ SCENARIOS: <spec scenario ids the QA will test>
 RISKS: <public API break? generated code? new dependency?>
 DECISIONS: <decisions already taken, each with its ADR or spec id>
 OPEN: <questions for the user or the next agent>
+PLATFORMS: <multi-platform client: matrix per target + stubs, skill platform-compat; else n/a>
 ORDER: <who goes first>
 ENVIRONMENT: <shell? tools that are missing?>
 ```

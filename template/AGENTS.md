@@ -41,6 +41,7 @@ SCENARIOS: <ids da spec que o QA vai testar>
 RISKS: <migration? contrato? multi-tenant?>
 DECISIONS: <decisões já tomadas, cada uma com ADR ou id da spec>
 OPEN: <perguntas para o usuário ou para o próximo agente>
+PLATFORMS: <cliente multiplataforma: matriz por alvo + stubs, skill platform-compat; senão n/a>
 ORDER: <quem primeiro>
 ENVIRONMENT: <shell? ferramentas que faltam>
 ```

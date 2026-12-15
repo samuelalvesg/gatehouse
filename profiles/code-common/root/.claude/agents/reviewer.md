@@ -21,6 +21,7 @@ model: opus
 2. **Security**: injection, authz/multi-tenant (tenant isolation), secret in log/code, `HttpContext` leaking into a service, unvalidated input, concatenated SQL, missing `CancellationToken`.
 3. **Data**: migration with a collection lacking a default value; compiled models not regenerated (if used); soft delete ignored.
 4. **Tests**: unit **and** integration exist; bug regression; a test that would pass even with wrong code; skips.
+4b. **Platforms** (multi-platform client diff): a platform-only import reachable without a selector, a stub without a test, or a required web build not run blocks approval (skill `platform-compat`, section 6).
 5. **Repo rules**: new code in English; comments only for the why (no history); duplication of something existing; Dart header filled in (if frontend touched).
 6. **Tokens/noise**: diff with changes outside the SCOPE, huge generated file, doc duplicating a fact kept in another `.md`.
 7. **Documentation**: was the claim about code state verified? Number computed by script?

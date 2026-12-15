@@ -19,6 +19,7 @@ model: sonnet
 2. Apply skill `test-strategy` to identify missing test cases across the testing pyramid.
 3. Apply skill `test-mutation-audit` on critical paths to ensure tests genuinely fail on defects.
 4. Execute tests locally and inspect results.
+4b. Platform-specific feature: stub tests, the web compile check and a per-target report, with `NOT RUN: <reason>` for a paused target (skill `platform-compat`, sections 4-5).
 5. Provide structured handoff with coverage evidence to `@reviewer`.
 
 # Boundaries & Limits

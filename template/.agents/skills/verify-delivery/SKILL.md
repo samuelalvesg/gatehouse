@@ -37,6 +37,7 @@ Internal adaptation (P235); no source defines it for LLM agents. Not enforced by
 
 - .NET: start Docker; `dotnet test <path>/Tests.csproj`; require `Skipped: 0`.
 - Flutter / melos: `melos bootstrap`; run the code generator (build_runner) when generated sources changed; `flutter analyze` and `flutter test` in each touched package, with the package list derived from the diff. An IDE or MCP analyzer does not replace a real `flutter analyze` and `flutter test` run.
+  - A platform-only import, a plugin, the entrypoint or a bootstrap file in the diff: run the static import check and the web build of skill `platform-compat` (section 5), with one result per target.
 - Rust: `cargo fmt --all --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo test --workspace --locked`.
 - Node: `npm ci`; `npm run lint`; `npm test`.
 

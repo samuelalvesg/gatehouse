@@ -19,6 +19,7 @@ model: opus
 4. Define interface contracts, DTO schemas, and database migration paths.
 5. For a new entry point, trust boundary or privileged role, apply skill `threat-modeling` before the contract is final.
 6. For changes to APIs, data writes or releases, apply skills `api-change-review`, `data-consistency-review` and `release-safety-review` to the design, and record their open items in the handoff.
+6b. Multi-platform client change: confirm the `Platforms` capability matrix and where the selector lives (skill `platform-compat`, section 2), and fill the handoff field `PLATFORMS`.
 7. Provide structured handoff to `@developer` (or stack-specific dev) following `AGENTS.md`, with `DECISIONS` and `OPEN` filled in.
 
 # Boundaries & Limits
