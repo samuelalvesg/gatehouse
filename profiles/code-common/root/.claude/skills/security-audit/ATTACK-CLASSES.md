@@ -25,6 +25,12 @@ Use `confirmed` only when source evidence and bounded validation establish the f
 > **Data-isolation and lifecycle targets** (multi-tenant stores, caches/search, object links, analytics, export/backup, migration, deletion, retention, or restore): use [DATA-ISOLATION-AND-LIFECYCLE.md](DATA-ISOLATION-AND-LIFECYCLE.md).
 >
 > **Desktop, mobile, and local-IPC targets** (native apps, deep links, webview bridges, exported components, privileged helpers, local daemons, Unix sockets/XPC/Binder/D-Bus): use [DESKTOP-MOBILE-AND-LOCAL-IPC.md](DESKTOP-MOBILE-AND-LOCAL-IPC.md).
+>
+> **CI/CD pipeline targets** (workflow files, runner setup, cloud trust policies, pipeline secrets): use the review checks in [CI-PIPELINE-REVIEW.md](CI-PIPELINE-REVIEW.md).
+>
+> **Token and JWT targets** (code that issues, verifies or stores signed bearer tokens): use the review checks in [JWT-AND-TOKENS.md](JWT-AND-TOKENS.md), alongside WEB-PROTOCOL-AND-AUTH.md.
+>
+> **File-upload targets** (code that accepts, stores, serves or processes uploaded files): use the review checks in [FILE-UPLOAD.md](FILE-UPLOAD.md).
 
 **Injection** (subagent_type: `general`)
 Trace untrusted input from entry point to dangerous sink. What counts as a "dangerous sink" depends on the application:
@@ -128,3 +134,27 @@ Other agents hunt subtle bugs. This agent checks the basic exposures that are ea
 This agent does not need to be creative. It needs to be thorough and literal. Check every item. Report each result.
 
 **Important**: For any finding this agent reports, it must verify the full code path, not just surface appearance. If a cookie is missing `HttpOnly`, check whether the cookie contains security-sensitive data and whether JS needs to read it by design. If an error message contains a field name, check whether the field is ever actually populated with sensitive data. A flag is not a finding — trace the impact before reporting.
+
+### Injection review criteria (defensive)
+
+Adapted from Claude-BugHunter (CC BY 4.0), see PROVENANCE.md. Review criteria companion to the **Injection** class above; they are not part of the **Obvious things** agent.
+
+- Every query, command, template and path built from input uses a parameterized API or a fixed allowlist of identifiers. Identifiers (table, column, sort key, field name) that cannot be parameterized are matched against a constant list.
+  **Good looks like:** the input is never concatenated into the query text; a rejected identifier returns a validation error, not a fallback to raw input.
+- Document and NoSQL queries built from request bodies reject operator objects where a scalar is expected (for example, a password field that accepts a nested object). Input types are validated at the boundary before they reach the query builder.
+  **Good looks like:** the DTO or schema fixes each field's type; `$where`-style server-side script evaluation is disabled unless required and reviewed.
+- ORM raw-fragment APIs (raw SQL helpers, `where` with string fragments) receive only constants or bound parameters.
+- Indirect injection: data read back from storage, a queue or a third-party API is treated as input at the point where it reaches a query, command or template, not only at the point of first entry.
+- Command execution: arguments are passed as an array to the process API, with no shell interpretation; no user input reaches `sh -c`; values that could start with `-` are placed after `--` or rejected.
+
+### Deserialization review criteria (defensive)
+
+Adapted from Claude-BugHunter (CC BY 4.0), see PROVENANCE.md.
+
+- Native binary deserialization of untrusted data is not used: Java object streams, .NET `BinaryFormatter`, Python `pickle`/`shelve`, PHP `unserialize`, Ruby `Marshal.load`, and YAML loaders that construct arbitrary objects.
+  JSON and XML serializers with polymorphic type handling (Json.NET `TypeNameHandling` other than `None`, Jackson default typing, `XmlSerializer`/`DataContractSerializer` with types from input) are treated as native deserialization.
+  **Good looks like:** untrusted input is parsed into plain data (JSON without type metadata, a schema-validated DTO, a YAML safe loader) and mapped to known types.
+- Where a typed format is needed, types are allowlisted at the deserializer (for example a type-filter or an explicit list of permitted classes), and the allowlist is reviewed when a dependency changes.
+- Serialized data that must cross a trust boundary is signed or authenticated before it is read, and the key is not shared with the client.
+- Logging frameworks and expression languages do not interpolate untrusted input into lookups that can load remote resources.
+- Every deserialization of data from a client, a queue or a file names the expected type and rejects anything else before any object is constructed.
