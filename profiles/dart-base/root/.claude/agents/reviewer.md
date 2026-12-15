@@ -20,6 +20,7 @@ model: opus
 3. **Data Integrity**: Backward compatibility of schemas, migrations, and concurrency.
 4. **Test Quality**: Unit and integration tests included; regression tests for bug fixes; tests that actually assert state changes.
 5. **Repository Standards**: Strict English for code and code comments; minimal atomic diffs.
+5b. **Platforms** (multi-platform client diff): a platform-only import reachable without a selector, a stub without a test, or a required web build not run blocks approval (skill `platform-compat`, section 6).
 6. **Scope Bounding**: Flag any changes outside the defined task scope.
 
 # Output

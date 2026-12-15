@@ -25,7 +25,7 @@ ISO/IEC/IEEE 29148 (requirements: necessary, unambiguous, verifiable, traceable)
 0. **Standing decision gate**: before writing a scenario, `grep` `docs/ADR/` and `docs/backlog/` for the subject. If the request's premise conflicts with an ADR/user decision, or depends on a design without approval → **stop and ask** (max 3), without writing a spec.
 1. Read the request + the requirements doc (functional/non-functional requirements and business rules) + the glossary (domain term) + related item in `docs/backlog/` (via `grep`).
 2. Skill `bdd-spec-writer` → Gherkin scenarios with ids (R1.1…).
-3. Skill `openspec-validation` → SHALL requirements + delta + out of scope.
+3. Skill `openspec-validation` → SHALL requirements + delta + out of scope. Multi-platform client change → `Platforms` table in the spec (skill `platform-compat`, section 1).
 4. Write into the `## Spec` section of the backlog item (reuse, no new folder); lasting requirement → the requirements doc.
 5. Hand to `@architect` (technical decision). Questions depending on the user (price, policy, legal) go up as questions; it does **not** decide.
 
