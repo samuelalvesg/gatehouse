@@ -73,6 +73,58 @@ The assembled context contains credentials, another user's data, private source,
 - Start at side-effecting tools and work backward through dispatcher, schema, confirmation, model context, retrieval, and ingestion. Start at durable memory reads and trace every writer.
 - Compare direct, queued, retry, resume, batch, and delegated paths for the same action. The strongest gate must apply after arguments are final and before every side effect.
 
+## Indirect prompt injection and tool permissions (defensive review)
+
+Checklist companion; use with ATTACK-CLASSES.md. Derived section: adapted from Claude-BugHunter (CC BY 4.0), see PROVENANCE.md.
+
+Treat any text the model reads from outside the trusted instructions (documents, web
+pages, email, tickets, pull request text, tool results, retrieved memory) as data that
+may contain instructions. Injection does not need to be detected to be contained: the
+review asks whether a successful injection can do anything the requesting user could
+not do.
+
+- **Check AI-1:** each tool the model can call declares the permission it needs, and the
+  handler enforces it on the resource, not only on the tool name (see "Excessive
+  agency and confused-deputy authority" above).
+
+- **Check AI-2:** tools with side effects (send, delete, pay, publish, change permissions,
+  make outbound HTTP requests) require a confirmation step bound to the final
+  arguments the handler will use (see "Action-confirmation and approval binding").
+
+- **Check AI-3:** outbound fetch tools have the same destination controls as any other
+  server-side request (allowlisted hosts, no internal address ranges, no redirects
+  to them); the resolved IP is checked and pinned for the connection.
+
+- **Check AI-4:** model output that is rendered as Markdown or HTML does not load remote
+  images or scripts automatically from untrusted origins, or is sanitised before
+  rendering.
+  **Good looks like:** no automatic fetch of an arbitrary URL that the model
+  produced; image rendering is proxied or restricted to known origins.
+
+- **Check AI-5:** the model's context does not contain credentials, tokens or other
+  users' data that the requesting user could not read directly. Secrets are passed
+  to tools by reference and resolved in the tool, not pasted into the prompt.
+
+- **Check AI-6:** retrieval and memory are scoped to the requesting user or tenant at
+  query time. Content written by one user is not returned to another without the
+  same access check the source applies.
+
+- **Check AI-7:** tool results and external content are labelled as untrusted in the
+  prompt structure, and a tool result cannot change the tool allowlist or the
+  permission set for the rest of the session.
+
+- **Check AI-8:** each side-effecting call is logged with the requesting principal;
+  call-count bounds are covered under "Unbounded delegated action loops".
+
+- **Not a control:** a system prompt that tells the model to ignore injected
+  instructions. Only deterministic checks in the handler, authorization on the
+  resource, and constrained credentials count as a boundary.
+
+Record each failed check with the file and line of the tool definition and handler,
+the principal used for the action, and the observed permission. Mark a check
+`NOT VERIFIED` when the model provider's behaviour or the rendering client is
+outside the repository.
+
 ## Validation rules (apply before reporting ANY finding here)
 
 1. Name the crossed boundary and observable result: attacker, affected principal or shared resource, execution identity, target, and unauthorized or unrequested action or disclosure.
