@@ -24,6 +24,7 @@ The single canonical file for any agent (Claude Code, Cursor, Aider…).
 - **Documentation**: a claim about the code's state only with `grep` or reading in this session; otherwise "not verified". Numbers in documents come from a script.
 - **Number of PRs**: as few as possible. Gather related changes into one PR, as a **draft**; mark it ready only at the end. CI runs only when a PR is marked ready for review. The user does the merge.
 - **Git**: commit and push only when the user asks; never directly on the main branch; never `--force` or `reset --hard` on someone else's branch.
+- **AI tools in the product** (when the product has an assistant or AI tools): every tool declares its risk: Low (reads), Reversible (writes that can be undone) or External (reaches people or systems outside the product). Reversible and External tools produce a draft that a person with permission approves in the app before anything is written or sent, and they are never offered to runs without a person (bots, schedules, workflows triggered by events). The spec of a new tool states its risk; no tool has a default.
 
 ## Agent team (`.agents/agents/`, `.agents/skills/`)
 Pipeline: `@spec-analyst` → `@architect` → `@developer` (one copy per stack) → `@qa-engineer` → `@reviewer`.
