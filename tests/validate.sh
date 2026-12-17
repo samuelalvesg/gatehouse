@@ -29,6 +29,15 @@ echo '{"enabledPlugins": {"x@undeclared": true}}' > "$neg"
 if check_settings "$neg" >/dev/null; then echo "check_settings accepted an undeclared marketplace"; fail=1; fi
 rm -f "$neg"
 [ -f "$root/template/.claude/skills/verify-delivery/SKILL.md" ] || { echo "missing skill verify-delivery"; fail=1; }
+python3 -B -m unittest -q "$root/tests/test_guard.py" || fail=1
+python3 -B -m unittest -q "$root/tests/test_review_repo.py" || fail=1
+for f in "$root"/template/.claude/hooks/* "$root"/template/.claude/rules/*; do
+  cmp -s "$f" "$root/profiles/code-common/root/.claude/${f#"$root"/template/.claude/}" || { echo "code-common copy differs: $f"; fail=1; }
+done
+merged="$(mktemp -d)"
+python3 "$root/scripts/merge-claude-settings.py" "$merged" && cp "$merged/.claude/settings.json" "$merged/first"
+python3 "$root/scripts/merge-claude-settings.py" "$merged" && cmp -s "$merged/first" "$merged/.claude/settings.json" || { echo "settings merge is not idempotent"; fail=1; }
+rm -rf "$merged"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 "$root/install.sh" "$tmp" >/dev/null
 echo "keep" > "$tmp/AGENTS.md"
