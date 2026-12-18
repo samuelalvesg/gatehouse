@@ -75,7 +75,7 @@ Run these from `template/` when you change skills:
 | `code-smell-eliminator` | Identifies and eliminates code smells, dead code, excessive complexity, and architectural degradation without altering behavior. |
 | `data-consistency-review` | Review of how a change keeps data correct under concurrency, retries and partial failure (idempotency, locking, check-then-act, sagas, outbox, dead-le |
 | `diagram-generator` | Generates and updates Mermaid diagrams (flow, sequence, ER, C4, dependency) inside .md files, from real code and with per-part status. |
-| `docling` | > |
+| `docling` | Converts a document Claude cannot read directly (PDF, scanned PDF, DOCX, PPTX, XLSX, HTML, images, audio) to Markdown or JSON with Docling. |
 | `dotnet-flutter-hotspots` | Review checklist of frequent defects in C#/.NET services and Flutter/Dart apps: async misuse, EF Core pitfalls, DI lifetimes, cancellation, disposal,  |
 | `ef-core-migration-safety` | Safety review for EF Core migrations against PostgreSQL: lock-ups, NOT NULL without default, one-shot drop or rename, blocking index builds, backfills. |
 | `evidence-report` | Generates fact-based evidence reports for code reviews, QA audits, and security assessments. |
