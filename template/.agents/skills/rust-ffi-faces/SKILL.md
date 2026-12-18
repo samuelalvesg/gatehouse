@@ -7,6 +7,8 @@ description: "Every Rust library ships with all of its faces ready: Rust (rlib),
 
 # The rule
 
+Why: a library written once in Rust, and its wasm, can then be reused by any app, in any language, on any platform, with no new binding work. Each face below is a door for that reuse, so none is left for later.
+
 Every function a Rust library offers to the outside can be called in four ways, and all four are built in the same change as the function:
 
 | Face | Built as | Called from |
@@ -15,6 +17,11 @@ Every function a Rust library offers to the outside can be called in four ways, 
 | C ABI | `cdylib` and `staticlib`, `src/ffi.rs`, header `include/<lib>.h` | C, C++, C# (P/Invoke), Swift, Kotlin (JNI), Python, Go, `dart:ffi` |
 | Dart | `flutter_rust_bridge` in `src/api/`, FRB version pinned with `=` | Flutter apps on every platform |
 | JS / WebAssembly | a `wasm32-unknown-unknown` build: the same C symbols as raw wasm exports, next to the wasm-bindgen glue | browsers, Node, Flutter web through `dart:js_interop` |
+
+Each face is usable on its own, outside the app that first needed it:
+- the C face: the built `cdylib`/`staticlib` and the header are all a C, C#, Swift or Python program needs;
+- the wasm face: the built package (the `.wasm`, its JS glue and a `package.json`) loads in a plain JS page or in Node, with no Flutter; its README shows a short JS example that calls one function, and a Node test runs that example;
+- the Dart face: the FRB package works in any Flutter app that adds it, not only in the first one.
 
 Layout: the logic lives in core crates with plain Rust types and no binding code. The library crate that apps load holds only faces (`crate-type = ["cdylib", "staticlib", "rlib"]`), and each face is a thin wrapper over the same core function. No face holds logic, so every face returns the same result for the same input, and a test proves it.
 
@@ -51,9 +58,9 @@ The crate's README has one row per public function, updated in the same change:
 - Rust: unit tests in the core crate.
 - C ABI: an integration test in `tests/` that calls the `extern "C"` functions: `OK` with the expected bytes, `BAD_ARG` for a null `out`, for a null pointer with a length and for text that is not UTF-8, `PANIC` for a forced panic, and a create-and-free loop for leaks.
 - Dart: the FRB face test, plus a test that calls the C face through `dart:ffi` and checks that both faces return the same bytes.
-- JS/wasm: `cargo check --target wasm32-unknown-unknown -p <crate>`, and the web runtime of the C face in the web test when browser checks run.
+- JS/wasm: `cargo check --target wasm32-unknown-unknown -p <crate>`; the Node test of the README's JS example, run on the built package; and the web runtime of the C face in the web test when browser checks run.
 - A repository that commits the built wasm and its JS glue rebuilds them in the same change (path and script in SPECIFICS). A build step that rebuilds only when the file is missing never notices a stale one, so the web silently loses the new functions. A test that compares the wasm's exports with the `#[no_mangle]` functions of `ffi.rs` catches it.
-- The gate commands go in the `VERIFY` block (as `NOT RUN: gate runs at L2` where the repository's test cadence says so): `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, the `wasm32` check, `cbindgen --verify`, FRB codegen with no diff afterwards, and the repository's web build script.
+- The gate commands go in the `VERIFY` block (as `NOT RUN: gate runs at L2` where the repository's test cadence says so): `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, the `wasm32` check, `cbindgen --verify`, FRB codegen with no diff afterwards, the repository's web build script and the Node test of the wasm package.
 
 # What this skill does not decide
 
