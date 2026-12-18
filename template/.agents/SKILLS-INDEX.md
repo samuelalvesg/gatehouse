@@ -21,6 +21,7 @@ Read this file to choose the narrowest skill for a task. Load one to three skill
 | Architecture decision | `adr-writer` | |
 | Flutter/Dart client: plugin, `dart:io`, `dart:ffi`, web API, entrypoint or bootstrap, or a feature that differs by platform | `platform-compat` | a test plan for the stub and the web build: `test-strategy` |
 | A Rust library crate, or a public function of one, called from an app or another language | `rust-ffi-faces` | the code is async, networked or `unsafe`: `rust-async-safety` |
+| A Flutter screen that redraws from live data many times a second (meters, waveforms, playheads, live charts), or one that uses too much CPU or memory | `flutter-live-data-rendering` | a budget and a profiler run are needed: `performance-profiling` |
 | Keyboard shortcuts in a Flutter app | `flutter-keyboard-shortcuts`, `a11y-audit` | a shortcut collides with a browser or OS key |
 | A shared skill to copy or compare in a repository | `shared-skill-sync` | a drift report is needed |
 

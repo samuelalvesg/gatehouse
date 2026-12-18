@@ -82,6 +82,7 @@ Run these from `template/` when you change skills:
 | `fault-injection-testing` | Test strategies beyond the happy path: fault injection, property-based tests, fuzzing, deterministic time/clock, contract tests, replay/soak/chaos for |
 | `find-skills` | Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or e |
 | `flutter-design-system` | Enforces Flutter Design System and OpenDesign standards, ThemeData/ColorScheme token inheritance, responsive widget architecture, micro-interactions,  |
+| `flutter-live-data-rendering` | Rules for Flutter screens that redraw from live data many times a second (meters, waveforms, playheads, many strips): listen in the smallest widget, repaint without build(), one clock, no allocation in paint(), side-by-side CPU and RAM measurement. |
 | `graph-mapping` | Maps dependencies and blast radius (callers, dependents) before modifying code. |
 | `grill-me` | A relentless interview to sharpen a plan or design. |
 | `humanizer` | | |
