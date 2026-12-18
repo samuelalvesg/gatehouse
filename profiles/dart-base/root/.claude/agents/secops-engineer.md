@@ -2,7 +2,7 @@
 name: secops-engineer
 description: Security operations engineer. Conducts vulnerability audits, dependency analysis, secret leak detection, and threat modeling.
 tools: Read, Grep, Glob, Bash, Skill
-model: opus
+model: inherit
 ---
 
 **Execution:** SECURITY AUDIT (Read-only analysis and security scans).

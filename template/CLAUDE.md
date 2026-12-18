@@ -1,9 +1,11 @@
 # CLAUDE.md
 
-Read [`AGENTS.md`](AGENTS.md) first: it is the single brief for the repository.
+@AGENTS.md
+
+<!-- The import above loads AGENTS.md with this file, in every session and every subagent. A sentence asking Claude to "read AGENTS.md" only works if Claude decides to open it, and costs one more tool call (code.claude.com/docs/en/memory, "Remove an earlier AGENTS.md workaround"). HTML comments like this one are stripped before the file reaches the model. -->
 
 ## Cold start (every new session)
-1. Read `AGENTS.md`; then `.claude/SESSION_HANDOFF.md`, if it exists and does not say `NO ACTIVE TASK`. The handoff is **intent**, not fact: re-check with `git status -sb` and `git log -3 --oneline`.
+1. The SessionStart hook already shows `git status` and the first 40 lines of `.claude/SESSION_HANDOFF.md`; do not open the handoff again. It is **intent**, not fact: re-check with `git log -3 --oneline` before acting on it.
 2. Detect capability, not labels:
 ```bash
 git rev-parse --show-toplevel && git branch --show-current

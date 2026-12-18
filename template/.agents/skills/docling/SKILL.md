@@ -1,17 +1,9 @@
 ---
 name: docling
 description: >
-  Use Docling to understand the content of documents in any supported format —
-  PDF (born-digital or scanned), DOCX, PPTX, XLSX, HTML, Markdown, AsciiDoc,
-  CSV, images, audio, and XML — by converting them into a unified
-  DoclingDocument (Markdown or structured JSON). Use this skill whenever you
-  need to read, parse, convert, extract, or chunk a document you cannot read
-  directly: "what's in this PDF", "convert this to markdown", "extract the
-  tables", "chunk this for RAG", "read this scanned document", "parse this
-  DOCX/PPTX". Covers the `docling` CLI, the Python SDK (DocumentConverter +
-  PipelineOptions), the remote Service Client (self-hosted or managed
-  docling-serve), and the docling-slim install extras for a minimal dependency
-  footprint.
+  Converts a document Claude cannot read directly (PDF, scanned PDF, DOCX, PPTX,
+  XLSX, HTML, images, audio) to Markdown or JSON with Docling, to read it, extract
+  its tables or chunk it for RAG. Covers the CLI, the Python SDK and docling-serve.
 license: MIT
 compatibility: Requires Python 3.10+
 metadata:

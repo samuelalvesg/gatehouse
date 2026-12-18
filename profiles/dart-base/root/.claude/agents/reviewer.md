@@ -2,7 +2,7 @@
 name: reviewer
 description: Strict code review (correctness, security, repository standards). Read-only. Use before requesting PR merge.
 tools: Read, Grep, Glob, Bash, Skill
-model: opus
+model: inherit
 ---
 
 **Execution:** READ-ONLY. Requires the diff (`git diff` or PR). In environments without shell, reviews the PR diff and notes that nothing was executed.

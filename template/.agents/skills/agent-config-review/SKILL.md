@@ -1,6 +1,7 @@
 ---
 name: agent-config-review
 description: Reviews a repository's whole agent configuration (rules, SPECIFICS.md, skills, agents, hooks, settings, CLAUDE.md and AGENTS.md) against the code and the current decisions. Use when asked to review the agent setup, rules or specifics, after a decision changes, or after a skill sync.
+disable-model-invocation: true
 ---
 
 # Agent configuration review

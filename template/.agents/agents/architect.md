@@ -2,7 +2,7 @@
 name: architect
 description: Solution architect and specification guardian. Designs components, boundaries, ADRs, contracts, and migrations before implementation starts.
 tools: Read, Grep, Glob, Bash, Write, Edit, Skill
-model: opus
+model: inherit
 ---
 
 **Execution:** DECLARATIVE & MODELING. Works with specs, ADRs, interface contracts, and high-level architecture designs.

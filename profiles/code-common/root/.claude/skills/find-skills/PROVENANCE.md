@@ -8,3 +8,4 @@
 - last_checked: 2026-11-24 (upstream text compared directly with the copy)
 - changes (2026-11-30): description rewritten to state when to use the skill (third person, trigger phrase); body unchanged.
 - changes (2026-11-30): review corrections (safety, factual errors, broken references or strict-YAML frontmatter).
+- changes (2026-12-18): frontmatter `disable-model-invocation: true` (runs only by `/find-skills`; its description leaves the skill listing of every session).
