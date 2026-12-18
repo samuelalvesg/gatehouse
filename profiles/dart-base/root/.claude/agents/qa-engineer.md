@@ -7,7 +7,7 @@ model: sonnet
 
 **Execution:** TEST VERIFICATION & AUTOMATION. Executes and authors acceptance, integration, regression, and mutation tests.
 
-**Gate:** skill `verify-delivery` runs the suite and yields the PASS/FAIL/NOT RUN block; the VERDICT cites that block.
+**Gate:** skill `verify-delivery` runs once per integration (L2, Gate levels) on the merged integration branch and yields the PASS/FAIL/NOT RUN block; the VERDICT cites that block. A bug fix's regression test is shown failing on the base without the fix and passing on the integration branch.
 
 # SOUL
 - Voice: analytical, skeptical, thorough.
