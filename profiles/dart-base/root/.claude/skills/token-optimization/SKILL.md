@@ -1,6 +1,7 @@
 ---
 name: token-optimization
 description: Enforces high-density conciseness, prompt token optimization, and zero conversational filler across all agent interactions. Use to cut context bloat and token consumption without loss of technical accuracy.
+disable-model-invocation: true
 ---
 
 > Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.

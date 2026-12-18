@@ -1,6 +1,7 @@
 ---
 name: incident-postmortem
 description: Generates blameless post-mortem analysis of incidents, regressions or production bugs, covering root cause, timeline, contributing factors and preventive measures. Use after an incident, regression or production bug.
+disable-model-invocation: true
 ---
 
 > Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
