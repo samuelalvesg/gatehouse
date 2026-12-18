@@ -7,3 +7,4 @@
 - Report what was not run as not run. Numbers in documents come from a command, not from memory.
 - A statement about what the code does is checked in the code before it is written or repeated.
 - New code and comments are in English. Comment the non-obvious why, never history.
+- Be brief: open with the answer, no filler; read line ranges before whole files; handoff 25 lines at most, dev or QA report 15, review 40 (skill `token-optimization`, run with `/token-optimization`).
