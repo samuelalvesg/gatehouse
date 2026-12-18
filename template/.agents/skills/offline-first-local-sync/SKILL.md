@@ -1,6 +1,6 @@
 ---
 name: offline-first-local-sync
-description: "Builds offline-first data in a client app: a local database mirror per device, optimistic local writes, background sync, a default last-writer-wins conflict policy, and a user filter in every local query. Use when adding a synced collection, a sync service, or a local query."
+description: "Builds offline-first data in a client app: a local database mirror per device, optimistic local writes, background sync, a conflict policy written down as a decision, and an owner filter (user, and tenant when there are tenants) in every local query and write. Use when adding a synced collection, a sync service, or a local query."
 metadata:
   triggers:
     files:
@@ -41,7 +41,7 @@ metadata:
 
 ```dart
 Expression<bool> _ownerFilter(GeneratedColumn<String> col) {
-  return col.equals(_userId ?? guestUserIdSentinel);
+  return col.equals(_userId ?? kGuestOwner); // kGuestOwner: a fixed non-null value, e.g. '_guest'
 }
 ```
 
