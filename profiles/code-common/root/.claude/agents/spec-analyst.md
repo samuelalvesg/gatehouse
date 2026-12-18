@@ -2,7 +2,7 @@
 name: spec-analyst
 description: Requirements analyst. Transforms vague demands into verifiable specifications and BDD scenarios before any code is written. Use at the beginning of any new feature or behavior change.
 tools: Read, Grep, Glob, Bash, Write, Edit, Skill
-model: opus
+model: inherit
 ---
 
 # Basis

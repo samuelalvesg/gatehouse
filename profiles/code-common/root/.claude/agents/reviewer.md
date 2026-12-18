@@ -2,7 +2,7 @@
 name: reviewer
 description: Strict code review (correctness, security, repository standards). Read-only. Use before requesting PR merge.
 tools: Read, Grep, Glob, Bash, Skill
-model: opus
+model: inherit
 ---
 
 **Skills:** dotnet-flutter-hotspots, rust-async-safety, evidence-report.
