@@ -41,10 +41,15 @@ Internal adaptation (P235); no source defines it for LLM agents. Not enforced by
 - Rust: `cargo fmt --all --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo test --workspace --locked`.
 - Node: `npm ci`; `npm run lint`; `npm test`.
 
+## PR in a set: merge order and blockers
+
+A PR that is stacked, changes a contract another repository consumes, is deployed together with another PR, or must merge in a given order carries a `## Merge order and blockers` section in its body: the order (PRs before and after, repository and number), what blocks the merge, what blocks the deploy (configuration by name, never a value; migrations; PRs deployed together), post-merge duties, and what was NOT RUN. Before such a PR leaves draft, check the section: a set PR without it, or with a section that contradicts the current state (a cleared blocker still listed, a PR missing from the order), is FAIL. The repository's PR procedure and the command that updates a PR body are in SPECIFICS.
+
 ## Report (same block in the PR body and in `SESSION_HANDOFF.md`)
 
 ```
 VERIFY: <repo> @ <short sha>
 <command> → PASS | FAIL (<n>) | NOT RUN: <reason>
 SUITE: total / passed / failed / skipped
+MERGE ORDER: present | missing (FAIL) | n/a (single PR)
 ```

@@ -30,7 +30,7 @@ Allowed statuses: `📝 Registered`, `🟡 In progress`, `🟡 Partial`, `✅ Do
 
 ## Item body
 
-Context (the problem, facts only), open decisions, subitems as checkboxes with their done criteria, and references. A spec goes under `## Spec`, with `SHALL` for requirements and `WHEN/THEN` for scenarios.
+Context (the problem, facts only), open decisions, subitems as checkboxes with their done criteria, and references. A spec goes under `## Spec`, with `SHALL` for requirements and `WHEN/THEN` for scenarios, validated with skill `openspec-validation`. A client-facing spec also has the `Platforms` table (skill `platform-compat`, section 1).
 
 ## Procedure
 
@@ -42,4 +42,9 @@ Context (the problem, facts only), open decisions, subitems as checkboxes with t
 
 Migrating a single-file backlog: `python3 scripts/backlog/split_backlog.py --source <old.md> --epic <name>` is a dry run that reports any line it would lose. Add `--write` only when the dry run reports none.
 
-If the scripts cannot run, edit both places by hand and report "not verified by script".
+If the scripts cannot run, edit both places by hand and report "not verified by script". A repository whose labels, file names, statuses or scripts differ from the defaults above lists them in SPECIFICS, and those win.
+
+## Related Topics
+
+- Spec validation: `openspec-validation`.
+- Review findings that become items: `vertical-slice-review`.
