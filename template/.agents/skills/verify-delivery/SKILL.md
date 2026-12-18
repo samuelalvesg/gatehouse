@@ -22,16 +22,15 @@ description: Runs this repository's delivery gate (build, lint, tests, migration
 - A test runner that skips tests silently (database, container, device) is FAIL until the skip count is zero or each skip has a stated reason.
 - Keep only failures, totals and skip lines in the report; drop green logs.
 
-## Gate levels (fast loop per edit, slow gate once per integration)
+## Gate levels (implement first, one gate per integration)
 
 Internal adaptation (P235); no source defines it for LLM agents. Not enforced by a hook.
 
-- **L0, after each edit (the agent):** compile or analyze the touched files, or run only the test just written (a filter, one file, one test name). Never the full suite.
-- **L1, once per task, before handoff (the developer agent):** all tests of the touched package or project, plus the migration check if a migration was added. Report a `VERIFY` block with an honest `NOT RUN`.
-- **L2, once per integration (the main session or the QA agent, never a developer agent):** parallel agents work in separate worktrees, each on its own branch, and do not run the full suite. Merge the branches one at a time into one integration branch, re-sync the rest after each merge, then run the full gate of every touched repo once. Tasks that touch the same files stay sequential; batches of 2 to 4 branches.
+- **Developer agents:** implement, write the tests the change needs, and commit on the task branch. They run no tests, analyzers or check scripts; their handoff carries a `VERIFY` block with each command `NOT RUN: gate runs at L2`, and a bug fix names its regression test.
+- **L2, once per integration (the main session or the QA agent, never a developer agent):** parallel agents work in separate worktrees, each on its own branch. Merge the branches one at a time into one integration branch, re-sync the rest after each merge, then run the full gate of every touched repo once, including the migration check when a migration was added. Tasks that touch the same files stay sequential; batches of 2 to 4 branches.
 - **L3, before a PR is marked ready (reviewer and main session):** the L2 result on the final head SHA, plus review. If anything was pushed after L2, run L2 again. A draft push needs no gate when drafts run no CI.
 - **Red L2:** stop merging. Rerun the failing test 2 or 3 times; a result that changes with no code change is flaky (skill `test-reliability`), never fixed by weakening. Otherwise find the branch the failing test touches (`git diff --stat`, test-to-file mapping), or bisect by merge order. The owning agent fixes it, or the merge is reverted; then rerun L2.
-- **Never skipped or deferred:** (1) a regression test is shown failing before the fix and passing after, at least once, in L0 or L1; (2) security tasks run their own tests at L1 and L2; (3) a migration: the migration check plus a database test with at least one pre-existing row, at L1 and again at L2; (4) a single-agent, single-file task still needs L1; (5) no agent weakens, skips or deletes a test, and a skipped database test is FAIL.
+- **Never skipped or deferred (all at L2):** (1) a regression test is shown failing before the fix (on the base without it) and passing after, at least once; (2) security tasks run their own tests; (3) a migration: the migration check plus a database test with at least one pre-existing row; (4) a single-agent, single-file task still goes through L2 before its PR is marked ready; (5) no agent weakens, skips or deletes a test, and a skipped database test is FAIL.
 
 ## Commands by stack (copy the ones that apply into the repository's gate, then delete this list)
 
@@ -41,10 +40,15 @@ Internal adaptation (P235); no source defines it for LLM agents. Not enforced by
 - Rust: `cargo fmt --all --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo test --workspace --locked`.
 - Node: `npm ci`; `npm run lint`; `npm test`.
 
+## PR in a set: merge order and blockers
+
+A PR that is stacked, changes a contract another repository consumes, is deployed together with another PR, or must merge in a given order carries a `## Merge order and blockers` section in its body: the order (PRs before and after, repository and number), what blocks the merge, what blocks the deploy (configuration by name, never a value; migrations; PRs deployed together), post-merge duties, and what was NOT RUN. Before such a PR leaves draft, check the section: a set PR without it, or with a section that contradicts the current state (a cleared blocker still listed, a PR missing from the order), is FAIL. The repository's PR procedure and the command that updates a PR body are in SPECIFICS.
+
 ## Report (same block in the PR body and in `SESSION_HANDOFF.md`)
 
 ```
 VERIFY: <repo> @ <short sha>
 <command> → PASS | FAIL (<n>) | NOT RUN: <reason>
 SUITE: total / passed / failed / skipped
+MERGE ORDER: present | missing (FAIL) | n/a (single PR)
 ```

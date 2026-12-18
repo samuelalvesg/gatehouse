@@ -23,7 +23,7 @@ metadata:
 |---|---|
 | Pure logic: validation, calculation, formatting | Unit test with mocked dependencies, no database |
 | Controller routing and HTTP contract | Controller test with mocked services |
-| Persisted rules, constraints, migrations, concurrency | Integration test against a real database container |
+| Persisted rules, constraints, migrations, JSON columns, tenant isolation, concurrency | Integration test against a real database container |
 
 ## Rules
 
@@ -35,7 +35,21 @@ metadata:
 6. **Raw SQL bypasses the ORM's query filters and tracking.** Cover each raw query with an integration test that checks soft-delete and tenant filters by hand.
 7. **Fix the code when a test fails.** Never skip, delete or loosen an assertion to get green, because that hides the defect.
 
+## Shape of an integration test
+
+```text
+class <Rule>Tests (async setup and teardown)
+  setup: clear the tables this class uses        # clean state before each test
+  test <Method>_<Scenario>_<ExpectedBehavior>:    # marked with the attribute that skips without a container
+    arrange: insert the rows the rule needs, through the real schema
+    act: call the service
+    assert: check the persisted result, not only the return value
+```
+
+The repository's attribute, base class, complete model test and run command are in SPECIFICS.
+
 ## Related Topics
 
 - Test strategy by layer: `test-strategy`.
 - Migration review: `ef-core-migration-safety`.
+- Tenant isolation tests: `multi-tenant-isolation`.

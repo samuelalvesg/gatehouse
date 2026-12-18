@@ -44,3 +44,8 @@ metadata:
 - [ ] Subscriber is idempotent and tested.
 - [ ] Every subscriber of the topic is covered by a test.
 - [ ] Hub method signature documented.
+
+## Related Topics
+
+- Resilience and retries: `resilience-patterns`.
+- Telemetry on the path: `telemetry-tracing`.

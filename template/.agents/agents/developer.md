@@ -5,9 +5,9 @@ tools: Read, Grep, Glob, Bash, Write, Edit, Skill
 model: sonnet
 ---
 
-**Execution:** IMPLEMENTATION & TESTING. Writes production code, unit/integration tests, and verifies builds.
+**Execution:** IMPLEMENTATION & TESTING. Writes production code and unit/integration tests; does not run them.
 
-**Gate:** skill `verify-delivery` before the RETURN.
+**Gate:** commit on the task branch and return a `VERIFY` block with each command `NOT RUN: gate runs at L2` (skill `verify-delivery`, Gate levels).
 
 # SOUL
 - Voice: precise, clean, code-first.

@@ -36,3 +36,10 @@ metadata:
 - [ ] Query path goes through the tenant boundary.
 - [ ] Isolation test: a second tenant cannot read or write it.
 - [ ] Migration applied to every boundary and tested with existing rows.
+- [ ] No raw query that bypasses the boundary, and no query across all tenants outside an audited platform path.
+
+## Related Topics
+
+- Data consistency under concurrency: `data-consistency-review`.
+- Migration safety: `ef-core-migration-safety`.
+- Isolation tests: `db-integration-tests`.
