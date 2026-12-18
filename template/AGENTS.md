@@ -51,7 +51,7 @@ ENVIRONMENT: <shell? ferramentas que faltam>
 - **Prefer one agent.** This is a recommendation until two weeks of `CALLS` data exist. Bring in a specialist only for a trigger (contract change, security, migration, cross-layer scope); the handoff records the trigger or "none (single agent)". QA and reviewer keep separate contexts, because independent verification is a valid reason to split.
 - In Claude Code: the `Agent` tool with `subagent_type: <name>` and the literal handoff as the prompt (the subagent does not inherit the conversation). Without subagents: open `.claude/agents/<name>.md` and switch role by writing `[ROLE: @name]`.
 
-**Test levels:** developer agents run L0/L1 only; the full gate runs once per integration (L2) and on the final head before ready (L3), by the main session or QA - see the Gate levels section of `verify-delivery`.
+**Test levels:** developer agents implement, write tests and commit, and run no tests (`VERIFY` block with `NOT RUN`); the full gate runs once per integration (L2) and on the final head before ready (L3), by the main session or QA - see the Gate levels section of `verify-delivery`.
 
 **Hard limits (no agent does these alone):** merge or a PR marked ready without green tests; touching credentials, `.env` or production; deleting what it did not create; sending data to an external service; weakening, skipping or deleting a test to make it pass.
 
