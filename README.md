@@ -98,6 +98,7 @@ Run these from `template/` when you change skills:
 | `resilience-patterns` | Designs and reviews resilience for services, workers, edge gateways and offline-first apps: timeouts, retries with jitter, circuit breakers, bulkheads |
 | `root-cause-debug` | Investigates software bugs and unexpected behaviors down to their fundamental root cause using structured hypotheses and reproducible evidence, not su |
 | `rust-async-safety` | Review checklist for Rust services, edge collectors and FFI crates: error handling, async/tokio pitfalls, concurrency, unsafe/FFI boundaries, memory a |
+| `rust-ffi-faces` | Every Rust library ships with all of its faces ready: Rust (rlib), C ABI (cdylib and staticlib with a C header), Dart (flutter_rust_bridge) and JS/WebAssembly. |
 | `tech-debt-triage` | Analyzes, categorizes, and prioritizes technical debt, legacy code, and architectural inconsistencies into actionable backlog tasks with clear risk/re |
 | `telemetry-tracing` | Structured logs, health metrics and distributed tracing (OpenTelemetry) without degrading performance or leaking data. |
 | `test-mutation-audit` | Evaluates test suite quality and coverage by introducing artificial faults (mutations) to verify that tests fail when code is defective. |
