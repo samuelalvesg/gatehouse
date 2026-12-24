@@ -245,6 +245,12 @@ Patterns that the skills should follow, each tied to its sources in [LITERATURE.
 | P233 | Semantics expose state (button, selected, expanded) as well as label | L193 | `ui-ux-pillars` SKILL.md §3 Screen readers; `a11y-audit` | partial |
 | P234 | Custom tap targets with a fixed size reach the platform minimum (48 dp Android, 44 pt iOS) and carry a name | L118, L89 | `ui-ux-pillars` SKILL.md §3 Touch targets | adopted |
 | P235 | Test cadence: developer agents implement, write tests and commit without running them; L2 full gate once per integration of worktree branches, L3 on the final head before ready; the never-skipped list runs at L2 | L194, L195, L196, L197, L198, L199; internal, adapted (no source defines it for LLM agents) | `verify-delivery` (Gate levels); `template/AGENTS.md` | proposed |
+| P236 | Text at 200% wraps; a title may truncate only if its full text is shown elsewhere on the screen | project dry run (bible_with_me) | `ui-ux-pillars` SKILL.md §3 Text scale | internal |
+| P237 | Ctrl+letter shortcuts collide with browser shortcuts on Web; a bare key must not take text input | project dry run (bible_with_me) | `ui-ux-pillars` SKILL.md §3 Keyboard | internal |
+| P238 | A busy control keeps its accessible name | project dry run (bible_with_me) | `ui-ux-pillars` SKILL.md §4 States | internal |
+| P239 | A disabled icon-only control says why, or the list edge makes the reason obvious | project dry run (SDK) | `ui-ux-pillars` SKILL.md §4 States | internal |
+| P240 | A published package may ship strings only when the caller can override them | project dry run (SDK) | `ui-ux-pillars` SKILL.md §5 Public API | internal |
+| P241 | A text button used as a control has a visible affordance | project dry run (SDK) | `ui-ux-pillars` SKILL.md §7 #6 | internal |
 
 **Corrections applied (2026-11-30):** P03 now gives two panes at large and three at extra-large (M3); P09 marks 3.3.1 and 3.3.7 as level A.
 

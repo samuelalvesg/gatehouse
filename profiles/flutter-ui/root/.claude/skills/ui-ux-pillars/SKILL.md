@@ -45,9 +45,9 @@ This skill reviews existing UI. Create new UI through `frontend-design` (verifie
 - Pane widths have a minimum and a maximum. Record the list width and the minimum detail width as project choices; do not present them as Material numbers.
 
 **Navigation counts:**
-- Bar: 3 to 5 destinations, mobile and tablet only. Labels 1 to 2 words, never truncated. Fixed positions.
+- Bar: 3 to 5 destinations, mobile and tablet only. Labels 1 to 2 words, never truncated. Fixed positions. On compact, 3 to 5 destinations use the bar.
 - Fewer than 3 peer destinations: tabs group the content at one level, not navigation. More than 5: rail or drawer.
-- Rail: 3 to 7 items, never fully hidden. Compact always uses a bar.
+- Rail: 3 to 7 items, never fully hidden. More than 5 destinations use the rail or drawer even on compact, because a scrollable bar scrolls and hides tabs beyond the fifth (source: project review of pillar_ui, decision 11; the 3 to 5 bar count is Material 3, see the Bar line above).
 
 **Navigation containers:**
 
@@ -91,6 +91,7 @@ This skill reviews existing UI. Create new UI through `frontend-design` (verifie
 - Consistency (Nielsen 4): the same control, label and token for the same job on every screen.
 - Typography review checks [frontend-design (verified against the local plugin copy), typography anti-patterns]: no single accent word in a headline; no all-caps labels; no decorative label above content unless the content is a real sequence. Where the brief fixes a visual direction, follow the brief; these checks apply where the brief leaves the choice open.
 - Figma alignment: `NOT VERIFIED`. The Figma skills are not readable on disk; no Figma variable or token rule is recorded yet.
+- Shared package whose theme comes from another library: when a shared package builds its theme on another library (pillar_ui builds its theme from material_ui), the package exposes its tokens through its own theme (its own `ThemeData`, `ColorScheme`, `textTheme` or `ThemeExtension`). The `ColorScheme` and `textTheme` rules of this section apply to that exposed theme, not to the wrapped library. Source: project review of pillar_ui, decision 11 (project-review rule; NOT VERIFIED as a published standard).
 
 ## 3. Accessibility
 
@@ -98,8 +99,8 @@ This skill reviews existing UI. Create new UI through `frontend-design` (verifie
 - **Contrast:** text 4.5:1; large text and non-text (icons, borders that carry meaning) 3:1. Optional HIG 7:1 for small custom text.
 - **Meaning:** never by colour alone. Pair colour with text or an icon.
 - **Focus:** visible against both themes. Show the focus ring only in keyboard (traditional) highlight mode; pointer focus shows no ring (`FocusManager.instance.highlightMode`; source: internal app code, not a published standard). Device behaviour NOT VERIFIED. Overlays must not hide the focused element (WCAG 2.4.11, AA): partial overlap passes, full coverage fails. Test through the overlay with keyboard focus.
-- **Keyboard:** Tab follows reading order; arrows move between siblings; Enter and Space activate. On web and desktop, prefer Alt+digit over Ctrl+digit, because Ctrl+digit is commonly used by browsers for tab switching (NOT VERIFIED per platform; L191). Shortcuts must not collide with browser or OS keys (source: internal app code). Test with `sendKeyEvent`.
-- **Text scale 200%:** nothing truncates; text wraps.
+- **Keyboard:** Tab follows reading order; arrows move between siblings; Enter and Space activate. On web and desktop, prefer Alt+digit over Ctrl+digit, because Ctrl+digit is commonly used by browsers for tab switching (NOT VERIFIED per platform; L191). Shortcuts must not collide with browser or OS keys (source: internal app code). Ctrl+letter shortcuts (for example Ctrl+F, Ctrl+T, Ctrl+W) collide with browser shortcuts on Web: prefer Alt. A bare key (Enter, Escape) must not take input from a focused text field (NOT VERIFIED until tested; project rule). Test with `sendKeyEvent`.
+- **Text scale 200%:** text wraps. A title may truncate with an ellipsis only when its full text is shown elsewhere on the same screen; the 200% result is NOT VERIFIED until tested (project rule).
 - **Motion:** respect reduced motion (`MediaQuery.disableAnimationsOf(context)`). Motion becomes a cut.
 - **Screen readers:** every control has a label and, where it applies, its state (`button`, `selected`, `expanded`) (WCAG 4.1.2; L193, NOT VERIFIED); decorative items are excluded; errors are announced (`liveRegion`). NOT VERIFIED until tested with TalkBack or VoiceOver.
 
@@ -108,6 +109,8 @@ This skill reviews existing UI. Create new UI through `frontend-design` (verifie
 - Every component lists default, hover, focus, pressed, disabled, loading, empty and error.
 - Empty: one clear next step. Hover: no hover on touch screens (no source in docs/LITERATURE.md; hover values on pointer devices NOT VERIFIED). Pressed: platform feedback (see references/material-android.md and references/apple-hig.md); exact values NOT VERIFIED. Disabled: the dimmed control's contrast is NOT VERIFIED until measured; say why it is disabled (heuristic 5).
 - Every action that takes time shows feedback.
+- A control that shows a spinner while busy keeps its accessible name (its visible label or a `semanticsLabel`); a spinner that replaces the whole label has no name. NOT VERIFIED until read on TalkBack or VoiceOver (project rule).
+- A disabled icon-only control gets a tooltip or nearby text that says why, unless the edge of a list makes the reason obvious (for example, the first or last chapter). NOT VERIFIED until tested (project rule).
 - **Timing (Nielsen 1, 1993):** under about 1 s, an indicator is optional; from about 1 s, show progress; from about 10 s, show progress with an estimate or cancel. Mark `NOT VERIFIED` until measured.
 - **Progress:** determinate when the duration is known, indeterminate when not. Indicators are transient (HIG, L48). Do not switch the indicator type for the same activity.
 - **Loading:** placeholders in the shape of the coming content over a lone spinner. Keep existing data on screen while refreshing. Static under reduced motion.
@@ -117,7 +120,7 @@ This skill reviews existing UI. Create new UI through `frontend-design` (verifie
 
 ## 5. Shared package API
 
-- Labels, tooltips and messages come from parameters, not fixed language. A package used by one app may default them to that app's language; a published package takes them from the caller.
+- Labels, tooltips and messages come from parameters, not fixed language. A package used by one app may default them to that app's language; a published package takes them from the caller. A published package may ship its own strings only when the caller can override them (parameter or locale delegate); a fixed language is a finding (project rule).
 - Changed defaults are breaking: CHANGELOG and version.
 - Each finding ships with a widget test: semantics, text scale, dark theme, narrow and wide width.
 
@@ -138,7 +141,7 @@ Heuristics 2 (match with the real world) is in `ux-copy-ptbr`; 4 in section 2; 9
 | 1 | Status | Section 4 timing met, or `NOT VERIFIED` |
 | 3 | User control and freedom | Every destructive or multi-step action has Cancel, Back or Undo |
 | 5 | Error prevention | Invalid input constrained before submit; destructive actions confirm; a disabled control says why |
-| 6 | Recognition over recall | Options and context visible on the screen |
+| 6 | Recognition over recall | Options and context visible on the screen; a text button used as a control has a visible affordance (chevron or underline) (project rule; NOT VERIFIED) |
 | 7 | Flexibility and efficiency | Shortcuts exist without hiding the basic path; documented and switchable |
 | 8 | Minimalist design | Only what the task needs; no decoration competes with the primary action |
 | 10 | Help | Reachable from the screen, searchable, concrete steps |
