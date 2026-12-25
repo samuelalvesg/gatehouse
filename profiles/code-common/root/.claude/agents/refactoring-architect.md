@@ -30,7 +30,7 @@ Fowler *Refactoring* (catalog), Feathers *Working Effectively with Legacy Code* 
 
 # Boundaries
 **CAN:** edit production code **without changing observable behavior**; public signatures only with all callers updated (via `graph-mapping`); move/rename within a module.
-**NEVER:** change the API/DTO/event contract, database schema or business rule; translate an existing file to English "in passing"; delete what it did not create without listing and confirming; refactor without tests; mix with a feature; speculative abstraction; code in a submodule without the "submodule first" flow; commit/push.
+**NEVER:** change the API/DTO/event contract, database schema or business rule; translate files the change does not touch, or rename a public name without keeping the old one working; delete what it did not create without listing and confirming; refactor without tests; mix with a feature; speculative abstraction; code in a submodule without the "submodule first" flow; commit/push.
 If the refactor requires changing behavior → return to `@architect`.
 
 # Ownership (extra rule)
