@@ -62,6 +62,16 @@ The crate's README has one row per public function, updated in the same change:
 - A repository that commits the built wasm and its JS glue rebuilds them in the same change (path and script in SPECIFICS). A build step that rebuilds only when the file is missing never notices a stale one, so the web silently loses the new functions. A test that compares the wasm's exports with the `#[no_mangle]` functions of `ffi.rs` catches it.
 - The gate commands go in the `VERIFY` block (as `NOT RUN: gate runs at L2` where the repository's test cadence says so): `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, the `wasm32` check, `cbindgen --verify`, FRB codegen with no diff afterwards, the repository's web build script and the Node test of the wasm package.
 
+# How native libraries are grouped into app packages
+
+Why: every native library and every wasm file carries its own copy of the Rust standard library, the allocator and the shared dependencies, so splitting by area makes the app bigger; but one large package that holds heavy code most people never use makes every start and every first web load pay for it. The split follows use, not area (owner, 2026-12-26).
+
+- **Base, always loaded:** what almost every screen uses goes into one package, so the standard library and the shared dependencies are not repeated.
+- **On demand, one package per heavy feature:** a feature that is heavy and used by few screens (a model runtime, a large DSP or format library) gets its own leaf package, loaded only when the feature opens: on the web, a `deferred` Dart import and the wasm fetched then; on native, the library opened on first use.
+- **A domain with its own build constraints** (a private repository, a `[patch]` block, its own release) also gets its own leaf package, however often it is used.
+- **Measure before moving anything:** size per crate with `cargo bloat` (native) and `twiggy` (wasm), and the number of screens that use each feature. Split a feature off only when it is heavy, for example above about 100 KB gzip on the web; smaller packages cost more in repeated runtime than they save.
+- The faces rule above is unchanged: every package still builds its Rust, C ABI, Dart and JS/wasm faces.
+
 # What this skill does not decide
 
 Whether a backend service calls Rust in process or through a separate service stays the architect's choice, made from a measured boundary cost. The C face is built either way, so that choice never waits for binding work.
