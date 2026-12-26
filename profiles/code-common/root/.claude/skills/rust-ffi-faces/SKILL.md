@@ -70,6 +70,7 @@ Why: every native library and every wasm file carries its own copy of the Rust s
 - **On demand, one package per heavy feature:** a feature that is heavy and used by few screens (a model runtime, a large DSP or format library) gets its own leaf package, loaded only when the feature opens: on the web, a `deferred` Dart import and the wasm fetched then; on native, the library opened on first use.
 - **A domain with its own build constraints** (a private repository, a `[patch]` block, its own release) also gets its own leaf package, however often it is used.
 - **Measure before moving anything:** size per crate with `cargo bloat` (native) and `twiggy` (wasm), and the number of screens that use each feature. Split a feature off only when it is heavy, for example above about 100 KB gzip on the web; smaller packages cost more in repeated runtime than they save.
+- **Names say what the package does, not which app it serves** (owner, 2026-12-26): no app or brand name in a package that another app could reuse, so a base package is `<prefix>_native` and an on-demand one `<feature>_native`; a product's own name stays only where the package is that product (a gateway's own client, a product engine). Renaming happens once, in the same change that splits the package.
 - The faces rule above is unchanged: every package still builds its Rust, C ABI, Dart and JS/wasm faces.
 
 # What this skill does not decide
