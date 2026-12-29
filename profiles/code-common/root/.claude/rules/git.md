@@ -6,3 +6,4 @@
 - One pull request per repository. Keep it a draft while work accumulates: drafts skip CI.
 - A changed submodule is committed and pushed before the pointer that references it.
 - Depend on a git package by tag, never by a branch name.
+- Branch names: `<type>/<gate>/<slug>` for work merged through the gate branch `gate/<gate>` (merge with `--no-ff`), `<type>/<slug>` otherwise. A merged pull request deletes the branches it contained (`.github/workflows/delete-merged-branches.yml`); delete any other only with proof of merge.
