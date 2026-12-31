@@ -1,3 +1,4 @@
+<!-- check-doc-paths: ignore-file -->
 # Shared runtime resources
 
 These files are the authoritative instructions and rubrics loaded by EGM

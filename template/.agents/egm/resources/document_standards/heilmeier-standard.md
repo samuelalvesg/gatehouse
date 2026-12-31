@@ -1,3 +1,4 @@
+<!-- check-doc-paths: ignore-file -->
 # Heilmeier Catechism Standard
 
 This standard defines the quality bar for project proposals based on the

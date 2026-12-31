@@ -1,3 +1,4 @@
+<!-- check-doc-paths: ignore-file -->
 # Re-Implementation Standard
 
 This standard defines the quality bar for documenting codebase state.

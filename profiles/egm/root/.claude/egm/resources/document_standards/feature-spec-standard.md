@@ -1,3 +1,4 @@
+<!-- check-doc-paths: ignore-file -->
 # Feature Specification Standard
 
 This standard defines the quality bar for high-level feature specifications

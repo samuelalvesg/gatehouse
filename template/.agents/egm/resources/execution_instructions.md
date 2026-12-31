@@ -1,3 +1,4 @@
+<!-- check-doc-paths: ignore-file -->
 # Execution Instructions
 
 This file holds bundled execution rules shared across multiple Elephant-Goldfish

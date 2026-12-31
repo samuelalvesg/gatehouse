@@ -1,3 +1,4 @@
+<!-- check-doc-paths: ignore-file -->
 # EGM Testing Playbook
 
 This document provides a step-by-step developer playbook for running unit tests across the EGM skill suite.

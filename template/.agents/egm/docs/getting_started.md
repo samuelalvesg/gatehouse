@@ -1,3 +1,4 @@
+<!-- check-doc-paths: ignore-file -->
 # EGM Setup & Workflow Guide
 
 ## Background

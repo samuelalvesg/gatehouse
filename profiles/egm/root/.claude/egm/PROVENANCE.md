@@ -1,3 +1,4 @@
+<!-- check-doc-paths: ignore-file -->
 # Provenance: Elephant-Goldfish Model (EGM)
 
 - source: https://github.com/google/elephant-goldfish-model
@@ -15,6 +16,7 @@
 - In `egm/docs/`, links `../skills/` became `../../skills/`.
 - In `egm-draft/SKILL.md`, the example link `[design draft](/absolute/project/design_draft.md)` is split in two code spans, so the repository link check does not read it as a link.
 - Claude adapters moved from `.claude-plugin/agents/<persona>.md` to `agents/<name>.md`.
+- Markdown files under `egm/` without frontmatter start with `<!-- check-doc-paths: ignore-file -->`, because they cite upstream paths.
 - Not copied: tests, site, tools, scripts, host manifests other than Claude, OpenSpec CLI (optional upstream).
 
 ## Files with a `gatehouse-local` line inserted after the frontmatter

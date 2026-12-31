@@ -47,6 +47,7 @@ TARGETS = {
 DOCS = ("claude.md", "codex.md", "harnesses.md", "getting_started.md")
 TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".json", ".toml", ".txt"}
 MARK = "gatehouse-local"
+PATH_MARK = "<!-- check-doc-paths: ignore-file -->"
 
 
 def frontmatter_end(text: str) -> int:
@@ -140,6 +141,11 @@ def build(up: Path, out: Path, base: str, ref: str, commit: str) -> list[str]:
 
     shutil.copy2(LOCAL_SRC, out / "egm" / "LOCAL.md")
     (out / "egm" / "PROVENANCE.md").write_text(provenance(ref, commit, base, changed), encoding="utf-8")
+    # Upstream docs cite upstream paths (docs/designs, ../README.md); a repository path checker must skip them.
+    for md in sorted((out / "egm").rglob("*.md")):
+        text = md.read_text(encoding="utf-8")
+        if not text.startswith("---\n") and not text.startswith(PATH_MARK):
+            md.write_text(f"{PATH_MARK}\n{text}", encoding="utf-8")
     return changed
 
 
@@ -162,6 +168,7 @@ def provenance(ref: str, commit: str, base: str, changed: list[str]) -> str:
         "- In `egm/docs/`, links `../skills/` became `../../skills/`.",
         "- In `egm-draft/SKILL.md`, the example link `[design draft](/absolute/project/design_draft.md)` is split in two code spans, so the repository link check does not read it as a link.",
         "- Claude adapters moved from `.claude-plugin/agents/<persona>.md` to `agents/<name>.md`.",
+        "- Markdown files under `egm/` without frontmatter start with `<!-- check-doc-paths: ignore-file -->`, because they cite upstream paths.",
         "- Not copied: tests, site, tools, scripts, host manifests other than Claude, OpenSpec CLI (optional upstream).",
         "",
         f"## Files with a `{MARK}` line inserted after the frontmatter",

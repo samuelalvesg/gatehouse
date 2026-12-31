@@ -1,3 +1,4 @@
+<!-- check-doc-paths: ignore-file -->
 # Implementation Readiness Standard
 
 This standard defines the quality bar for implementation plans and task lists.

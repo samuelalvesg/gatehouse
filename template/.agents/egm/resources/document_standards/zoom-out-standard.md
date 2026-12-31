@@ -1,3 +1,4 @@
+<!-- check-doc-paths: ignore-file -->
 # Zoom Out Standard
 
 This standard defines the quality bar for evaluating high-level designs,

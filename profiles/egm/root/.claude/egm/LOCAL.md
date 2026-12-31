@@ -1,3 +1,4 @@
+<!-- check-doc-paths: ignore-file -->
 # EGM in gatehouse repositories: local rules
 
 Every EGM skill, reviewer persona and Claude adapter in this repository points here first. Where this file and an EGM file disagree, this file wins. It changes how EGM is used, never what a reviewer may do: reviewers stay read-only, and the session's own permission rules and the repository's `AGENTS.md` still apply.

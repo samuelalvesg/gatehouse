@@ -1,3 +1,4 @@
+<!-- check-doc-paths: ignore-file -->
 # Harnesses
 
 EGM is one set of skills and personas. This repository serves as the
