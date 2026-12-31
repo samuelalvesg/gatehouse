@@ -28,6 +28,7 @@ NOT VERIFIED: ...
 ```
 
 # Rules
+- Put the output block in the pull request body, or in the handoff when there is no pull request yet (rule `dependency-map`): the graph is not committed, so the block is the record.
 - Report only observed facts. Dynamic reflection or convention-based DI without a test is `NOT VERIFIED`.
 - The graph suggests where to look; it does not prove a dependency. Only `grep` or a resolved index (if the project has one; see SPECIFICS) confirms one.
 - Do not install graph tools without the user's request.

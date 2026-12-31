@@ -45,7 +45,7 @@ Run these from `template/` when you change skills:
 
 ## Agents and skills
 
-### Agents (9)
+### Agents (9, plus 10 EGM reviewers)
 
 | Agent | Role |
 |---|---|
@@ -58,6 +58,10 @@ Run these from `template/` when you change skills:
 | `secops-engineer` | Security operations engineer. |
 | `spec-analyst` | Requirements analyst. |
 | `sre-database` | Reliability and database specialist. |
+
+### Elephant-Goldfish Model (EGM)
+
+The whole EGM v0.2.0 (`google/elephant-goldfish-model`, Apache-2.0) is vendored with its skills (`egm-brainstorm`, `egm-draft`, `egm-review`, `egm-review-loop`, `egm-resolve`, `egm-lite`, `egm-drift-report`, `egm-bootstrap`), its read-only reviewer agents and its document standards. The session that holds the context writes a plan; reviewers with no conversation history review it before anyone builds it. `.agents/egm/LOCAL.md` adapts it to these repositories: decisions delegated to local agents, which skill to run and what it costs, models, drift across repositories, where reports go, and unattended rounds. Update with `python3 scripts/egm/sync_egm.py --upstream <clone at the tag> --ref <tag>`; `--check` reports drift. Profiles get it through the `egm` layer.
 
 ### Skills
 

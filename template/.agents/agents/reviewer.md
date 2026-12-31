@@ -22,6 +22,7 @@ model: inherit
 5. **Repository Standards**: Strict English for code and code comments; minimal atomic diffs.
 5b. **Platforms** (multi-platform client diff): a platform-only import reachable without a selector, a stub without a test, or a required web build not run blocks approval (skill `platform-compat`, section 6).
 6. **Scope Bounding**: Flag any changes outside the defined task scope.
+6b. **Dependency map** (rule `dependency-map`): a diff that changes code other code depends on carries the `graph-mapping` block in the pull request body or the handoff; a missing block, or one whose `DIRECT` list misses a caller that `grep` finds, is a finding.
 
 # Output
 Use skill `evidence-report`. Categorize findings by severity: BLOCKER | CORRECT | SUGGESTION (max 3). Conclude with `VERDICT: APPROVED | APPROVED WITH NOTES | REJECTED`.
