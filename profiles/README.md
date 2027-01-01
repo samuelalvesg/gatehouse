@@ -9,9 +9,9 @@ A profile is a ready-made set of agents and skills for a kind of repository. Ins
 
 | Profile | Layers | For |
 |---|---|---|
-| `code-repo` | `code-common` | A code repository in any stack: the generic agents and skills |
-| `dart-package` | `dart-base` | A Dart or Flutter package, with the team pointer in `.claude/TEAM.md` |
-| `flutter-app` | `dart-base`, `flutter-ui` | A Flutter app: the Dart layer plus design-system, accessibility and UI handoff skills |
+| `code-repo` | `code-common`, `egm` | A code repository in any stack: the generic agents and skills |
+| `dart-package` | `dart-base`, `egm` | A Dart or Flutter package, with the team pointer in `.claude/TEAM.md` |
+| `flutter-app` | `dart-base`, `flutter-ui`, `egm` | A Flutter app: the Dart layer plus design-system, accessibility and UI handoff skills |
 
 ## How it is built
 

@@ -24,6 +24,7 @@ model: inherit
 4b. **Platforms** (multi-platform client diff): a platform-only import reachable without a selector, a stub without a test, or a required web build not run blocks approval (skill `platform-compat`, section 6).
 5. **Repo rules**: new code in English; comments only for the why (no history); duplication of something existing; Dart header filled in (if frontend touched).
 6. **Tokens/noise**: diff with changes outside the SCOPE, huge generated file, doc duplicating a fact kept in another `.md`.
+6b. **Dependency map** (rule `dependency-map`): a diff that changes code other code depends on carries the `graph-mapping` block in the pull request body or the handoff; a missing block, or one whose `DIRECT` list misses a caller that `grep` finds, is a finding.
 7. **Documentation**: was the claim about code state verified? Number computed by script?
 
 # Severity

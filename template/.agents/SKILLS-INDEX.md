@@ -24,5 +24,8 @@ Read this file to choose the narrowest skill for a task. Load one to three skill
 | A Flutter screen that redraws from live data many times a second (meters, waveforms, playheads, live charts), or one that uses too much CPU or memory | `flutter-live-data-rendering` | a budget and a profiler run are needed: `performance-profiling` |
 | Keyboard shortcuts in a Flutter app | `flutter-keyboard-shortcuts`, `a11y-audit` | a shortcut collides with a browser or OS key |
 | A shared skill to copy or compare in a repository | `shared-skill-sync` | a drift report is needed |
+| A plan, design or ADR that other agents will follow, or one to review before they start (Elephant-Goldfish Model; read `.agents/egm/LOCAL.md` first) | `egm-review` for a round's goal or an ADR, `egm-lite` for a small change | the idea is not a plan yet: `egm-brainstorm`, `egm-draft`; findings to settle: `egm-resolve`; a custom set of reviewers: `egm-review-loop` |
+| Before changing a plan, or a plan that may be behind the code | `egm-drift-report` | a reusable package needs its contract README: `egm-bootstrap`, only when the owner asks |
+| A change to code that other code depends on | `graph-mapping` (the output block goes in the pull request body, see `.claude/rules/dependency-map.md`) | |
 
 Before publishing or merging a change to agent instructions, run `python3 scripts/security/scan_skill_injection.py`. Every line it reports needs a reading, not an automatic removal.
