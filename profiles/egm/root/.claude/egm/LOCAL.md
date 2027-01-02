@@ -62,4 +62,36 @@ A run costs subagent tokens; having EGM installed costs nothing. Measured on 202
 
 - The Elephant is the agent that owns the document: `spec-analyst` for requirements, `architect` for design and plans. Goldfish reviewers review documents; code still goes through `reviewer` and `verify-delivery`. An EGM review never replaces tests.
 - The handoff and the backlog item stay the only shared state between agents; a Goldfish reviewer reads only what it is given and never edits.
+- The existing skills are the domain checklists; EGM adds the process (a fresh, read-only reviewer per lens, the stages, the readiness standard, drift). Do not add EGM personas for a domain. This applies to `egm-review` and `egm-review-loop`.
+- `GoldfishContext` is one list that goes to every reviewer, so checklists do not go there. The Elephant adds one line to the task of the named reviewer only: `Checklists: <absolute paths of the SKILL.md files>`. When it dispatches through `egm-synthesizer`, it tells the synthesizer which reviewer gets which line. The reviewer applies the checklist inside its own lens, stays read-only, and cites the skill and the section heading or item id a finding comes from.
+- At most three skills per reviewer. When more rows match, take first the rows on section 1's never-delegated list (contracts, security boundary, stored data), then the table order. Add a skill's own reference files only for the document's target platforms. Three checklists cost about 3k to 10k tokens for one reviewer, under 5% of a reviewer run (section 2).
+- In preset 3 (Stage 9 only), the rows for `egm-design` go to `egm-implementation-readiness`.
+
+  | The document touches | Skills given to the reviewer | Reviewer |
+  |---|---|---|
+  | sign-in, tokens, roles, CORS, secrets, network exposure | `threat-modeling`; `flutter-security` in Flutter apps; `multi-tenant-isolation` where there are tenants | `egm-design` |
+  | public API, proto, file formats, tool contracts | `api-change-review`, `tool-contract-design` | `egm-design` |
+  | database schema, migrations, stored data | `data-consistency-review`; `ef-core-migration-safety` in .NET projects | `egm-design` |
+  | Rust async, signals, shutdown, retries | `rust-async-safety`, `resilience-patterns` | `egm-design` |
+  | Rust FFI, wasm, Flutter bridges, several platforms | `rust-ffi-faces`, `platform-compat` | `egm-design` |
+  | events, MQTT, real-time hubs | `transactional-outbox-messaging`, `resilience-patterns` | `egm-design` |
+  | field devices, PLC, tags, alarms | `iot-automation-design` | `egm-design` |
+  | live dashboards, meters, HMI screens | `flutter-live-data-rendering` | `egm-design` |
+  | existing screens and forms | `a11y-audit`, `ui-ux-pillars` | `egm-design` |
+  | new screens | `ui-handoff-spec`, `a11y-audit` | `egm-design` |
+  | user text | `ux-copy-ptbr`, `localization-check` | `egm-design` |
+  | offline use and sync | `offline-first-local-sync` | `egm-design` |
+  | logs, metrics, traces | `telemetry-tracing` | `egm-design` |
+  | performance budgets | `performance-profiling` | `egm-design` |
+  | reuse of packages, copies with provenance | `reuse-before-create` | `egm-codebase-details` |
+  | Dockerfiles, CI, deploy, rollout | `infra-config-review`, `release-safety-review` | `egm-implementation-readiness` |
+  | the test plan | `test-strategy`; `fault-injection-testing` for gateways and sync | `egm-implementation-readiness` |
+
+- Skills that read code or run tools (`web-app-security-audit`, `owasp-sanitizer`, `cargo audit` and the like) are not given to document reviewers: `reviewer` runs them on the code.
+- Where an EGM persona and an existing skill cover the same ground, one of them owns it:
+  - Code facts: every reviewer still gets the graph-report sections (section 2); `egm-codebase-details` confirms the claims in the code and does not regenerate the graph.
+  - Prose: `egm-style` runs only as section 2 says. `humanizer` is a writing skill, never given to a reviewer; authors run it on README, release notes and messages.
+  - Readiness: `egm-implementation-readiness` owns the zero-decision rule; `openspec-validation` and `backlog-check` check format only and run as usual.
+  - Code review: `reviewer` and `verify-delivery`, as above, with their own security and domain checks.
+- The round report lists, for each EGM run, the checklists each reviewer got, next to the tokens of section 2.
 - Do not edit the vendored EGM files by hand. Change this file (`scripts/egm/LOCAL.md` in gatehouse) or `scripts/egm/sync_egm.py`, then run the script. To move to a new upstream tag, run it with that tag, read the upstream changes, and adjust this file in the same pull request.
