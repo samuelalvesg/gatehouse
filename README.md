@@ -104,6 +104,11 @@ The whole EGM v0.2.0 (`google/elephant-goldfish-model`, Apache-2.0) is vendored 
 | `root-cause-debug` | Investigates software bugs and unexpected behaviors down to their fundamental root cause using structured hypotheses and reproducible evidence, not su |
 | `rust-async-safety` | Review checklist for Rust services, edge collectors and FFI crates: error handling, async/tokio pitfalls, concurrency, unsafe/FFI boundaries, memory a |
 | `rust-ffi-faces` | Every Rust library ships with all of its faces ready: Rust (rlib), C ABI (cdylib and staticlib with a C header), Dart (flutter_rust_bridge) and JS/WebAssembly, so the library and its wasm can be reused by any app or language. |
+| `hmi-scada-pillars` | Review checklist for industrial HMI and supervisory screens: mimics, alarm lists, trends and operator confirmations. |
+| `ot-standards-check` | Grounds security, alarm, operator-interface, audit and AI-agent decisions in published standards without overclaiming. |
+| `screen-document-security` | Checklist for code that parses, stores, renders or generates operator screen documents, including documents written by an AI. |
+| `hostile-corpus-testing` | A shared corpus of hostile inputs replayed by every implementation of a parser or sanitiser, with exact expected outputs, fuzzing and differential tests. |
+| `confirmed-write-review` | Review checklist for any change that can cause a write to a device, a setpoint or a configuration, directly or through an AI or automation client. |
 | `tech-debt-triage` | Analyzes, categorizes, and prioritizes technical debt, legacy code, and architectural inconsistencies into actionable backlog tasks with clear risk/re |
 | `telemetry-tracing` | Structured logs, health metrics and distributed tracing (OpenTelemetry) without degrading performance or leaking data. |
 | `test-mutation-audit` | Evaluates test suite quality and coverage by introducing artificial faults (mutations) to verify that tests fail when code is defective. |
