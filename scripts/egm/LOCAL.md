@@ -76,6 +76,7 @@ A run costs subagent tokens; having EGM installed costs nothing. Measured on 202
   | Rust FFI, wasm, Flutter bridges, several platforms | `rust-ffi-faces`, `platform-compat` | `egm-design` |
   | events, MQTT, real-time hubs | `transactional-outbox-messaging`, `resilience-patterns` | `egm-design` |
   | field devices, PLC, tags, alarms | `iot-automation-design` | `egm-design` |
+  | P&ID, drawing sheets, symbols, tags, I/O points | `isa-5-1-instrument-tags`, `iec-81346-tagging`, `iec-61082-diagrams`; by topic swap in `io-point-model`, `iec-60617-symbols` or `sheet-review` (three at most); only where the `industrial-engineering` layer is installed | `egm-design` |
   | live dashboards, meters, HMI screens | `flutter-live-data-rendering` | `egm-design` |
   | existing screens and forms | `a11y-audit`, `ui-ux-pillars` | `egm-design` |
   | new screens | `ui-handoff-spec`, `a11y-audit` | `egm-design` |

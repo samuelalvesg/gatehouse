@@ -12,6 +12,7 @@ A profile is a ready-made set of agents and skills for a kind of repository. Ins
 | `code-repo` | `code-common`, `egm` | A code repository in any stack: the generic agents and skills |
 | `dart-package` | `dart-base`, `egm` | A Dart or Flutter package, with the team pointer in `.claude/TEAM.md` |
 | `flutter-app` | `dart-base`, `flutter-ui`, `egm` | A Flutter app: the Dart layer plus design-system, accessibility and UI handoff skills |
+| `industrial-code-repo` | `code-common`, `industrial-engineering`, `egm` | A code repository for industrial engineering tools (P&ID and CAD drawing, electrical documentation, supervisory tags): the generic set plus six domain skills, `isa-5-1-instrument-tags`, `iec-81346-tagging`, `iec-61082-diagrams`, `iec-60617-symbols`, `sheet-review` and `io-point-model`, adapted from `projeto-eletrico-ia` (MIT; licence and provenance in the layer) |
 
 ## How it is built
 
