@@ -29,7 +29,7 @@ description: "Review checklist for Rust services, edge collectors and FFI crates
 
 1. Find the async boundaries in the diff: spawns, selects, locks held across awaits, channels, FFI functions.
 2. Walk the sections in order: errors, async, concurrency, unsafe and FFI, hygiene.
-3. Run `cargo clippy --all-targets -- -D warnings` and `cargo test`; record the results.
+3. List `cargo clippy --all-targets -- -D warnings` and `cargo test` in `VERIFY` as `NOT RUN: gate runs at L2` (rule `gate-cadence`); the main session runs them at L2.
 4. For each finding, state the input or timing that triggers it.
 5. Report one row per finding in the output format.
 

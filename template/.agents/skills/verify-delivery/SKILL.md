@@ -1,6 +1,6 @@
 ---
 name: verify-delivery
-description: Runs this repository's delivery gate (build, lint, tests, migration checks) and reports PASS, FAIL or NOT RUN per command. Use before handing off to @qa-engineer or @reviewer, before marking a PR ready, and whenever someone asks whether it is green.
+description: Runs this repository's delivery gate (build, lint, tests, migration checks) and reports PASS, FAIL or NOT RUN per command. Use once per integration (L2) on the merged integration branch, before a PR is marked ready (L3), and when someone asks whether it is green. Never per task, per handoff or per review.
 ---
 
 > Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
@@ -28,8 +28,9 @@ Internal adaptation (P235); no source defines it for LLM agents. Not enforced by
 
 - **Developer agents:** implement, write the tests the change needs, and commit on the task branch. They run no tests, analyzers or check scripts; their handoff carries a `VERIFY` block with each command `NOT RUN: gate runs at L2`, and a bug fix names its regression test.
 - **L2, once per integration (the main session or the QA agent, never a developer agent):** parallel agents work in separate worktrees, each on its own branch. Merge the branches one at a time into one integration branch, re-sync the rest after each merge, then run the full gate of every touched repo once, including the migration check when a migration was added. Tasks that touch the same files stay sequential; batches of 2 to 4 branches.
-- **L3, before a PR is marked ready (reviewer and main session):** the L2 result on the final head SHA, plus review. If anything was pushed after L2, run L2 again. A draft push needs no gate when drafts run no CI.
-- **Red L2:** stop merging. Rerun the failing test 2 or 3 times; a result that changes with no code change is flaky (skill `test-reliability`), never fixed by weakening. Otherwise find the branch the failing test touches (`git diff --stat`, test-to-file mapping), or bisect by merge order. The owning agent fixes it, or the merge is reverted; then rerun L2.
+- **L3, before a PR is marked ready (reviewer and main session):** the L2 result on the final head SHA, plus review. If the only commits after L2 are fixes of failed steps, rerun those steps; if anything else was pushed after L2, run L2 again. A draft push needs no gate when drafts run no CI.
+- **Red L2:** stop merging. Rerun the failing test 2 or 3 times; a result that changes with no code change is flaky (skill `test-reliability`), never fixed by weakening. Otherwise find the branch the failing test touches (`git diff --stat`, test-to-file mapping), or bisect by merge order. The owning agent fixes it, or the merge is reverted; then rerun only the failing step, and a final L2 only when the fix touched files outside it.
+- **Before each run:** say its level (L2, L3 or a rerun of a failed step) and why. Rule `gate-cadence` is the always-loaded summary of this section.
 - **Never skipped or deferred (all at L2):** (1) a regression test is shown failing before the fix (on the base without it) and passing after, at least once; (2) security tasks run their own tests; (3) a migration: the migration check plus a database test with at least one pre-existing row; (4) a single-agent, single-file task still goes through L2 before its PR is marked ready; (5) no agent weakens, skips or deletes a test, and a skipped database test is FAIL.
 
 ## Commands by stack (copy the ones that apply into the repository's gate, then delete this list)

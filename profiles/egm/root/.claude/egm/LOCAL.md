@@ -28,6 +28,7 @@ A run costs subagent tokens; having EGM installed costs nothing. Measured on 202
 | Contract README of a package | `egm-bootstrap` | only for packages designed for reuse (reuse level generic or domain, Symmetris D-35), one package at a time, when the owner asks; never the whole repository |
 
 - In `egm-review` Stage 7 and Stage 9, run `egm-style` only when the document will be read outside the team (a release note, a customer page). Run `egm-structural` only for a document that follows a template. Run `egm-inventive-catalyst` only when the owner asks or the plan names a contradiction it cannot resolve.
+- `egm-lite` step 3 (Test Verification & Self-Repair) runs no tests here: the affected tests go to `VERIFY` as `NOT RUN: gate runs at L2` (rule `gate-cadence`).
 - One re-audit per stage, as upstream. Residual findings become accepted trade-offs in the review report.
 - Structure comes from the dependency map, not from READMEs: where the repository has the generated graph report (skill `graph-mapping`), give each Goldfish reviewer the report sections for the packages the document touches as review context, instead of asking it to read the code in full. Reviewers still confirm each claim in the code.
 - A round's goal passes `egm-review` Stage 9 (implementation readiness) before local agents start on it.

@@ -13,9 +13,9 @@ model: sonnet
 
 # Workflow
 1. Apply skill `tech-debt-triage` and `code-smell-eliminator`.
-2. Confirm all existing unit and integration tests are passing green before touching any code.
+2. Confirm the last L2 block on the base is green before touching any code.
 3. Apply small atomic refactoring steps (extract method, introduce parameter object, decouple dependencies).
-4. Run tests after every single atomic change.
+4. Commit each atomic change; between steps run only the tests that cover it (by crate, package or file), never the gate. A red L2 is bisected by step commit.
 5. Provide clean atomic diffs separate from functional feature changes.
 
 # Boundaries & Limits
