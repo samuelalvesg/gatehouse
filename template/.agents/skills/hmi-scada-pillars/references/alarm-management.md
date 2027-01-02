@@ -1,0 +1,29 @@
+# Pillar 2: Alarm management (ISA-18.2, IEC 62682, EEMUA 191)
+
+Sources, all **paywalled**: ANSI/ISA-18.2-2016 (lifecycle), IEC 62682:2022 ed. 2 (scope: general principles and processes for alarm systems based on control systems and HMIs in the process industries; IEC store page, 2026-12-23), EEMUA 191 (ed. 4, 2024; public contents list only).
+Read this session (level B only): Yokogawa/Control Engineering article on ISA-18.2 (10 lifecycle stages; stages A to E philosophy to implementation, H monitoring, I change management); Emerson *Alarm management by numbers*; Honeywell/ASM benchmark white paper (37 consoles); ChemEngOnline; IChemE/HSE slides (note: IEC 62682 itself has no mandatory requirements, so never claim compliance). Clause numbers: not confirmed. Shelving, suppression-by-design and state-model clause text: **not read**.
+
+How to cite: "aligned with the ISA-18.2 lifecycle ideas", "benchmarks reported in EEMUA 191 as summarised by X". Numbers differ between sources; cite the source with the number.
+
+| Id | Rule (testable) | Ev. |
+|---|---|---|
+| AL-1 | Every alarm has: tag, priority, consequence, operator action, cause, set point, time. An alarm without an action is a candidate for removal or demotion to an event. | B |
+| AL-2 | Priority count is small (3 or 4). Target distribution reported for EEMUA 191: about 5 % high, 15 % medium, 80 % low of the *annunciated* alarms; treat as a target to measure, not a rule. | B |
+| AL-3 | Average load target reported: about 1 alarm per operator per 10 min steady state is acceptable (below 1 per EEMUA summary); 2 per 10 min is the upper end of manageable (Honeywell study); peak under 10 in the first 10 min after an upset. Bands differ by source (Emerson: 0 to 1 acceptable, 2 to 4 manageable, 5 to 9 demanding, 10 or more unacceptable). A screen design must still work at the flood case. | B |
+| AL-4 | An alarm flood is defined and measured: more than 10 new alarms in 10 min until a 10 min interval has fewer than 5 (EEMUA summary, ChemEngOnline). The list must stay usable then: sort by priority and time, group, no loss of the first-out. | B |
+| AL-5 | A state model is visible: normal, active unacknowledged, active acknowledged, returned-to-normal unacknowledged, shelved, suppressed by design, out of service. Each state has a distinct marker plus word, not only colour. State names follow the project style guide; the exact ISA-18.2 list is `clause not confirmed`. | B/C |
+| AL-6 | Acknowledge is a single deliberate action on the alarm, never "acknowledge all" for unseen alarms. Acknowledge does not clear; return-to-normal is a separate event. | B |
+| AL-7 | Shelving is time-limited, shows who shelved, why and the end time, is listed on a screen, and is audited. Suppression by design and out-of-service changes go through change control with a reason. | B |
+| AL-8 | Chattering and repeat alarms are handled by deadband, delay or repeat counters at the source, not by hiding in the UI. | B |
+| AL-9 | Alarm state is tied to data quality: a bad or stale input raises a visible *instrument-fault* indication, it neither clears nor silently keeps the alarm. | C |
+| AL-10 | KPIs are computed and shown to supervisors: alarms per operator per 10 min, peak count, flood time %, stale alarms (active for over 24 h), top 10 frequent, shelved count, priority distribution. | B |
+| AL-11 | Audible alarm: distinct tones per priority, silence is separate from acknowledge, and a visual cue stays when sound is off. | B/C |
+| AL-12 | Alarm and event records are time-stamped at the source with clock status, append-only, and exportable (see `ot-standards-check` for log standards). | C |
+| AL-13 | Alarm presentation colours are reserved for alarms (ISA-101.01 5.2.1.2); colour and/or flashing direct attention to newly developing critical situations. Colour never carries priority alone: each alarm marker has a priority digit and a shape. | B (5.2.1.2) |
+| AL-14 | Priority marker table (practice; sources disagree, none is a clause): P1 red, solid triangle in a ring, digit 1; P2 amber, solid triangle, digit 2; P3 cyan-blue, hollow triangle, digit 3; P4 grey, small hollow triangle, digit 4; instrument fault (bad quality) magenta `x`. Hex per mode in the project spec named in `SPECIFICS.md`. P1 versus P2 is the closest pair under colour-blind simulation, so the digit is mandatory. | B/C |
+| AL-15 | Marker per state: active unacknowledged blinks at about 1 Hz and alternates fill and outline so it never vanishes; active acknowledged is steady; returned to normal unacknowledged is hollow and steady with the word RTN; shelved, suppressed by design and out of service are not drawn on the symbol but counted in the banner and listed with their words. Only unacknowledged alarms flash. | B (flash only unacknowledged: vendor how-to); about 1 Hz: C; max 3 per second: A (WCAG 2.3.1) |
+| AL-16 | Alarm banner: highest-priority unacknowledged alarm first (tag, limit type, value, time, UNACK), then the number of other unacknowledged and of acknowledged alarms; the banner is always in the same place; acknowledge is one deliberate action on that alarm. A quiet bar shows the active count when all are acknowledged. | C |
+| AL-17 | Limit markers `HH`, `H`, `L`, `LL` on levels and bars come from the alarm definitions (never hand drawn), are outline when idle and take the priority role and digit when crossed. | C |
+| AL-18 | Each alarmed object shows its own marker with the acknowledged state next to the equipment; lower-priority alarms are reached by a cue (count and link) rather than drawn everywhere. | B (6.3.1 level 1, 6.3.2 level 2) |
+
+Cross-links: confirmations in `references/operator-interaction-safety.md`; flashing in `references/visual-system.md`; state tables in `references/equipment-state-tables.md`.

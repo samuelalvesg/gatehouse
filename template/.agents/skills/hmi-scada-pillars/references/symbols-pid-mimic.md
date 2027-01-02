@@ -1,0 +1,27 @@
+# Pillar 4: Symbols, P&ID conventions and the mimic
+
+Sources (**paywalled**, abstracts only, 2026-12-23):
+- ANSI/ISA-5.1-2024 *Instrumentation and Control Symbols and Identification* (ISA page: symbols and identification letters for P&IDs, functional and loop diagrams; the 2024 edition moved the identification and graphic-symbol annexes to technical reports TR5.1.02 and TR5.1.03, per an ANSI blog; level B). ISA states its standards may not be put into AI tools: do not paste its text anywhere.
+- ISO 14617 *Graphical symbols for diagrams* series (BSI/ISO catalogue: a part for measurement and control functions, another for devices; the 2002 part 6 is withdrawn; which part number is current: not confirmed). ISO 81714-1 is named as the rule base for symbol design.
+- Public summaries read 2026-12-23 (level B): ISO 10628-2:2012 abstract (ISO page: symbols for process diagrams, application standard of the ISO 14617 family, reviewed and confirmed 2024); Wikipedia P&ID page (names ISO 10628, ISO 14617 and ISA S5.1 as the bases); a public engineering page for the ISA-5.1 letters. ASME A13.1 (pipe marking) and IEC 60073 are in `ergonomics-colour-conventions.md` and the catalogue.
+- Symbols themselves were not read. Do not claim a symbol "is the ISA-5.1 symbol"; say "drawn in the style of P&ID conventions".
+
+| Id | Rule (testable) | Ev. |
+|---|---|---|
+| SY-1 | A symbol set is declared (ISA-5.1 style, ISO 14617 style, or a project set) and used for every mimic: valve, pump, motor, tank, heat exchanger, sensor, line. One symbol per object kind. | B |
+| SY-2 | Tier rule: **symbol first, colour second**. The shape says what the object is; colour only adds its state. A mimic in monochrome still identifies every object and every state marker. Test: screenshot in greyscale. | C (supported by WCAG 1.4.1, A) |
+| SY-3 | Line types are distinct and keyed in a legend: process line, signal line, electrical, pneumatic. Flow direction is shown by an arrow on the line. | B |
+| SY-4 | Equipment state (open/closed, running/stopped, fault) uses shape change or marker plus word, not only fill colour. | C |
+| SY-5 | Tag identification follows one scheme (letters for variable and function, number for loop) and sits next to its symbol; label size follows the text floor. | B |
+| SY-6 | Terminal/ASCII tiers: a Unicode tier (box drawing, geometric glyphs) and a plain ASCII tier (`--simple`) both exist, carry the same information, and the ASCII markers are distinct per state. Glyph width is checked (ambiguous-width characters break alignment). | C |
+| SY-7 | Interactive objects (valve, pump) are distinguishable from static ones (a pipe) before hover; the touch/click target meets the minimum in visual-system. | C |
+| SY-8 | Simple elements are enough: a mimic with a few symbols is a valid design; do not add realism. | B (ISA-101 summaries: no 3D) |
+| SY-9 | Pipe flow or animation, when used, signals "flowing" only from live data, never decorative, and stops on stale data. | C |
+| SY-10 | Tag letters follow one ISA-5.1 style scheme. First letter = measured variable: `P` pressure, `F` flow, `L` level, `T` temperature, `A` analysis. Succeeding letters = function: `I` indicate, `T` transmit, `C` control, `V` valve, `Y` relay or compute, `S` switch, `E` primary element, modifiers `H` high and `L` low (`HH`, `LL` for the second limit: clause not confirmed), `X` unclassified. Examples: `PT`, `PIT`, `FT`, `FIC`, `LT`, `LAH`, `TT`, `XV`, `FV`, `PV` (control valve of a pressure loop; do not confuse with the process-value suffix `.PV` of a tag). | B |
+| SY-11 | Symbol vocabulary: valve = bow-tie of two triangles meeting at the tips; control valve = bow-tie plus actuator dome; pump = circle with `P` or discharge wedge; motor = circle with `M`; tank = open-top rectangle; instrument = bubble with tag letters over loop number. One symbol per kind (SY-1). | B |
+| SY-12 | Line types: process line heavy with live flow arrow; signal/impulse line thin dashed; electrical and pneumatic kept in the library with their own style. Heavy = pipe also in the terminal tiers (heavy box drawing in tier 1 and 2, `=`/`H` in tier 3). | B/C |
+| SY-13 | **Two-triangle valve model**: the first triangle (left or top) is the command, the second (right or bottom) is the feedback; filled = open or commanded open, hollow = closed or commanded closed. Both filled: OPEN; both hollow: CLOSED; filled then hollow: OPENING; hollow then filled: CLOSING (amber, `~`); disagreement beyond the travel time or both/neither limit: FAULT (red, `!`, heavy outline); dashed: UNKNOWN or BAD. The word is always printed. One rule across symbols: filled = active or passing, hollow = inactive or blocked. | C (command/feedback logic B: PlantPAx stall and limit-switch material) |
+| SY-14 | Tier rules for terminals: tier 1 uses only glyphs in common fonts (box drawing, full block, `►◄▲▼`, `○ ●`, brackets, `°`, `×`; hollow triangle = ASCII `> <`); tier 2 may add eighth blocks and `▶▷◀◁`; tier 3 is 7-bit ASCII. The same information in all tiers; valve pair = command char then feedback char (see state tables). Glyph width is checked per terminal. | C |
+| SY-15 | Fail position (FO, FC, FL) is a property of the valve shown in its faceplate and tooltip, not by changing the symbol. | B (PlantPAx fail position) |
+
+Cross-links: renderer parity in `references/cross-renderer-fidelity.md`; per-symbol state tables in `references/equipment-state-tables.md`; diagrams of software architecture in `diagram-generator`.
