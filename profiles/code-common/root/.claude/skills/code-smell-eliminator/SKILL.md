@@ -6,7 +6,7 @@ description: Identifies and eliminates code smells, dead code, excessive complex
 > Before acting, read `SPECIFICS.md` in this skill's folder if it exists. It holds this repository's exact paths, commands and rules. Start your answer with one line: `SPECIFICS: read` or `SPECIFICS: absent`.
 # Principles
 - Behavior preservation: Existing tests MUST pass before and after refactoring. Keep behavior changes in a separate change, so a failing test points to one cause.
-- Small atomic steps: Rename, extract method, move class, inline variable one step at a time. Run the tests after each step. Commit only when the user asks.
+- Small atomic steps: Rename, extract method, move class, inline variable one step at a time. After each step run only the tests that cover it (by crate, package or file), never the full gate (rule `gate-cadence`). Commit only when the user asks.
 - Eliminate duplication: Apply DRY strictly across domain services, helpers, and DTOs.
 - High cohesion, low coupling: Ensure classes have a single reason to change (SRP).
 
@@ -22,7 +22,7 @@ description: Identifies and eliminates code smells, dead code, excessive complex
 
 1. Confirm the baseline: run the existing tests and record the result.
 2. Pick one smell from the catalog and find all its occurrences (grep).
-3. Apply one atomic refactoring and run the tests.
+3. Apply one atomic refactoring and run only its covering tests.
 4. Repeat for the next occurrence; commit each step separately when the user asks for commits.
 5. If a test fails, revert the last step and report it.
 6. Write one output line per smell.

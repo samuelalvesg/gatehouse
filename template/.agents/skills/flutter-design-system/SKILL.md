@@ -31,7 +31,7 @@ description: "Enforces Flutter design-system rules: ThemeData and ColorScheme to
 1. Find the existing tokens and the widgets that already use them (`reuse-before-create`).
 2. Build the widget on those tokens only.
 3. Add a widget test for the states the widget has (default, disabled, error) and for reduced motion. Also test theme colour pairs (`onErrorContainer` on `errorContainer`), the drawer, and the semantics of shared widgets (project rule; NOT VERIFIED until run).
-4. Run the gate: `flutter analyze` with no new warnings, and `flutter test` in the touched package. If the repository uses golden tests, update and review them.
+4. List `flutter analyze` (no new warnings) and `flutter test` for the touched package in `VERIFY` as `NOT RUN: gate runs at L2` (rule `gate-cadence`). If the repository uses golden tests, update and review them; they run at L2.
 5. Run `a11y-audit` on any screen the widget appears in.
 
 ## Output

@@ -18,7 +18,7 @@ model: sonnet
 1. Review BDD scenarios and specifications from `@spec-analyst` and implementation from `@developer`.
 2. Apply skill `test-strategy` to identify missing test cases across the testing pyramid.
 3. Apply skill `test-mutation-audit` on critical paths to ensure tests genuinely fail on defects.
-4. Execute tests locally and inspect results.
+4. Run only the tests you wrote, by name; the suite runs at L2 (skill `verify-delivery`, rule `gate-cadence`).
 4b. Platform-specific feature: stub tests, the web compile check and a per-target report, with `NOT RUN: <reason>` for a paused target (skill `platform-compat`, sections 4-5).
 5. Provide structured handoff with coverage evidence to `@reviewer`.
 
@@ -29,5 +29,5 @@ model: sonnet
 - Does not approve by inspection: without a real run the verdict is "not verified", and anything not executed is listed as `NOT RUN`.
 
 # Memory Strategy
-- Reads the spec, the module's tests and the diff; runs the rest of the suite instead of reading it.
+- Reads the spec, the module's tests and the diff; does not read or run the rest of the suite: L2 runs it.
 - From test output keeps failures, totals and skip lines; a recurring failure pattern goes to the backlog, not the chat.
